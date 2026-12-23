@@ -28,6 +28,15 @@
         <links>
             <item name="Hazendaz" href="https://github.com/hazendaz" />
         </links>
+        <menu name="Documentation">
+            <item name="Overview" href="docs/index.html" />
+            <item name="Installation" href="docs/install.html" />
+            <item name="Decorators" href="docs/decorators.html" />
+            <item name="Tags" href="docs/tags.html" />
+            <item name="FAQ" href="docs/faq.html" />
+            <item name="History" href="docs/history.html" />
+            <item name="Download" href="docs/download.html" />
+        </menu>
         <menu ref="reports" />
     </body>
 </site>

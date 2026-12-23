@@ -85,7 +85,7 @@
 
         <javadoc sourcepath="src/java"
             destdir="dist/docs/api"
-            stylesheetfile="docs/api.css"
+            stylesheetfile="src/site/resources/docs/api.css"
             packagenames="com.opensymphony.*"
             classpathref="cp"
             author="true"
@@ -102,21 +102,6 @@
             <link href="http://jakarta.apache.org/velocity/tools/javadoc/"/>
             <link href="http://freemarker.sourceforge.net/docs/api/"/>
         </javadoc>
-    </target>
-
-    <target name="docs" depends="javadocs">
-        <copy todir="dist/docs">
-            <fileset dir="docs" excludes="*.css"/>
-        </copy>
-
-        <mkdir dir="dist/docs/dtd"/>
-        <copy todir="dist/docs" file="README.txt"/>
-        <copy todir="dist/docs" file="CHANGES.txt"/>
-        <copy todir="dist/docs/dtd">
-            <fileset dir="src/etc/dtd"/>
-        </copy>
-
-        <replace dir="dist/docs" token="@VERSION@" value="${version}"/>
     </target>
 
     <target name="jar" depends="compile">
@@ -178,7 +163,7 @@
         </war>
     </target>
 
-    <target name="dist" depends="clean, test, jar, docs, blank, example" description="Builds distribution archives">
+    <target name="dist" depends="clean, test, jar, javadocs, blank, example" description="Builds distribution archives">
         <zip zipfile="dist/${name}-${version}.zip">
             <zipfileset dir=".">
                 <include name="build.xml"/>
@@ -194,7 +179,6 @@
                 <include name="${name}-example.war"/>
                 <include name="${name}-blank.war"/>
             </zipfileset>
-            <zipfileset dir="dist/docs" prefix="docs"/>
         </zip>
     </target>
 
