@@ -95,20 +95,12 @@
 
         <h3>Building</h3>
 
-        <p>To build SiteMesh from the sources, you must have the
-        <a href="http://java.sun.com/j2se/downloads.html">Java SDK version 1.4</a> or above,
-        and <a href="http://ant.apache.org/">Jakarta Ant</a> version 1.5 or above.</p>
+        <p>To build SiteMesh from the sources, install a supported JDK. The repository includes the Maven Wrapper.</p>
 
-        <p>To build the SiteMesh binaries, change to the sitemesh directory, and type:</p>
+        <p>From the project root, build the library with:</p>
 
-        <blockquote><code><b>ant</b></code></blockquote>
+        <blockquote><code><b>./mvnw package</b></code></blockquote>
 
-        <p>If there are any errors, try clearing your classpath and retry.</p>
-
-    	<p>Upon completion, a directory called <code>dist</code> should have been
-    	created which contains <code>sitemesh-{version}.jar</code> (the actual library) and 2
-    	<code>.tld</code> files (tag-library descriptors).</p>
-
-        <p>Build the library with Maven by running <code>mvn package</code> from the project root.</p>
+        <p>The library JAR is written to the Maven <code>target</code> directory.</p>
     </body>
 </html>
