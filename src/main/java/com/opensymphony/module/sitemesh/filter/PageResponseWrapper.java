@@ -122,6 +122,19 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     }
 
     /**
+     * Prevent the content length being set if the page is parseable.
+     *
+     * @param contentLength
+     *            the content length
+     */
+    @Override
+    public void setContentLengthLong(long contentLength) {
+        if (!parseablePage) {
+            super.setContentLengthLong(contentLength);
+        }
+    }
+
+    /**
      * Prevent buffer from being flushed if this is a page being parsed.
      */
     @Override
