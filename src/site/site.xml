@@ -31,10 +31,18 @@
         <menu name="Documentation">
             <item name="Overview" href="docs/index.html" />
             <item name="Installation" href="docs/install.html" />
+            <item name="Requirements" href="docs/requirements.html" />
+            <item name="Features" href="docs/features.html" />
             <item name="Decorators" href="docs/decorators.html" />
+            <item name="Decorator Mappers" href="docs/dm.html" />
+            <item name="Flow" href="docs/flow.html" />
             <item name="Tags" href="docs/tags.html" />
+            <item name="Character Sets" href="docs/charsets.html" />
+            <item name="Velocity Decorators" href="docs/velocity-decorators.html" />
+            <item name="Freemarker Decorators" href="docs/freemarker-decorators.html" />
             <item name="FAQ" href="docs/faq.html" />
             <item name="History" href="docs/history.html" />
+            <item name="Test Suite" href="docs/testsuite.html" />
             <item name="Download" href="docs/download.html" />
         </menu>
         <menu ref="reports" />
