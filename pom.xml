@@ -54,6 +54,9 @@
         <!-- Jacoco minimum code coverage -->
         <jacoco.minimum.coverage>0.30</jacoco.minimum.coverage>
 
+        <!-- Dependencies -->
+        <junit.version>6.1.3</junit.version>
+
         <!-- Automatic Module Name -->
         <module.name>com.github.hazendaz.sitemesh</module.name>
 
@@ -83,14 +86,14 @@
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>6.1.3</version>
+            <artifactId>junit-jupiter-api</artifactId>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-params</artifactId>
-            <version>6.1.3</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
 
