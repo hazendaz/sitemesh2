@@ -8,6 +8,7 @@
 package com.opensymphony.module.sitemesh.filter;
 
 import com.opensymphony.module.sitemesh.Page;
+import com.opensymphony.module.sitemesh.PageParser;
 import com.opensymphony.module.sitemesh.PageParserSelector;
 import com.opensymphony.module.sitemesh.SitemeshBuffer;
 
@@ -36,6 +37,12 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
 
     /** The parser selector. */
     private final PageParserSelector parserSelector;
+
+    /** The active page parser. */
+    private PageParser activePageParser;
+
+    /** The active response encoding. */
+    private String encoding;
 
     /** The buffer. */
     private Buffer buffer;
@@ -95,7 +102,9 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
         if (parseablePage) {
             return; // already activated
         }
-        buffer = new Buffer(parserSelector.getPageParser(contentType), encoding);
+        activePageParser = parserSelector.getPageParser(contentType);
+        this.encoding = encoding;
+        buffer = new Buffer(activePageParser, encoding);
         routablePrintWriter.updateDestination(buffer::getWriter);
         routableServletOutputStream.updateDestination(buffer::getOutputStream);
         parseablePage = true;
@@ -131,6 +140,22 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     public void setContentLengthLong(long contentLength) {
         if (!parseablePage) {
             super.setContentLengthLong(contentLength);
+        }
+    }
+
+    /**
+     * Reset the buffered page when a request is forwarded.
+     *
+     * @throws IllegalStateException
+     *             if the response has already been committed
+     */
+    @Override
+    public void resetBuffer() {
+        super.resetBuffer();
+        if (parseablePage) {
+            buffer = new Buffer(activePageParser, encoding);
+            routablePrintWriter.updateDestination(buffer::getWriter);
+            routableServletOutputStream.updateDestination(buffer::getOutputStream);
         }
     }
 
