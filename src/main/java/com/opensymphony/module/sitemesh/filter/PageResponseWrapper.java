@@ -104,6 +104,9 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
         }
         activePageParser = parserSelector.getPageParser(contentType);
         this.encoding = encoding;
+        // A container may set a zero or source-page length before the content type is known.
+        // The buffered, decorated response will have a different length, so discard it.
+        super.setHeader("Content-Length", null);
         buffer = new Buffer(activePageParser, encoding);
         routablePrintWriter.updateDestination(buffer::getWriter);
         routableServletOutputStream.updateDestination(buffer::getOutputStream);
@@ -151,11 +154,12 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
      */
     @Override
     public void resetBuffer() {
-        super.resetBuffer();
         if (parseablePage) {
             buffer = new Buffer(activePageParser, encoding);
             routablePrintWriter.updateDestination(buffer::getWriter);
             routableServletOutputStream.updateDestination(buffer::getOutputStream);
+        } else {
+            super.resetBuffer();
         }
     }
 
