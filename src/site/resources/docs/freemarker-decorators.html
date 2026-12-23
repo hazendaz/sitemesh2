@@ -30,13 +30,13 @@
 </pre>
 
         <h3>Installation</h3>
-        
+
         <ul>
-        
-        	<li>Download <a 
-        	href="http://freemarker.sourceforge.net/" target="_blank">Freemarker</a> 2.3 (recommended) and copy it into <b><code>[web-app]/WEB-INF/lib</code></b>. 
+
+        	<li>Download <a
+        	href="http://freemarker.sourceforge.net/" target="_blank">Freemarker</a> 2.3 (recommended) and copy it into <b><code>[web-app]/WEB-INF/lib</code></b>.
         	The SiteMesh distribution comes with <b>freemarker.jar</b> v2.3rc3</p></li>
-        	
+
         	<li>Add the following to <b><code>[web-app]/WEB-INF/web.xml</code></b>
         	within the <b><code>&lt;web-app&gt;</code></b> tag:</li>
        	</ul>
@@ -79,17 +79,17 @@
     &lt;/td&gt;
 <#include "/includes/decorators/footer.dec">
 </pre>
-		
+
 	<h3>Context</h3>
-		
+
 		<p>FreemarkerDecoratorServlet puts some things into the context object that you should be aware of: </p>
 
 		<h4>Basic context attributes</h4>
 		<p>
-			<li>It makes all request, request parameters, session, and servlet context attributes available to templates through Request, RequestParameters, Session, and Application variables. For example : 
+			<li>It makes all request, request parameters, session, and servlet context attributes available to templates through Request, RequestParameters, Session, and Application variables. For example :
 			<pre style="border: 1px solid #999999; padding: 5px">${Session["user"]}</pre>
-			</li> 
-		
+			</li>
+
 			<li>The scope variables are also available via automatic scope discovery. That is, writing Application.attrName, Session.attrName, Request.attrName is not mandatory; it's enough to write attrName, and if no such variable was created in the template, it will search the variable in Request, and then in Session, and finally in Application. </li>
 			<pre style="border: 1px solid #999999; padding: 5px">
 &lt;#assign ww=JspTaglibs["/WEB-INF/webwork.tld"]&gt;</pre>
@@ -102,7 +102,7 @@
 &lt;@ww.property value="myVar"/&gt;	</pre>
 			</li>
 		</p>
-		
+
 		<h4>Sitemesh context attributes</h4>
 			<table border="0" cellspacing="10">
 		    <tr>
