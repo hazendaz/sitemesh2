@@ -5,8 +5,8 @@
     Copyright 2011-2026 Hazendaz
 
 -->
-<site name="${project.name}" xmlns="http://maven.apache.org/SITE/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0 https://maven.apache.org/xsd/site-2.0.0.xsd">
+<site name="${project.name}" xmlns="http://maven.apache.org/SITE/2.1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/SITE/2.1.0 https://maven.apache.org/xsd/site-2.1.0.xsd">
     <bannerLeft href="https://github.com/hazendaz">
         <image src="/images/hazendaz-banner.jpg" />
     </bannerLeft>
@@ -28,6 +28,23 @@
         <links>
             <item name="Hazendaz" href="https://github.com/hazendaz" />
         </links>
+        <menu name="Documentation">
+            <item name="Overview" href="docs/index.html" />
+            <item name="Installation" href="docs/install.html" />
+            <item name="Requirements" href="docs/requirements.html" />
+            <item name="Features" href="docs/features.html" />
+            <item name="Decorators" href="docs/decorators.html" />
+            <item name="Decorator Mappers" href="docs/dm.html" />
+            <item name="Flow" href="docs/flow.html" />
+            <item name="Tags" href="docs/tags.html" />
+            <item name="Character Sets" href="docs/charsets.html" />
+            <item name="Velocity Decorators" href="docs/velocity-decorators.html" />
+            <item name="Freemarker Decorators" href="docs/freemarker-decorators.html" />
+            <item name="FAQ" href="docs/faq.html" />
+            <item name="History" href="docs/history.html" />
+            <item name="Test Suite" href="docs/testsuite.html" />
+            <item name="Download" href="docs/download.html" />
+        </menu>
         <menu ref="reports" />
     </body>
 </site>

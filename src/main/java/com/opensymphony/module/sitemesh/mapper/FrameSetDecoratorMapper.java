@@ -30,14 +30,20 @@ import javax.servlet.http.HttpServletRequest;
  * The name of this decorator should be supplied in the <code>decorator</code> property - if no decorator property is
  * supplied, no decorator is applied to frame based pages.
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class FrameSetDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The decorator. */
     private String decorator = null;
+
+    /**
+     * Instantiates a new frame set decorator mapper.
+     */
+    public FrameSetDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

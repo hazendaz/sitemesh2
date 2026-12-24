@@ -29,6 +29,12 @@ public final class State {
                                           // needed.
 
     /**
+     * Instantiates a new state.
+     */
+    public State() {
+    }
+
+    /**
      * Adds the rule.
      *
      * @param rule

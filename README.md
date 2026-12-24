@@ -37,18 +37,9 @@ things.
 -- Requirements         --
 --------------------------
 
-SiteMesh requires a Java Servlet container conforming to the Servlet 2.3
-specification. Versions prior to 2.3 are not enough.
-
-Currently known containers that support this and SiteMesh was tested with:
-
-* Orion 1.5.4 and up                         - http://www.orionserver.com
-* Tomcat 8.5.x and up                        - http://tomcat.apache.org
-* Resin 2.1.11, 2.1.12, 2.1.13 and 3.0.7     - http://www.caucho.com
-* Oracle OC4J 2                              - http://www.oracle.com
-* WebLogic 7.0 SP2, 8.1 and 8.1 SP2          - http://www.bea.com
-* WebSphere 5.0                              - http://www.ibm.com
-* Jetty 4.2.20                               - http://jetty.mortbay.org
+SiteMesh requires a Jakarta Servlet container. The acceptance suite currently
+uses Tomcat 11 through the Cargo Maven plugin. Additional compatible containers
+can be exercised through Cargo profiles.
 
 --------------------------
 -- Installation         --
@@ -70,21 +61,6 @@ Currently known containers that support this and SiteMesh was tested with:
         <filter-name>sitemesh</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
-
- * ORION USERS ONLY. For performance reasons, Orion does not auto-load tab library descriptors
-   from Jars by default. To get passed this you will also have to copy sitemesh-decorator.tld
-   and sitemesh-page.tld to WEB-INF/lib and add the following to WEB-INF/web.xml:
-
-    <taglib>
-        <taglib-uri>http://www.opensymphony.com/sitemesh/decorator</taglib-uri>
-        <taglib-location>/WEB-INF/lib/sitemesh-decorator.tld</taglib-location>
-    </taglib>
-
-    <taglib>
-        <taglib-uri>http://www.opensymphony.com/sitemesh/page</taglib-uri>
-        <taglib-location>/WEB-INF/lib/sitemesh-page.tld</taglib-location>
-    </taglib>
-
 
 --------------------------
 -- Getting started      --

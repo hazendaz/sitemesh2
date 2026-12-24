@@ -31,9 +31,9 @@ import javax.servlet.http.HttpServletRequestWrapper;
  * <p>
  * Contains base methods for storing and accessing page properties. *
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.Page
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class AbstractPage implements Page {
     /**
@@ -203,10 +203,20 @@ public abstract class AbstractPage implements Page {
 
 }
 
+/**
+ * The Class PageRequest.
+ */
 class PageRequest extends HttpServletRequestWrapper {
 
+    /** The request uri. */
     private String requestURI, method, pathInfo, pathTranslated, queryString, servletPath;
 
+    /**
+     * Instantiates a new page request.
+     *
+     * @param request
+     *            the request
+     */
     public PageRequest(HttpServletRequest request) {
         super(request);
         requestURI = request.getRequestURI();

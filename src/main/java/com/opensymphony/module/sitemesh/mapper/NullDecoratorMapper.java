@@ -27,11 +27,17 @@ import javax.servlet.http.HttpServletRequest;
  * DecoratorMapper has intervened. It is used so the parent property does not have to be checked by other
  * DecoratorMappers (null object pattern).
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class NullDecoratorMapper implements DecoratorMapper {
+
+    /**
+     * Instantiates a new null decorator mapper.
+     */
+    public NullDecoratorMapper() {
+    }
 
     /** Does nothing. */
     @Override

@@ -25,10 +25,10 @@ import java.io.Writer;
  * Adds to {@link com.opensymphony.module.sitemesh.parser.AbstractPage} some HTML methods. To implement, follow
  * guidelines of super-class, and implement the 2 abstract methods states below.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.parser.AbstractPage
  * @see com.opensymphony.module.sitemesh.HTMLPage
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class AbstractHTMLPage extends AbstractPage implements HTMLPage {
 

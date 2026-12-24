@@ -18,11 +18,17 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * If no decorator is to be applied to a page, this will ensure the original content gets written out.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3.0
+ *
+ * @author Joe Walnes
  */
 public class NoDecorator extends BaseWebAppDecorator {
+
+    /**
+     * Instantiates a new no decorator.
+     */
+    public NoDecorator() {
+    }
 
     /**
      * Render.

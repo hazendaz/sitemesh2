@@ -18,9 +18,9 @@ import javax.servlet.ServletResponse;
  * Special request dispatcher that will include when an inline decorator includes a resource that uses an internal
  * forward.
  *
- * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
- *
  * @see com.opensymphony.module.sitemesh.taglib.page.ApplyDecoratorTag
+ *
+ * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
  */
 public class RequestDispatcherWrapper implements RequestDispatcher {
 

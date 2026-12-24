@@ -21,6 +21,12 @@ class MockTokenHandler implements TokenHandler {
     private StringBuilder actual = new StringBuilder();
 
     /**
+     * Instantiates a new mock token handler.
+     */
+    MockTokenHandler() {
+    }
+
+    /**
      * Expect text.
      *
      * @param tag

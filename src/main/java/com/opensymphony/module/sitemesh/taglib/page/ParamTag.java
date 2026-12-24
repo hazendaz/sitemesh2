@@ -30,6 +30,12 @@ public class ParamTag extends BodyTagSupport {
     private String name;
 
     /**
+     * Instantiates a new param tag.
+     */
+    public ParamTag() {
+    }
+
+    /**
      * Sets the name.
      *
      * @param name

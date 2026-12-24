@@ -9,9 +9,9 @@ import com.opensymphony.module.sitemesh.util.Container;
 /**
  * Provides details of which tweaks should be used in SiteMesh - necessary because containers behave subtly different.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
+ *
+ * @author Joe Walnes
  */
 public class ContainerTweaks {
 
@@ -20,6 +20,12 @@ public class ContainerTweaks {
 
     /** The container. */
     private final int container = Container.get();
+
+    /**
+     * Instantiates a new container tweaks.
+     */
+    public ContainerTweaks() {
+    }
 
     /**
      * Should auto create session.

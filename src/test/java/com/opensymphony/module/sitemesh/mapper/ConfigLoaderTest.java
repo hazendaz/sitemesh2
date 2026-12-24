@@ -26,6 +26,12 @@ class ConfigLoaderTest {
     private File tempConfigFile;
 
     /**
+     * Instantiates a new config loader test.
+     */
+    ConfigLoaderTest() {
+    }
+
+    /**
      * Setup the unit tests.
      *
      * @throws Exception

@@ -22,9 +22,9 @@ import javax.servlet.http.HttpServletRequest;
 /**
  * Adapts a SiteMesh 2 {@link PageParser} to a SiteMesh 3 {@link ContentProcessor}.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
+ *
+ * @author Joe Walnes
  */
 public class PageParser2ContentProcessor implements ContentProcessor {
 

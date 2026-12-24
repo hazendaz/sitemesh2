@@ -36,6 +36,12 @@ public class FreemarkerDecoratorServlet extends FreemarkerServlet {
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Instantiates a new freemarker decorator servlet.
+     */
+    public FreemarkerDecoratorServlet() {
+    }
+
     @Override
     protected boolean preTemplateProcess(HttpServletRequest request, HttpServletResponse response, Template template,
             TemplateModel templateModel) throws ServletException, IOException {

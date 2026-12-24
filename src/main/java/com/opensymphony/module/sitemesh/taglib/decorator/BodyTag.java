@@ -18,15 +18,21 @@ import com.opensymphony.module.sitemesh.taglib.AbstractTag;
 /**
  * Write original Page body to out.
  *
+ * @see com.opensymphony.module.sitemesh.HTMLPage#writeBody(java.io.Writer)
+ *
  * @author <a href="joe@truemesh.com">Joe Walnes</a>
  * @author <a href="scott@atlassian.com">Scott Farquhar</a>
- *
- * @see com.opensymphony.module.sitemesh.HTMLPage#writeBody(java.io.Writer)
  */
 public class BodyTag extends AbstractTag {
 
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
+
+    /**
+     * Instantiates a new body tag.
+     */
+    public BodyTag() {
+    }
 
     @Override
     public final int doEndTag() {

@@ -34,11 +34,17 @@ import java.io.IOException;
  * To customize the rules used, this class can be extended and have the userDefinedRules() methods overridden.
  * </p>
  *
- * @author Joe Walnes
- *
  * @see HTMLProcessor
+ *
+ * @author Joe Walnes
  */
 public class HTMLPageParser implements PageParser {
+
+    /**
+     * Instantiates a new html page parser.
+     */
+    public HTMLPageParser() {
+    }
 
     @Override
     public Page parse(char[] buffer) throws IOException {

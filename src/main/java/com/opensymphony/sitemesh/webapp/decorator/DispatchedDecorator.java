@@ -23,9 +23,9 @@ import javax.servlet.http.HttpServletResponse;
  * <p>
  * To dispatch to a decorator in another web-app on the same server, use {@link ExternalDispatchedDecorator}.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3.0
+ *
+ * @author Joe Walnes
  */
 public class DispatchedDecorator extends BaseWebAppDecorator {
 

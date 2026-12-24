@@ -16,9 +16,9 @@ import java.util.Arrays;
  * A CustomTag provides a mechanism to manipulate the contents of a Tag. The standard Tag implementations are immutable,
  * however CustomTag allows a copy to be taken of an immutable Tag that can then be manipulated.
  *
- * @author Joe Walnes
- *
  * @see Tag
+ *
+ * @author Joe Walnes
  */
 public class CustomTag implements Tag {
 

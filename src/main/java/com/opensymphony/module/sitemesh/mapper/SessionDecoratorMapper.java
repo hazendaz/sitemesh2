@@ -30,6 +30,12 @@ public class SessionDecoratorMapper extends AbstractDecoratorMapper {
     /** The decorator parameter. */
     private String decoratorParameter = null;
 
+    /**
+     * Instantiates a new session decorator mapper.
+     */
+    public SessionDecoratorMapper() {
+    }
+
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {
         super.init(config, properties, parent);

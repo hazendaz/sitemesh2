@@ -24,6 +24,12 @@ public class DivTag extends AbstractTag {
     /** The div id. */
     protected String divId;
 
+    /**
+     * Instantiates a new div tag.
+     */
+    public DivTag() {
+    }
+
     @Override
     public String getId() {
         return divId;

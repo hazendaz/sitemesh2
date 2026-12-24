@@ -25,16 +25,22 @@ import javax.servlet.http.HttpServletRequest;
 /**
  * The FileDecoratorMapper will treat the name of the decorator as a file-name to use (in the context of the web-app).
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mike@atlassian.com">Mike Cannon-Brookes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.DefaultDecorator
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
+ * @author <a href="mike@atlassian.com">Mike Cannon-Brookes</a>
  */
 public class FileDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The path not available. */
     private boolean pathNotAvailable = false;
+
+    /**
+     * Instantiates a new file decorator mapper.
+     */
+    public FileDecoratorMapper() {
+    }
 
     @Override
     public Decorator getNamedDecorator(HttpServletRequest req, String name) {

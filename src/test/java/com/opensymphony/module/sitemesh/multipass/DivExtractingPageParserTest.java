@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class DivExtractingPageParserTest {
 
     /**
+     * Instantiates a new div extracting page parser test.
+     */
+    DivExtractingPageParserTest() {
+    }
+
+    /**
      * Test replaces top level divs with place holders.
      *
      * @throws IOException

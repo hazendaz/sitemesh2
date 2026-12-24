@@ -9,10 +9,10 @@ import com.opensymphony.module.sitemesh.SitemeshBufferFragment;
 /**
  * Text returned by HTMLTagTokenizer.
  *
- * @author Joe Walnes
- *
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TokenHandler
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TagTokenizer
+ *
+ * @author Joe Walnes
  */
 public interface Text {
 

@@ -32,15 +32,21 @@ import javax.servlet.http.HttpServletRequest;
  * The param name is a string literal (operating system name) you would like to match in the UA-OS header, and the value
  * is what will be appended to the decorator name if the user is using that operating system
  *
- * @author <a href="mailto:schepdawg@yahoo.com">Adam P. Schepis</a>
- *
  * @see com.opensymphony.module.sitemesh.mapper.AbstractDecoratorMapper
+ *
+ * @author <a href="mailto:schepdawg@yahoo.com">Adam P. Schepis</a>
  */
 public class OSDecoratorMapper extends AbstractDecoratorMapper {
     /**
      * Properties holds the parameters that the object was initialized with.
      */
     protected Properties properties;
+
+    /**
+     * Instantiates a new os decorator mapper.
+     */
+    public OSDecoratorMapper() {
+    }
 
     /**
      * Init initializes the OSDecoratorMapper object by setting the parent DecoratorMapper, and loading the

@@ -19,9 +19,9 @@ import javax.servlet.http.HttpServletResponseWrapper;
 /**
  * The Class ContentBufferingResponse.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
+ *
+ * @author Joe Walnes
  */
 public class ContentBufferingResponse extends HttpServletResponseWrapper {
 

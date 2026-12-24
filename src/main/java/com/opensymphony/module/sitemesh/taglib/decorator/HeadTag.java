@@ -23,14 +23,20 @@ import javax.servlet.jsp.JspException;
 /**
  * Write original HTMLPage head to out.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.HTMLPage#writeHead(java.io.Writer)
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class HeadTag extends AbstractTag {
 
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
+
+    /**
+     * Instantiates a new head tag.
+     */
+    public HeadTag() {
+    }
 
     @Override
     public final int doEndTag() throws JspException {

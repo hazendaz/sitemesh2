@@ -1,0 +1,23 @@
+<!--
+
+    SPDX-License-Identifier: Apache-2.0
+    Copyright 2011-2026 Hazendaz
+
+-->
+<html>
+    <head>
+        <title>SiteMesh Test Suite</title>
+    </head>
+    <body>
+        <p>The acceptance suite exercises SiteMesh through HTTP requests to a sample web application. It covers page decoration, inline content, redirects, request handling, response lengths, binary responses, and FreeMarker decoration.</p>
+
+        <p>The suite is a standalone Maven project under <code>testsuite</code>. From the repository root, install the current SiteMesh snapshot and run the suite:</p>
+
+        <pre><code>./mvnw -DskipTests install
+./mvnw -f testsuite/pom.xml test</code></pre>
+
+        <p>The suite starts embedded Tomcat on port 9102. Set <code>-Dtestsuite.port=NNNN</code> to use another port. The embedded tests and their Maven dependencies are defined in <code>testsuite/pom.xml</code>.</p>
+
+        <p>For servers you have already deployed, run the Maven <code>external</code> profile and configure <code>testsuite.config</code> with their URLs. The old Cargo installer matrix for obsolete server releases is retired.</p>
+    </body>
+</html>

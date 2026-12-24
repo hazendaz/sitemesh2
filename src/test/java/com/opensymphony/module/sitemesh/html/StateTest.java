@@ -34,6 +34,12 @@ class StateTest {
     }
 
     /**
+     * Instantiates a new state test.
+     */
+    StateTest() {
+    }
+
+    /**
      * Test maps tag name to rule.
      */
     @Test

@@ -16,10 +16,10 @@ import java.io.Writer;
  * HTMLPage implementation that builds itself based on the incoming 'tag' and 'text' tokens fed to it from the
  * HTMLTagTokenizer.
  *
- * @author Joe Walnes
- *
  * @see com.opensymphony.module.sitemesh.parser.HTMLPageParser
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TagTokenizer
+ *
+ * @author Joe Walnes
  */
 public class TokenizedHTMLPage extends AbstractHTMLPage implements PageBuilder {
 

@@ -18,9 +18,9 @@ import com.opensymphony.module.sitemesh.taglib.AbstractTag;
 /**
  * Write the Page <code>&lt;title&gt;</code> value to out.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.HTMLPage#getTitle()
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class TitleTag extends AbstractTag {
 
@@ -29,6 +29,12 @@ public class TitleTag extends AbstractTag {
 
     /** The default title. */
     private String defaultTitle = null;
+
+    /**
+     * Instantiates a new title tag.
+     */
+    public TitleTag() {
+    }
 
     /**
      * Value to write if no title is found (optional).

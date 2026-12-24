@@ -23,6 +23,12 @@ class HTMLProcessorTest {
     private SitemeshBufferFragment.Builder body;
 
     /**
+     * Instantiates a new html processor test.
+     */
+    HTMLProcessorTest() {
+    }
+
+    /**
      * Creates the processor.
      *
      * @param input

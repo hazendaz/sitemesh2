@@ -38,14 +38,20 @@ import org.slf4j.LoggerFactory;
  * functionality. If anyone has a suggestion on how...</li>
  * </ol>
  *
- * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
- *
  * @see com.opensymphony.module.sitemesh.mapper.ConfigDecoratorMapper
+ *
+ * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
  */
 public class EnvEntryDecoratorMapper extends ConfigDecoratorMapper {
 
     /** The Logger. */
     private static final Logger logger = LoggerFactory.getLogger(EnvEntryDecoratorMapper.class);
+
+    /**
+     * Instantiates a new env entry decorator mapper.
+     */
+    public EnvEntryDecoratorMapper() {
+    }
 
     /**
      * Retrieves the {@link com.opensymphony.module.sitemesh.Decorator} specified by the decorator name. If it's not in

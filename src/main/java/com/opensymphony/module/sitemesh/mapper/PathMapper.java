@@ -44,6 +44,12 @@ public class PathMapper {
     private Map<String, String> mappings = new HashMap<String, String>();
 
     /**
+     * Instantiates a new path mapper.
+     */
+    public PathMapper() {
+    }
+
+    /**
      * Add a key and appropriate matching pattern.
      *
      * @param key

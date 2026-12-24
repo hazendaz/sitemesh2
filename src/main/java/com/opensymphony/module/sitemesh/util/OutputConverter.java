@@ -32,6 +32,12 @@ public class OutputConverter {
     public static final String WORK_AROUND_RESIN_I18N_BUG = "sitemesh.resin.i18n.workaround";
 
     /**
+     * Instantiates a new output converter.
+     */
+    public OutputConverter() {
+    }
+
+    /**
      * Gets the writer.
      *
      * @param out

@@ -13,8 +13,6 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * The Class SiteMeshWebAppContext.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
  */
 public class SiteMeshWebAppContext implements SiteMeshContext {

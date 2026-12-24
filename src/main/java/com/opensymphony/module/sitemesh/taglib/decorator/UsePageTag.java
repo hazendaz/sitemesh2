@@ -24,10 +24,10 @@ import javax.servlet.jsp.PageContext;
  * Depending on the TEI used, the object will be {@link com.opensymphony.module.sitemesh.Page} or
  * {@link com.opensymphony.module.sitemesh.HTMLPage}.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see UsePageTEI
  * @see UseHTMLPageTEI
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class UsePageTag extends AbstractTag {
 
@@ -36,6 +36,12 @@ public class UsePageTag extends AbstractTag {
 
     /** The id. */
     private String id = null;
+
+    /**
+     * Instantiates a new use page tag.
+     */
+    public UsePageTag() {
+    }
 
     /** Set name of variable the Page will be set as. */
     @Override

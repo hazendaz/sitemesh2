@@ -53,11 +53,11 @@ import org.xml.sax.SAXException;
  * <p>
  * This class is used by ConfigDecoratorMapper, and uses PathMapper for pattern matching.
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
- *
  * @see com.opensymphony.module.sitemesh.mapper.ConfigDecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.PathMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
+ * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
  */
 public class ConfigLoader {
 
@@ -89,6 +89,12 @@ public class ConfigLoader {
 
         /** The path mapper. */
         PathMapper pathMapper = new PathMapper();
+
+        /**
+         * Instantiates a new state.
+         */
+        private State() {
+        }
     }
 
     /**

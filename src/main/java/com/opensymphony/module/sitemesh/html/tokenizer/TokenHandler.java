@@ -10,9 +10,9 @@ import com.opensymphony.module.sitemesh.html.Text;
 /**
  * Handler passed to {@link TagTokenizer} that will receive callbacks as 'tags' and 'text' are encountered.
  *
- * @author Joe Walnes
- *
  * @see TagTokenizer
+ *
+ * @author Joe Walnes
  */
 public interface TokenHandler {
 
