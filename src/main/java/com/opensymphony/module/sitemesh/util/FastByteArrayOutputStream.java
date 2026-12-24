@@ -26,9 +26,6 @@ import java.util.LinkedList;
  * A speedy implementation of ByteArrayOutputStream. It's not synchronized, and it does not copy buffers when it's
  * expanded. There's also no copying of the internal buffer if it's contents is extracted with the writeTo(stream)
  * method.
- *
- * @author Rickard �berg
- * @author <a href="mailto:scott@atlassian.com">Scott Farquhar</a>
  */
 public class FastByteArrayOutputStream extends ByteArrayOutputStream {
 

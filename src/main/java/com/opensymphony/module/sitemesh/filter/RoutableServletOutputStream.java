@@ -16,8 +16,6 @@ import javax.servlet.WriteListener;
  * Provides a ServletOutputStream that routes through to another ServletOutputStream, however the destination can be
  * changed at any point. The destination can be passed in using a factory, so it will not be created until it's actually
  * needed.
- *
- * @author Joe Walnes
  */
 public class RoutableServletOutputStream extends ServletOutputStream {
 

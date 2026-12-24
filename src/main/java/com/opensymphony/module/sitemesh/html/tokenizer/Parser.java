@@ -23,8 +23,6 @@ import java.io.IOException;
  * Looks for patterns of tokens in the Lexer and translates these to calls to pass to the TokenHandler.
  *
  * @see TagTokenizer
- *
- * @author Joe Walnes
  */
 public class Parser extends Lexer {
 

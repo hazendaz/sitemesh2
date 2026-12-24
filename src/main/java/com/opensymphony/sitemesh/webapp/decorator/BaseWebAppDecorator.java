@@ -20,8 +20,6 @@ import javax.servlet.http.HttpServletResponse;
  * Convenient base class for all Java web-app based decorators that make use of the Servlet API.
  *
  * @since SiteMesh 3.0
- *
- * @author Joe Walnes
  */
 public abstract class BaseWebAppDecorator implements Decorator {
 

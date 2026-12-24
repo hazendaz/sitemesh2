@@ -15,8 +15,6 @@ import testsuite.tester.WebTest;
 
 /**
  * Test that the default welcome pages work ok (i.e. default.jsp).
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class WelcomePageTest extends WebTest {
 

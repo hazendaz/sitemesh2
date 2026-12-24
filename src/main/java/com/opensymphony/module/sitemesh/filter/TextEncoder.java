@@ -17,10 +17,6 @@ import java.nio.charset.CodingErrorAction;
 
 /**
  * Converts text stored in byte[] to char[] using specified encoding.
- *
- * @author <a href="mailto:scott@atlassian.com">Scott Farquhar</a>
- * @author <a href="mailto:hani@formicary.net">Hani Suleiman</a>
- * @author Joe Walnes
  */
 public class TextEncoder {
 

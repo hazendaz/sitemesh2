@@ -12,8 +12,6 @@ import java.io.IOException;
  * The Interface ContentProcessor.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public interface ContentProcessor {
 

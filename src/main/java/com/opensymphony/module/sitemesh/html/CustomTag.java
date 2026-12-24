@@ -17,8 +17,6 @@ import java.util.Arrays;
  * however CustomTag allows a copy to be taken of an immutable Tag that can then be manipulated.
  *
  * @see Tag
- *
- * @author Joe Walnes
  */
 public class CustomTag implements Tag {
 

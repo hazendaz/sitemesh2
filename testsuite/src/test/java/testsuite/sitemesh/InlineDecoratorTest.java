@@ -17,8 +17,6 @@ import testsuite.tester.WebTest;
 
 /**
  * The Class InlineDecoratorTest.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class InlineDecoratorTest extends WebTest {
 

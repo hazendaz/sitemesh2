@@ -25,8 +25,6 @@ import org.apache.tapestry.valid.RenderString;
  * <html jwcid="@Shell" title="sitemesh:title">
  * }
  * </pre>
- *
- * @author Erik Hatcher
  */
 public final class Util {
 

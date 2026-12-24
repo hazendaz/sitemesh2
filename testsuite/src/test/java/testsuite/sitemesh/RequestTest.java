@@ -18,8 +18,6 @@ import testsuite.tester.WebTest;
 
 /**
  * The Class RequestTest.
- *
- * @author Joe Walnes
  */
 public class RequestTest extends WebTest {
 

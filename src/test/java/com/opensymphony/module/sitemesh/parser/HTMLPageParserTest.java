@@ -39,8 +39,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * Test case for HTMLPageParser implementations. See parser-tests/readme.txt.
- *
- * @author Joe Walnes
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class HTMLPageParserTest {

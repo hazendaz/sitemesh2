@@ -55,9 +55,6 @@ import org.xml.sax.SAXException;
  *
  * @see com.opensymphony.module.sitemesh.mapper.ConfigDecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.PathMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
  */
 public class ConfigLoader {
 

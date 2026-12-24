@@ -9,15 +9,11 @@ import com.opensymphony.module.sitemesh.html.CustomTag;
 import com.opensymphony.module.sitemesh.html.Tag;
 
 /**
- * Very simple rule for replacing all occurences of one tag with another.
+ * Very simple rule for replacing all occurrences of one tag with another.
  * <p>
  * For example, to convert all &lt;b&gt; tags to &lt;strong&gt;:
- * </p>
  * <p>
  * html.addRule(new TagReplaceRule("b", "strong"));
- * </p>
- *
- * @author Joe Walnes
  */
 public class TagReplaceRule extends BasicRule {
 

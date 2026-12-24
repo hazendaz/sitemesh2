@@ -45,8 +45,6 @@ import javax.servlet.http.HttpServletRequest;
  * 'match.MSIE'=ie , 'match.Lynx'=plain .
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class AgentDecoratorMapper extends AbstractDecoratorMapper {
 

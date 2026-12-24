@@ -28,8 +28,6 @@ import freemarker.template.TemplateModel;
 
 /**
  * Servlet that allows Freemarker templates to be used as decorators.
- *
- * @author <a href="mailto:richard.hallier@freesbee.fr">Richard HALLIER</a>
  */
 public class FreemarkerDecoratorServlet extends FreemarkerServlet {
 

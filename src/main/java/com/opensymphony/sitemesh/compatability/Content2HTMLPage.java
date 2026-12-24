@@ -19,8 +19,6 @@ import javax.servlet.http.HttpServletRequest;
  * Adapts a SiteMesh 3 {@link Content} to a SiteMesh 2 {@link HTMLPage}.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class Content2HTMLPage implements HTMLPage {
 

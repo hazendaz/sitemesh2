@@ -14,8 +14,6 @@ import testsuite.tester.WebTest;
 
 /**
  * Tests multipass feature of SM.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class MultipassTest extends WebTest {
 

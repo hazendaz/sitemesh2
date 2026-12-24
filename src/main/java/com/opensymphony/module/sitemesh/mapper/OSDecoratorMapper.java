@@ -33,8 +33,6 @@ import javax.servlet.http.HttpServletRequest;
  * is what will be appended to the decorator name if the user is using that operating system
  *
  * @see com.opensymphony.module.sitemesh.mapper.AbstractDecoratorMapper
- *
- * @author <a href="mailto:schepdawg@yahoo.com">Adam P. Schepis</a>
  */
 public class OSDecoratorMapper extends AbstractDecoratorMapper {
     /**

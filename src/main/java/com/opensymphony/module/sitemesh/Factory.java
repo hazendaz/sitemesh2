@@ -28,8 +28,6 @@ import javax.naming.InitialContext;
  * <p>
  * The actual Factory method used is determined by the enviroment entry <code>sitemesh.factory</code>. If this doesn't
  * exist, it defaults to {@link com.opensymphony.module.sitemesh.factory.DefaultFactory} .
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class Factory implements PageParserSelector {
 

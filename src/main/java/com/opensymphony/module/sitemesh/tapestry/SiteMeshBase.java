@@ -10,8 +10,6 @@ import org.apache.tapestry.BaseComponent;
 
 /**
  * Base class for Tapestry decorator components.
- *
- * @author Erik Hatcher
  */
 public class SiteMeshBase extends BaseComponent {
 

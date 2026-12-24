@@ -10,8 +10,6 @@ import com.opensymphony.module.sitemesh.util.Container;
  * Provides details of which tweaks should be used in SiteMesh - necessary because containers behave subtly different.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class ContainerTweaks {
 

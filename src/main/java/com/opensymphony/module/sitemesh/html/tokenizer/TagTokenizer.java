@@ -19,8 +19,6 @@ package com.opensymphony.module.sitemesh.html.tokenizer;
  *
  * @see TokenHandler
  * @see com.opensymphony.module.sitemesh.parser.HTMLPageParser
- *
- * @author Joe Walnes
  */
 public class TagTokenizer {
 

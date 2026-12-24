@@ -34,8 +34,6 @@ import javax.servlet.http.HttpServletRequest;
  * imaginative purposes.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class PrintableDecoratorMapper extends AbstractDecoratorMapper {
 

@@ -22,8 +22,6 @@ import javax.servlet.http.HttpServletResponse;
  * {@link com.opensymphony.sitemesh.Decorator}.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class OldDecorator2NewDecorator extends BaseWebAppDecorator implements RequestConstants {
 

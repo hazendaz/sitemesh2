@@ -32,8 +32,6 @@ import javax.servlet.http.HttpServletRequestWrapper;
  * Contains base methods for storing and accessing page properties. *
  *
  * @see com.opensymphony.module.sitemesh.Page
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class AbstractPage implements Page {
     /**

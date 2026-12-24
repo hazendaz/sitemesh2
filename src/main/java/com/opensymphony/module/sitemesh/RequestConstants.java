@@ -21,8 +21,6 @@ package com.opensymphony.module.sitemesh;
  * @see com.opensymphony.module.sitemesh.taglib.page.ApplyDecoratorTag
  * @see com.opensymphony.module.sitemesh.mapper.InlineDecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.RobotDecoratorMapper
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public interface RequestConstants {
 

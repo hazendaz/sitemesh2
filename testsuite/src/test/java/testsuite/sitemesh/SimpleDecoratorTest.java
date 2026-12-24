@@ -15,9 +15,6 @@ import testsuite.tester.WebTest;
 
 /**
  * The Class SimpleDecoratorTest.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mailto:scott@atlassian.com">Scott Farquhar</a>
  */
 public class SimpleDecoratorTest extends WebTest {
 

@@ -29,8 +29,6 @@ import javax.servlet.http.HttpServletRequest;
  * returned from either of these, then they should delegate to their superclass.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class AbstractDecoratorMapper implements DecoratorMapper {
 

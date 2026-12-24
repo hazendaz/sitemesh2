@@ -26,8 +26,6 @@ import javax.servlet.jsp.PageContext;
  *
  * @see UsePageTEI
  * @see UseHTMLPageTEI
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class UsePageTag extends AbstractTag {
 

@@ -35,8 +35,6 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Servlet that allows Velocity templates to be used as decorators.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class VelocityDecoratorServlet extends VelocityViewServlet {
 

@@ -21,8 +21,6 @@ import java.util.Map;
 
 /**
  * HTMLPage implementation produced by FastPageParser.
- *
- * @author <a href="mailto:salaman@qoretech.com">Victor Salaman</a>
  */
 public final class FastPage extends AbstractHTMLPage {
 

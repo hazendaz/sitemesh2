@@ -33,9 +33,6 @@ import org.slf4j.LoggerFactory;
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.DefaultDecorator
  * @see com.opensymphony.module.sitemesh.mapper.ConfigLoader
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mcannon@internet.com">Mike Cannon-Brookes</a>
  */
 public class ConfigDecoratorMapper extends AbstractDecoratorMapper {
 

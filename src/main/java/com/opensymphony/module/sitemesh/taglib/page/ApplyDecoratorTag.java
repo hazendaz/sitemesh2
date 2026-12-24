@@ -59,8 +59,6 @@ import javax.servlet.jsp.tagext.BodyTagSupport;
  * The (optional) decorator attribute is the name of the {@link com.opensymphony.module.sitemesh.Decorator} to apply to
  * the included page. Note that the implementation of {@link com.opensymphony.module.sitemesh.DecoratorMapper} can
  * overide this.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class ApplyDecoratorTag extends BodyTagSupport implements RequestConstants {
 

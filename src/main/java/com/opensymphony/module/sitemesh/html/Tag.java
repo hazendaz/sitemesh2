@@ -13,8 +13,6 @@ import com.opensymphony.module.sitemesh.SitemeshBufferFragment;
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TokenHandler
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TagTokenizer
  * @see CustomTag
- *
- * @author Joe Walnes
  */
 public interface Tag {
 

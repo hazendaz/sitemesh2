@@ -33,10 +33,6 @@ import java.util.Map;
  * String result1 = pm.get("/mydir/myfile.xml"); // returns "two";<br>
  * String result2 = pm.get("/mydir/otherdir/admin/myfile.html"); // returns "five";<br>
  * </code></blockquote>
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mailto:mcannon@internet.com">Mike Cannon-Brookes</a>
- * @author <a href="mailto:hani@formicary.net">Hani Suleiman</a>
  */
 public class PathMapper {
 

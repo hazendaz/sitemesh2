@@ -40,8 +40,6 @@ import javax.servlet.http.HttpServletRequest;
  * property.2=meta.decorator .
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class PageDecoratorMapper extends AbstractDecoratorMapper {
 

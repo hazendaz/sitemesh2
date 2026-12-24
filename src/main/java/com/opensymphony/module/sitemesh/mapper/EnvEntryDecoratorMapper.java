@@ -39,8 +39,6 @@ import org.slf4j.LoggerFactory;
  * </ol>
  *
  * @see com.opensymphony.module.sitemesh.mapper.ConfigDecoratorMapper
- *
- * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
  */
 public class EnvEntryDecoratorMapper extends ConfigDecoratorMapper {
 

@@ -8,8 +8,6 @@ package com.opensymphony.sitemesh;
  * The Interface Decorator.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public interface Decorator {
 

@@ -20,8 +20,6 @@ import java.util.regex.Pattern;
  * // add more TextFilters and TagRules
  * processor.process();
  * </pre>
- *
- * @author Joe Walnes
  */
 public class RegexReplacementTextFilter implements TextFilter {
 

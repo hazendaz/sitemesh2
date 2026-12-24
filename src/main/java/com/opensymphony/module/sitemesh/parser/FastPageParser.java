@@ -30,8 +30,6 @@ import java.util.Map;
  * Produces FastPage.
  *
  * @deprecated Use HTMLPageParser instead - it performs better and is more extensible.
- *
- * @author <a href="mailto:salaman@qoretech.com">Victor Salaman</a>
  */
 @Deprecated
 public final class FastPageParser implements PageParser {

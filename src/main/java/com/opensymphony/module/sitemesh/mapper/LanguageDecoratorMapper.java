@@ -31,21 +31,16 @@ import javax.servlet.http.HttpServletRequest;
  * suitable Decorator (using the "Accept-Language" HTTP header).
  * <p>
  * This can be useful for supplying different versions of the same content for different languages.
- * </p>
  * <p>
  * When LanguageDecoratorMapper is in the chain, it will request the appropriate Decorator from its parent. It will then
  * add an extention to the filename of the Decorator, and if that file exists it shall be used as the Decorator instead.
  * For example, if the Decorator path is <code>/blah.jsp</code> and the detected preferred language is <code>en</code>,
  * the path <code>/blah-en.jsp</code> shall be used.
- * </p>
  * <p>
  * The language mappings are configured by passing properties with <code>match.</code> as a prefix. For example:
  * 'match.en'=engl , 'match.nl'=dutch .
- * </p>
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
  */
 public class LanguageDecoratorMapper extends AbstractDecoratorMapper {
 

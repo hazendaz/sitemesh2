@@ -8,8 +8,6 @@ package com.opensymphony.sitemesh;
  * The Interface SiteMeshContext.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public interface SiteMeshContext {
 

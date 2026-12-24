@@ -30,8 +30,6 @@ import javax.servlet.http.HttpServletRequest;
  * name of the decorator which will be mapped.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author Paul Hammant
  */
 public class CookieDecoratorMapper extends AbstractDecoratorMapper {
 

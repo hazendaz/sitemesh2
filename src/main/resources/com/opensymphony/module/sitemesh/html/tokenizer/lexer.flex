@@ -1,8 +1,6 @@
 /*
  * This is the definition (lexer.flex) for the auto-generated lexer (Lexer.java) created by JFlex <http://jflex.de/>.
  * Maven regenerates Lexer.java from this definition during generate-sources.
- *
- * @author Joe Walnes
  */
 
 // class headers

@@ -31,8 +31,6 @@ import javax.servlet.http.HttpSession;
  * The name of this decorator should be supplied in the <code>decorator</code> property.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
  */
 public class RobotDecoratorMapper extends AbstractDecoratorMapper {
 
@@ -50,7 +48,6 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
      * <a href="http://www.robotstxt.org/wc/active.html">here</a>).
      * <p>
      * NOTE: To avoid bad detection:
-     * </p>
      * <ul>
      * <li>Robots with ID of 2 letters only were removed</li>
      * <li>Robot called "webs" were removed</li>

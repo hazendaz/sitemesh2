@@ -10,8 +10,6 @@ package com.opensymphony.sitemesh;
  * Note: Since SiteMesh 3, this replaces the DecoratorMapper.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public interface DecoratorSelector {
 

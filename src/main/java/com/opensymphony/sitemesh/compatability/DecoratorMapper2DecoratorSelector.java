@@ -18,8 +18,6 @@ import javax.servlet.http.HttpServletRequest;
  * Adapts a SiteMesh 2 {@link DecoratorMapper} to a SiteMesh 2 {@link DecoratorSelector}.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class DecoratorMapper2DecoratorSelector implements DecoratorSelector {
 

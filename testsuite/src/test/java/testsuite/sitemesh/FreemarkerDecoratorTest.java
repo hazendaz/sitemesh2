@@ -15,8 +15,6 @@ import testsuite.tester.WebTest;
 
 /**
  * The Class FreemarkerDecoratorTest.
- *
- * @author <a href="mailto:richard.hallier@freesbee.fr">Richard Hallier</a>
  */
 public class FreemarkerDecoratorTest extends WebTest {
     /**

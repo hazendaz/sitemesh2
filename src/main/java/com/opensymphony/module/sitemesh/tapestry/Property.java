@@ -22,8 +22,6 @@ import org.apache.hivemind.HiveMind;
  *       "ognl:@org.opensymphony.module.sitemesh.tapestry@Util.getProperty('onload', requestCycle)"/>
  * }
  * </pre>
- *
- * @author Erik Hatcher
  */
 public abstract class Property extends SiteMeshBase {
 

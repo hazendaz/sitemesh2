@@ -27,9 +27,6 @@ import javax.servlet.http.HttpServletRequest;
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.DefaultDecorator
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mike@atlassian.com">Mike Cannon-Brookes</a>
  */
 public class FileDecoratorMapper extends AbstractDecoratorMapper {
 
