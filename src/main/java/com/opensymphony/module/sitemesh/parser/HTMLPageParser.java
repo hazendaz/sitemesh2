@@ -26,17 +26,12 @@ import com.opensymphony.module.sitemesh.html.rules.TitleExtractingRule;
 import java.io.IOException;
 
 /**
- * <p>
  * Builds an HTMLPage object from an HTML document. This behaves similarly to the FastPageParser, however it's a
  * complete rewrite that is simpler to add custom features to such as extraction and transformation of elements.
- * </p>
  * <p>
  * To customize the rules used, this class can be extended and have the userDefinedRules() methods overridden.
- * </p>
  *
  * @see HTMLProcessor
- *
- * @author Joe Walnes
  */
 public class HTMLPageParser implements PageParser {
 

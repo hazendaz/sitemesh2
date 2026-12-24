@@ -13,8 +13,6 @@ import jakarta.servlet.http.HttpServletRequestWrapper;
 
 /**
  * Will wrap a request for the {@link RequestDispatcherWrapper}.
- *
- * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
  */
 public class PageRequestWrapper extends HttpServletRequestWrapper {
 

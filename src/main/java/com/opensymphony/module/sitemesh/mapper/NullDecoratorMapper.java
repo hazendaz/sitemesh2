@@ -28,8 +28,6 @@ import java.util.Properties;
  * DecoratorMappers (null object pattern).
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class NullDecoratorMapper implements DecoratorMapper {
 

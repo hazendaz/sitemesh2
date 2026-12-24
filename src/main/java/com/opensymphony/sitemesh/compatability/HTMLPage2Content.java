@@ -14,8 +14,6 @@ import java.io.Writer;
  * Adapts a SiteMesh 2 {@link HTMLPage} to a SiteMesh 3 {@link Content}.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class HTMLPage2Content implements Content {
 

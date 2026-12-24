@@ -18,8 +18,6 @@ import java.io.Writer;
 /**
  * Provides a PrintWriter that routes through to another PrintWriter, however the destination can be changed at any
  * point. The destination can be passed in using a factory, so it will not be created until it's actually needed.
- *
- * @author Joe Walnes
  */
 public class RoutablePrintWriter extends PrintWriter implements SitemeshWriter {
 

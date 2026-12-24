@@ -26,8 +26,6 @@ import java.io.Writer;
 
 /**
  * Convenience implementation of Tag containing generice methods required by all (or most) taglibs.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class AbstractTag extends BodyTagSupport implements RequestConstants {
 

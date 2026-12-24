@@ -27,8 +27,6 @@ import org.xml.sax.SAXException;
 /**
  * Extended JUnit TestCase. Has default constructor (for convenience), a setContext() method called by the suite to set
  * the name of the test, the WebConversation and the Server.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class WebTest {
 

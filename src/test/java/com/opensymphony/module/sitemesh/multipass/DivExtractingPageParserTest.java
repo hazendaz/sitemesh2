@@ -15,8 +15,6 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The Class DivExtractingPageParserTest.
- *
- * @author Joe Walnes
  */
 class DivExtractingPageParserTest {
 

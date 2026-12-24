@@ -16,8 +16,6 @@ import jakarta.servlet.ServletContext;
  * To dispatch to a decorator in the same web-app, use {@link DispatchedDecorator}.
  *
  * @since SiteMesh 3.0
- *
- * @author Joe Walnes
  */
 public class ExternalDispatchedDecorator extends DispatchedDecorator {
 

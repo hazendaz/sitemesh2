@@ -18,8 +18,6 @@ package com.opensymphony.module.sitemesh.taglib.decorator;
  *
  * @see UsePageTag
  * @see UsePageTEI
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class UseHTMLPageTEI extends UsePageTEI {
     /**

@@ -20,8 +20,6 @@ import java.io.IOException;
  * The Class ContentBufferingResponse.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class ContentBufferingResponse extends HttpServletResponseWrapper {
 

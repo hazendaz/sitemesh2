@@ -28,8 +28,6 @@ import jakarta.servlet.http.HttpServletRequest;
  * passed across from the page:applyDecorator tag.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class InlineDecoratorMapper extends AbstractDecoratorMapper implements RequestConstants {
     /**

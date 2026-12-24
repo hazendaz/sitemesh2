@@ -11,8 +11,6 @@ import java.io.Writer;
  * The Interface Content.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public interface Content {
 

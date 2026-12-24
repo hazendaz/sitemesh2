@@ -23,8 +23,6 @@ import java.io.IOException;
  * Adapts a SiteMesh 2 {@link PageParser} to a SiteMesh 3 {@link ContentProcessor}.
  *
  * @since SiteMesh 3
- *
- * @author Joe Walnes
  */
 public class PageParser2ContentProcessor implements ContentProcessor {
 

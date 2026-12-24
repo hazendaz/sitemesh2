@@ -18,8 +18,6 @@ import testsuite.tester.WebTest;
 
 /**
  * Test basic capabilities of web-app - no sitemesh specific stuff.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class BasicPageTest extends WebTest {
 

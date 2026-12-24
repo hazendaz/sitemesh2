@@ -21,8 +21,6 @@ import org.slf4j.LoggerFactory;
 
 /**
  * The Class DebugResponseWrapper.
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class DebugResponseWrapper extends HttpServletResponseWrapper {
 

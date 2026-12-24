@@ -31,8 +31,6 @@ import java.util.Properties;
  * supplied, no decorator is applied to frame based pages.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class FrameSetDecoratorMapper extends AbstractDecoratorMapper {
 

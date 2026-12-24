@@ -22,8 +22,6 @@ import java.io.Writer;
  * Write property of Page to out.
  *
  * @see com.opensymphony.module.sitemesh.Page#getProperty(java.lang.String)
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class PropertyTag extends AbstractTag {
 

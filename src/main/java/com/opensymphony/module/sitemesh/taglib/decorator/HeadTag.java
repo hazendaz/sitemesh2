@@ -24,8 +24,6 @@ import java.io.IOException;
  * Write original HTMLPage head to out.
  *
  * @see com.opensymphony.module.sitemesh.HTMLPage#writeHead(java.io.Writer)
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class HeadTag extends AbstractTag {
 

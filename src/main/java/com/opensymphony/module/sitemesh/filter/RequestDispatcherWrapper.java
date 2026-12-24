@@ -19,8 +19,6 @@ import java.io.IOException;
  * forward.
  *
  * @see com.opensymphony.module.sitemesh.taglib.page.ApplyDecoratorTag
- *
- * @author <a href="mailto:joeo@enigmastation.com">Joseph B. Ottinger</a>
  */
 public class RequestDispatcherWrapper implements RequestDispatcher {
 

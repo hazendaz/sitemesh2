@@ -6,8 +6,6 @@ package com.opensymphony.module.sitemesh;
 
 /**
  * The Interface PageParserSelector.
- *
- * @author Joe Walnes
  */
 public interface PageParserSelector {
 
@@ -26,7 +24,7 @@ public interface PageParserSelector {
      * <p>
      * For example, if the supplied parameter is <code>text/html</code> a parser shall be returned that can parse HTML
      * accordingly.
-     * </p>
+     * <p>
      * Never returns null.
      *
      * @param contentType

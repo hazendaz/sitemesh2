@@ -18,8 +18,6 @@ import java.io.Writer;
  *
  * @see com.opensymphony.module.sitemesh.parser.HTMLPageParser
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TagTokenizer
- *
- * @author Joe Walnes
  */
 public class TokenizedHTMLPage extends AbstractHTMLPage implements PageBuilder {
 

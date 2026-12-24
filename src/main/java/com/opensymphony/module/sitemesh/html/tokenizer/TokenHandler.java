@@ -11,8 +11,6 @@ import com.opensymphony.module.sitemesh.html.Text;
  * Handler passed to {@link TagTokenizer} that will receive callbacks as 'tags' and 'text' are encountered.
  *
  * @see TagTokenizer
- *
- * @author Joe Walnes
  */
 public interface TokenHandler {
 

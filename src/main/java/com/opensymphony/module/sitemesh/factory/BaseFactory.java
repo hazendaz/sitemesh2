@@ -27,8 +27,6 @@ import java.util.Properties;
 
 /**
  * Base Factory implementation. Provides utility methods for implementation.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class BaseFactory extends Factory {
 
@@ -75,7 +73,6 @@ public abstract class BaseFactory extends Factory {
      * <p>
      * For example, if the supplied parameter is <code>text/html</code> a parser shall be returned that can parse HTML
      * accordingly. Returns null if no parser can be found for the supplied content type.
-     * </p>
      *
      * @param contentType
      *            The MIME content-type of the data to be parsed

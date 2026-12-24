@@ -24,8 +24,6 @@ import java.io.IOException;
  * To dispatch to a decorator in another web-app on the same server, use {@link ExternalDispatchedDecorator}.
  *
  * @since SiteMesh 3.0
- *
- * @author Joe Walnes
  */
 public class DispatchedDecorator extends BaseWebAppDecorator {
 

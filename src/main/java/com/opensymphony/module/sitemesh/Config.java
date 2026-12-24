@@ -19,8 +19,6 @@ import jakarta.servlet.ServletContext;
 
 /**
  * Common interface to ServletConfig and FilterConfig (since jakarta.servlet.Config was removed from 2.3 spec).
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class Config {
 

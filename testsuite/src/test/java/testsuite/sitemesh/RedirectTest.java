@@ -15,8 +15,6 @@ import testsuite.tester.WebTest;
 
 /**
  * Test no problems with redirections, forwards and includes.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class RedirectTest extends WebTest {
 

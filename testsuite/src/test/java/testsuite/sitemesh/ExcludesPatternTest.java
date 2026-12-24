@@ -16,8 +16,6 @@ import testsuite.tester.WebTest;
 
 /**
  * The Class ExcludesPatternTest.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class ExcludesPatternTest extends WebTest {
 

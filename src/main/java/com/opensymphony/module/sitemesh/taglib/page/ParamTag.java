@@ -18,8 +18,6 @@ import jakarta.servlet.jsp.tagext.Tag;
 
 /**
  * Add a parameter to the inline Decorator, as if specified in the Page.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class ParamTag extends BodyTagSupport {
 

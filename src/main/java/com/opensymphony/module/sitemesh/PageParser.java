@@ -24,8 +24,6 @@ import java.io.IOException;
  * {@link com.opensymphony.module.sitemesh.Factory} .
  * <p>
  * A single PageParser is reused, therefore the parse() methods need to be thread-safe.
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public interface PageParser {
 

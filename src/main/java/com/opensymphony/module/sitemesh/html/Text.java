@@ -11,8 +11,6 @@ import com.opensymphony.module.sitemesh.SitemeshBufferFragment;
  *
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TokenHandler
  * @see com.opensymphony.module.sitemesh.html.tokenizer.TagTokenizer
- *
- * @author Joe Walnes
  */
 public interface Text {
 

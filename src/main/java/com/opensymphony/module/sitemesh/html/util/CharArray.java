@@ -11,8 +11,6 @@ import java.io.PrintWriter;
  * <p>
  * It provides basic functionality to handle dynamically-growing char arrays as quickly as possible. This class is not
  * threadsafe.
- *
- * @author Chris Miller
  */
 public class CharArray {
 

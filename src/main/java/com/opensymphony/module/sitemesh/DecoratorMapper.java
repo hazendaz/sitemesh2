@@ -23,8 +23,6 @@ import java.util.Properties;
  * <p>
  * Implementations of this are returned by the {@link com.opensymphony.module.sitemesh.Factory}, and should be
  * thread-safe.
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public interface DecoratorMapper {
 
@@ -48,7 +46,6 @@ public interface DecoratorMapper {
      * <p>
      * The implementation can determine the result based on the actual request or the data of the parsed page. Typically
      * this would call <code>getNamedDecorator()</code> which would delegate to a parent DecoratorMapper.
-     * </p>
      *
      * @param request
      *            the request

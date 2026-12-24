@@ -23,8 +23,6 @@ import java.io.PrintWriter;
 /**
  * When SiteMesh is activated for a request, the contents of the response are stored in this buffer, where they can
  * later be accessed as a parsed Page object.
- *
- * @author Joe Walnes
  */
 public class Buffer {
 

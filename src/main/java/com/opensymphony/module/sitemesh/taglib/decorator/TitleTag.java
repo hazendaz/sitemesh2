@@ -19,8 +19,6 @@ import com.opensymphony.module.sitemesh.taglib.AbstractTag;
  * Write the Page <code>&lt;title&gt;</code> value to out.
  *
  * @see com.opensymphony.module.sitemesh.HTMLPage#getTitle()
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class TitleTag extends AbstractTag {
 

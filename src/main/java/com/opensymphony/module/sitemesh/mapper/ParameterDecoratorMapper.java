@@ -42,8 +42,6 @@ import java.util.Properties;
  * myurl.jsp?decorator=mydecorator and myurl.jsp?decorator=mydecorator&amp;confirm=false will not return any decorator.
  *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
- *
- * @author <a href="mailto:mcannon@internet.com">Mike Cannon-Brookes</a>
  */
 public class ParameterDecoratorMapper extends AbstractDecoratorMapper {
 

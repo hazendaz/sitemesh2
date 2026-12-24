@@ -22,12 +22,10 @@ import java.io.Writer;
  * The page is parsed and the <code>&lt;title&gt;</code>, <code>&lt;head&gt;</code> (minus the
  * <code>&lt;title&gt;</code>) and <code>&lt;body&gt;</code> are split into chunks. These can then be used by a
  * {@link com.opensymphony.module.sitemesh.Decorator}. Properties are also extracted from the HTML.
- * </p>
  * <h2>Page Properties</h2>
  * <p>
  * When the page is parsed, values from certain tags are added to the properties to allow easy access to them. The
  * following tags have properties extracted from them.
- * </p>
  * <ul>
  * <li><b>HTML Tag</b><br>
  * All attributes of the <code>&lt;html&gt;</code> tag shall be added as properties.</li>
@@ -65,8 +63,6 @@ import java.io.Writer;
  * body.bgcolor=green
  * }
  * </pre>
- *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public interface HTMLPage extends Page {
 

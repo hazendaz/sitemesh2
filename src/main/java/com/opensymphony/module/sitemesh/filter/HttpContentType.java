@@ -6,8 +6,6 @@ package com.opensymphony.module.sitemesh.filter;
 
 /**
  * Extracts the type and encoding from an HTTP Content-Type header.
- *
- * @author Scott Farquhar
  */
 public class HttpContentType {
 

@@ -22,8 +22,6 @@ import jakarta.servlet.jsp.tagext.VariableInfo;
  *
  * @see UsePageTag
  * @see UseHTMLPageTEI
- *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class UsePageTEI extends TagExtraInfo {
 
