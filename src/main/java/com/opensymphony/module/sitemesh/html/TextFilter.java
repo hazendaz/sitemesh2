@@ -12,11 +12,11 @@ package com.opensymphony.module.sitemesh.html;
  * added.
  * </p>
  *
- * @author Joe Walnes
- *
  * @see HTMLProcessor
  * @see State
  * @see com.opensymphony.module.sitemesh.html.rules.RegexReplacementTextFilter
+ *
+ * @author Joe Walnes
  */
 public interface TextFilter {
 

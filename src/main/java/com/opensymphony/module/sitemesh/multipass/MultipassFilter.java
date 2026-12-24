@@ -23,6 +23,12 @@ import java.io.IOException;
 public class MultipassFilter extends SiteMeshFilter {
 
     /**
+     * Instantiates a new multipass filter.
+     */
+    public MultipassFilter() {
+    }
+
+    /**
      * Write decorator.
      *
      * @param response

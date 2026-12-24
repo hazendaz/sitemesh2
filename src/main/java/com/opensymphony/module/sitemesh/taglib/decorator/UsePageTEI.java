@@ -20,12 +20,18 @@ import jakarta.servlet.jsp.tagext.VariableInfo;
 /**
  * TagExtraInfo implementation to expose Page object as variable.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see UsePageTag
  * @see UseHTMLPageTEI
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class UsePageTEI extends TagExtraInfo {
+
+    /**
+     * Instantiates a new use page tei.
+     */
+    public UsePageTEI() {
+    }
 
     /**
      * Gets the type.

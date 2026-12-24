@@ -30,12 +30,12 @@ import org.slf4j.LoggerFactory;
  * Default implementation of DecoratorMapper. Reads decorators and mappings from the <code>config</code> property
  * (default '/WEB-INF/decorators.xml').
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- * @author <a href="mcannon@internet.com">Mike Cannon-Brookes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.DefaultDecorator
  * @see com.opensymphony.module.sitemesh.mapper.ConfigLoader
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
+ * @author <a href="mcannon@internet.com">Mike Cannon-Brookes</a>
  */
 public class ConfigDecoratorMapper extends AbstractDecoratorMapper {
 
@@ -44,6 +44,12 @@ public class ConfigDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The config loader. */
     private ConfigLoader configLoader = null;
+
+    /**
+     * Instantiates a new config decorator mapper.
+     */
+    public ConfigDecoratorMapper() {
+    }
 
     /** Create new ConfigLoader using '/WEB-INF/decorators.xml' file. */
     @Override

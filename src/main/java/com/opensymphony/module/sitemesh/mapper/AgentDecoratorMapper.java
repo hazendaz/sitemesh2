@@ -44,14 +44,20 @@ import java.util.Properties;
  * The agent mappings are configured by passing properties with <code>match.</code> as a prefix. For example:
  * 'match.MSIE'=ie , 'match.Lynx'=plain .
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class AgentDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The map. */
     private Map<Object, Object> map;
+
+    /**
+     * Instantiates a new agent decorator mapper.
+     */
+    public AgentDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

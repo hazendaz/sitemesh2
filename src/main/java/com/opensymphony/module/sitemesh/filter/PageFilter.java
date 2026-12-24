@@ -12,12 +12,18 @@ import com.opensymphony.sitemesh.webapp.SiteMeshFilter;
 /**
  * The Class PageFilter.
  *
+ * @deprecated Use {@link com.opensymphony.sitemesh.webapp.SiteMeshFilter} instead.
+ *
  * @author <a href="joe@truemesh.com">Joe Walnes</a>
  * @author <a href="scott@atlassian.com">Scott Farquhar</a>
- *
- * @deprecated Use {@link com.opensymphony.sitemesh.webapp.SiteMeshFilter} instead.
  */
 @Deprecated
 public class PageFilter extends SiteMeshFilter {
+
+    /**
+     * Instantiates a new page filter.
+     */
+    public PageFilter() {
+    }
 
 }

@@ -21,9 +21,9 @@ import java.io.Writer;
 /**
  * Write property of Page to out.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.Page#getProperty(java.lang.String)
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class PropertyTag extends AbstractTag {
 
@@ -35,6 +35,12 @@ public class PropertyTag extends AbstractTag {
 
     /** The write entire property. */
     private boolean writeEntireProperty = false;
+
+    /**
+     * Instantiates a new property tag.
+     */
+    public PropertyTag() {
+    }
 
     /**
      * Key of property to write.

@@ -21,9 +21,9 @@ import java.util.Map;
 /**
  * Default implementation of Decorator. All properties are set by the constructor.
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.Decorator
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class DefaultDecorator implements Decorator {
 

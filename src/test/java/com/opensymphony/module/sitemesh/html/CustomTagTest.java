@@ -13,6 +13,12 @@ import org.junit.jupiter.api.Test;
 class CustomTagTest {
 
     /**
+     * Instantiates a new custom tag test.
+     */
+    CustomTagTest() {
+    }
+
+    /**
      * Test writes out user defined tag.
      */
     @Test

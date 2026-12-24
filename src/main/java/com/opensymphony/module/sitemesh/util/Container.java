@@ -58,6 +58,13 @@ public final class Container {
      */
     private static Map<String, Integer> classMappings = null;
 
+    /**
+     * Instantiates a new container.
+     */
+    private Container() {
+        // Do not allow 'public' instantiation.
+    }
+
     static {
         // initialize the classes that can be searched for
         classMappings = new HashMap<String, Integer>(6);

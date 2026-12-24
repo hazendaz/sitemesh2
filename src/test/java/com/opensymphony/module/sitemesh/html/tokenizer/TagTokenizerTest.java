@@ -20,6 +20,12 @@ class TagTokenizerTest {
     private MockTokenHandler handler;
 
     /**
+     * Instantiates a new tag tokenizer test.
+     */
+    TagTokenizerTest() {
+    }
+
+    /**
      * The test setup. throws Exception the Exception
      *
      * @throws Exception

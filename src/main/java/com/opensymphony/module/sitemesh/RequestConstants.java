@@ -17,12 +17,12 @@ package com.opensymphony.module.sitemesh;
  * A set of static constants of Strings to be used as ServletRequest attribute keys to represent various objects passed
  * between pages.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.sitemesh.webapp.SiteMeshFilter
  * @see com.opensymphony.module.sitemesh.taglib.page.ApplyDecoratorTag
  * @see com.opensymphony.module.sitemesh.mapper.InlineDecoratorMapper
  * @see com.opensymphony.module.sitemesh.mapper.RobotDecoratorMapper
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public interface RequestConstants {
 

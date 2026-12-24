@@ -28,6 +28,12 @@ public class TextEncoder {
     private static final String DEFAULT_ENCODING = Charset.defaultCharset().displayName();
 
     /**
+     * Instantiates a new text encoder.
+     */
+    public TextEncoder() {
+    }
+
+    /**
      * Encode.
      *
      * @param data

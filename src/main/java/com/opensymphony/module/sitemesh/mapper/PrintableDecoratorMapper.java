@@ -33,14 +33,20 @@ import java.util.Properties;
  * Although this DecoratorMapper was designed for creating printable versions of a page, it can be used for much more
  * imaginative purposes.
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class PrintableDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The param value. */
     private String decorator, paramName, paramValue;
+
+    /**
+     * Instantiates a new printable decorator mapper.
+     */
+    public PrintableDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

@@ -27,11 +27,17 @@ import jakarta.servlet.http.HttpServletRequest;
  * {@link com.opensymphony.module.sitemesh.RequestConstants#DECORATOR} and use the appropriate named Decorator. This is
  * passed across from the page:applyDecorator tag.
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class InlineDecoratorMapper extends AbstractDecoratorMapper implements RequestConstants {
+    /**
+     * Instantiates a new inline decorator mapper.
+     */
+    public InlineDecoratorMapper() {
+    }
+
     @Override
     public Decorator getDecorator(HttpServletRequest request, Page page) {
         Decorator result = null;

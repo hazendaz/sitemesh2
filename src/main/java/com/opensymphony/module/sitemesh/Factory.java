@@ -37,6 +37,12 @@ public abstract class Factory implements PageParserSelector {
     private static final String SITEMESH_FACTORY = "sitemesh.factory";
 
     /**
+     * Instantiates a new factory.
+     */
+    public Factory() {
+    }
+
+    /**
      * Entry-point for obtaining singleton instance of Factory. The default factory class that will be instantiated can
      * be overridden with the environment entry <code>sitemesh.factory</code>.
      *

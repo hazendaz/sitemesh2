@@ -85,7 +85,9 @@ public class HTMLProcessor {
                 currentState = newState;
             }
 
+            /** The buffers. */
             private SitemeshBufferFragment.Builder[] buffers = new SitemeshBufferFragment.Builder[10];
+            /** The size. */
             private int size;
 
             @Override

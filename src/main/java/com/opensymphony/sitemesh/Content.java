@@ -10,9 +10,9 @@ import java.io.Writer;
 /**
  * The Interface Content.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
+ *
+ * @author Joe Walnes
  */
 public interface Content {
 

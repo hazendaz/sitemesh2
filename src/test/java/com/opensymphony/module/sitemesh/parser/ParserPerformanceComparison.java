@@ -41,6 +41,12 @@ public class ParserPerformanceComparison {
     private static final int PARSE_COUNT = 1000;
 
     /**
+     * Instantiates a new parser performance comparison.
+     */
+    public ParserPerformanceComparison() {
+    }
+
+    /**
      * The main method.
      *
      * @param args
@@ -140,6 +146,12 @@ public class ParserPerformanceComparison {
      * The Class NullWriter.
      */
     private static class NullWriter extends Writer {
+        /**
+         * Instantiates a new null writer.
+         */
+        private NullWriter() {
+        }
+
         @Override
         public void write(char[] cbuf, int off, int len) throws IOException {
             // do nothnig

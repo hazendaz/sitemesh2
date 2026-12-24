@@ -43,14 +43,20 @@ import java.util.Properties;
  * 'match.en'=engl , 'match.nl'=dutch .
  * </p>
  *
- * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
  */
 public class LanguageDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The map. */
     private Map<String, Object> map;
+
+    /**
+     * Instantiates a new language decorator mapper.
+     */
+    public LanguageDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

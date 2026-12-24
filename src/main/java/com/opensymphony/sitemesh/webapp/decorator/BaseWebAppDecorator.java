@@ -19,11 +19,17 @@ import java.io.IOException;
 /**
  * Convenient base class for all Java web-app based decorators that make use of the Servlet API.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3.0
+ *
+ * @author Joe Walnes
  */
 public abstract class BaseWebAppDecorator implements Decorator {
+
+    /**
+     * Instantiates a new base web app decorator.
+     */
+    public BaseWebAppDecorator() {
+    }
 
     /**
      * More convenient version of

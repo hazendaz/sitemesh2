@@ -21,6 +21,12 @@ import java.util.TreeMap;
  * @since v2.5
  */
 public class PartialPageParser implements PageParser {
+    /**
+     * Instantiates a new partial page parser.
+     */
+    public PartialPageParser() {
+    }
+
     @Override
     public Page parse(char[] buffer) throws IOException {
         return parse(new DefaultSitemeshBuffer(buffer));
@@ -346,6 +352,12 @@ public class PartialPageParser implements PageParser {
         /** The content. */
         private String content;
 
+        /**
+         * Instantiates a new meta tag simple map.
+         */
+        public MetaTagSimpleMap() {
+        }
+
         @Override
         public void put(String key, String value) {
             if (key.equals("name")) {
@@ -382,6 +394,12 @@ public class PartialPageParser implements PageParser {
         /** The tag. */
         private String tag;
 
+        /**
+         * Instantiates a new content tag simple map.
+         */
+        public ContentTagSimpleMap() {
+        }
+
         @Override
         public void put(String key, String value) {
             if (key.equals("tag")) {
@@ -406,6 +424,12 @@ public class PartialPageParser implements PageParser {
 
         /** The map. */
         private final Map<String, String> map = new HashMap<>();
+
+        /**
+         * Instantiates a new hash simple map.
+         */
+        public HashSimpleMap() {
+        }
 
         @Override
         public void put(String key, String value) {

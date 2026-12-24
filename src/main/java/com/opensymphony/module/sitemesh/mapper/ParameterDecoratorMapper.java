@@ -41,14 +41,20 @@ import java.util.Properties;
  * myurl.jsp?decorator=mydecorator&amp;confirm=true will map the decorator mydecorator. where as the URIs
  * myurl.jsp?decorator=mydecorator and myurl.jsp?decorator=mydecorator&amp;confirm=false will not return any decorator.
  *
- * @author <a href="mailto:mcannon@internet.com">Mike Cannon-Brookes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:mcannon@internet.com">Mike Cannon-Brookes</a>
  */
 public class ParameterDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The param value. */
     private String decoratorParameter = null, paramName = null, paramValue = null;
+
+    /**
+     * Instantiates a new parameter decorator mapper.
+     */
+    public ParameterDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

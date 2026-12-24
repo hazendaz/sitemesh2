@@ -16,6 +16,12 @@ import com.opensymphony.module.sitemesh.parser.HTMLPageParser;
  */
 public class DivExtractingPageParser extends HTMLPageParser {
 
+    /**
+     * Instantiates a new div extracting page parser.
+     */
+    public DivExtractingPageParser() {
+    }
+
     @Override
     protected void addUserDefinedRules(State html, final PageBuilder page) {
         super.addUserDefinedRules(html, page);

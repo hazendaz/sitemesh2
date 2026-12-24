@@ -29,14 +29,20 @@ import java.util.Properties;
  * The CookieDecoratorMapper is configured via one properties. <code>cookie.name</code> - the cookie which contains the
  * name of the decorator which will be mapped.
  *
- * @author Paul Hammant
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author Paul Hammant
  */
 public class CookieDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The cookie name. */
     private String cookieName;
+
+    /**
+     * Instantiates a new cookie decorator mapper.
+     */
+    public CookieDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

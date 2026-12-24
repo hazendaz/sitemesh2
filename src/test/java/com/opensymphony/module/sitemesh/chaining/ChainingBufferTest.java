@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class ChainingBufferTest {
 
     /**
+     * Instantiates a new chaining buffer test.
+     */
+    ChainingBufferTest() {
+    }
+
+    /**
      * Test simple chain.
      *
      * @throws Exception

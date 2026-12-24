@@ -15,6 +15,12 @@ public class ExtractPropertyTag extends PropertyTag {
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Instantiates a new extract property tag.
+     */
+    public ExtractPropertyTag() {
+    }
+
     @Override
     public int doEndTag() {
         Page page = getPage();

@@ -29,9 +29,9 @@ import java.util.Map;
  * <p>
  * Produces FastPage.
  *
- * @author <a href="mailto:salaman@qoretech.com">Victor Salaman</a>
- *
  * @deprecated Use HTMLPageParser instead - it performs better and is more extensible.
+ *
+ * @author <a href="mailto:salaman@qoretech.com">Victor Salaman</a>
  */
 @Deprecated
 public final class FastPageParser implements PageParser {
@@ -165,6 +165,12 @@ public final class FastPageParser implements PageParser {
 
     /** The Constant CONTENT_HASH. */
     private static final int CONTENT_HASH = 951530617; // "content".hashCode();
+
+    /**
+     * Instantiates a new fast page parser.
+     */
+    public FastPageParser() {
+    }
 
     @Override
     public Page parse(char[] buffer) throws IOException {
@@ -881,6 +887,12 @@ public final class FastPageParser implements PageParser {
          * normally it will remain empty.
          */
         public Map<String, String> properties = Map.of();
+
+        /**
+         * Instantiates a new tag.
+         */
+        private Tag() {
+        }
 
         /**
          * Adds a name/value property pair to this tag. Each property that is added represents a property that was

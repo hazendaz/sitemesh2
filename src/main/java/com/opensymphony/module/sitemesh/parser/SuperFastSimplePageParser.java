@@ -11,4 +11,10 @@ package com.opensymphony.module.sitemesh.parser;
  */
 @Deprecated
 public class SuperFastSimplePageParser extends PartialPageParser {
+
+    /**
+     * Instantiates a new super fast simple page parser.
+     */
+    public SuperFastSimplePageParser() {
+    }
 }

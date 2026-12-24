@@ -23,6 +23,12 @@ class RegexReplacementTextFilterTest {
     private SitemeshBufferFragment.Builder body;
 
     /**
+     * Instantiates a new regex replacement text filter test.
+     */
+    RegexReplacementTextFilterTest() {
+    }
+
+    /**
      * Creates the processor.
      *
      * @param input

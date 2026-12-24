@@ -92,6 +92,12 @@ public class ApplyDecoratorTag extends BodyTagSupport implements RequestConstant
     private Factory factory;
 
     /**
+     * Instantiates a new apply decorator tag.
+     */
+    public ApplyDecoratorTag() {
+    }
+
+    /**
      * Tag attribute: URI of page to include. Can be relative to page being called from, or absolute path from
      * context-root of web-app.
      *

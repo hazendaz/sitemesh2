@@ -30,9 +30,9 @@ import java.util.Properties;
  * <p>
  * The name of this decorator should be supplied in the <code>decorator</code> property.
  *
- * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:pathos@pandora.be">Mathias Bogaert</a>
  */
 public class RobotDecoratorMapper extends AbstractDecoratorMapper {
 
@@ -85,6 +85,12 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
             "webmoose", "webquest", "webreader", "webreaper", "websnarf", "webspider", "webvac", "webwalk", "webwalker",
             "webwatch", "wget", "whowhere", "wmir", "wolp", "wombat", "worm", "wwwc", "wz101", "xget",
             "nederland.zoek" };
+
+    /**
+     * Instantiates a new robot decorator mapper.
+     */
+    public RobotDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

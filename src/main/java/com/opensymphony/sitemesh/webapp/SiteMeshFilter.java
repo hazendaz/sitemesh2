@@ -28,9 +28,6 @@ import java.io.IOException;
 /**
  * Core Filter for integrating SiteMesh into a Java web application.
  *
- * @author Joe Walnes
- * @author Scott Farquhar
- *
  * @since SiteMesh 3
  */
 public class SiteMeshFilter implements Filter {
@@ -43,6 +40,12 @@ public class SiteMeshFilter implements Filter {
 
     /** The Constant ALREADY_APPLIED_KEY. */
     private static final String ALREADY_APPLIED_KEY = "com.opensymphony.sitemesh.APPLIED_ONCE";
+
+    /**
+     * Instantiates a new site mesh filter.
+     */
+    public SiteMeshFilter() {
+    }
 
     @Override
     public void init(FilterConfig filterConfig) {

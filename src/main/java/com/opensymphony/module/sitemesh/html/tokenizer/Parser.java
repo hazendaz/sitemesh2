@@ -22,9 +22,9 @@ import java.io.IOException;
 /**
  * Looks for patterns of tokens in the Lexer and translates these to calls to pass to the TokenHandler.
  *
- * @author Joe Walnes
- *
  * @see TagTokenizer
+ *
+ * @author Joe Walnes
  */
 public class Parser extends Lexer {
 
@@ -479,6 +479,12 @@ public class Parser extends Lexer {
 
         /** The attributes. */
         public String[] attributes = new String[10]; // name1, value1, name2, value2...
+
+        /**
+         * Instantiates a new reusable token.
+         */
+        public ReusableToken() {
+        }
 
         @Override
         public String getName() {

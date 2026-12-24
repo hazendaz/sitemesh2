@@ -16,6 +16,12 @@ import java.net.URL;
 public class ClassLoaderUtil {
 
     /**
+     * Instantiates a new class loader util.
+     */
+    public ClassLoaderUtil() {
+    }
+
+    /**
      * Load a given resource. This method will try to load the resource using the following methods (in order):
      * <ul>
      * <li>From Thread.currentThread().getContextClassLoader()

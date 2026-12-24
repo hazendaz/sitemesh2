@@ -17,10 +17,10 @@ package com.opensymphony.module.sitemesh.html.tokenizer;
  * tokenizer.start(handler);
  * </pre>
  *
- * @author Joe Walnes
- *
  * @see TokenHandler
  * @see com.opensymphony.module.sitemesh.parser.HTMLPageParser
+ *
+ * @author Joe Walnes
  */
 public class TagTokenizer {
 

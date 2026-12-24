@@ -39,14 +39,20 @@ import java.util.Properties;
  * prefix. As the properties are stored in a Map, each key has to be unique. Example: property.1=decorator,
  * property.2=meta.decorator .
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public class PageDecoratorMapper extends AbstractDecoratorMapper {
 
     /** The page props. */
     private List<String> pageProps;
+
+    /**
+     * Instantiates a new page decorator mapper.
+     */
+    public PageDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

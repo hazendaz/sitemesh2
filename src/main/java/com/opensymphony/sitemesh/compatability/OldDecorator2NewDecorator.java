@@ -21,9 +21,9 @@ import java.io.IOException;
  * Adapts a SiteMesh 2 {@link com.opensymphony.module.sitemesh.Decorator} to a SiteMesh 3
  * {@link com.opensymphony.sitemesh.Decorator}.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
+ *
+ * @author Joe Walnes
  */
 public class OldDecorator2NewDecorator extends BaseWebAppDecorator implements RequestConstants {
 

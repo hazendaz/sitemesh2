@@ -40,6 +40,12 @@ public abstract class AbstractTag extends BodyTagSupport implements RequestConst
     /** The parent. */
     protected Tag parent;
 
+    /**
+     * Instantiates a new abstract tag.
+     */
+    public AbstractTag() {
+    }
+
     /** To be implemented by all empty tags. */
     @Override
     public abstract int doEndTag() throws JspException;

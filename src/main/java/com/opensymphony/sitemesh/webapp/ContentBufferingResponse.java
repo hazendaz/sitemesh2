@@ -19,9 +19,9 @@ import java.io.IOException;
 /**
  * The Class ContentBufferingResponse.
  *
- * @author Joe Walnes
- *
  * @since SiteMesh 3
+ *
+ * @author Joe Walnes
  */
 public class ContentBufferingResponse extends HttpServletResponseWrapper {
 

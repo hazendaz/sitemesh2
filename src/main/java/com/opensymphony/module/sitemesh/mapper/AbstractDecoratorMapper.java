@@ -28,9 +28,9 @@ import java.util.Properties;
  * Typically, an implementation would override getNamedDecorator() <b>or</b> getDecorator(). If a Decorator cannot be
  * returned from either of these, then they should delegate to their superclass.
  *
- * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
- *
  * @see com.opensymphony.module.sitemesh.DecoratorMapper
+ *
+ * @author <a href="mailto:joe@truemesh.com">Joe Walnes</a>
  */
 public abstract class AbstractDecoratorMapper implements DecoratorMapper {
 
@@ -39,6 +39,12 @@ public abstract class AbstractDecoratorMapper implements DecoratorMapper {
 
     /** The config. */
     protected Config config;
+
+    /**
+     * Instantiates a new abstract decorator mapper.
+     */
+    public AbstractDecoratorMapper() {
+    }
 
     @Override
     public void init(Config config, Properties properties, DecoratorMapper parent) throws InstantiationException {

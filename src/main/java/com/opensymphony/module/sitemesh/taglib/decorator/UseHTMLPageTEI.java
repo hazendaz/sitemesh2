@@ -16,12 +16,18 @@ package com.opensymphony.module.sitemesh.taglib.decorator;
 /**
  * TagExtraInfo implementation to expose HTMLPage object as variable.
  *
- * @author <a href="joe@truemesh.com">Joe Walnes</a>
- *
  * @see UsePageTag
  * @see UsePageTEI
+ *
+ * @author <a href="joe@truemesh.com">Joe Walnes</a>
  */
 public class UseHTMLPageTEI extends UsePageTEI {
+    /**
+     * Instantiates a new use html page tei.
+     */
+    public UseHTMLPageTEI() {
+    }
+
     @Override
     protected String getType() {
         return "com.opensymphony.module.sitemesh.HTMLPage";

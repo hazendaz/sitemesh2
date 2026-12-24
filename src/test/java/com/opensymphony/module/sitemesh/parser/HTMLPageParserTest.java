@@ -64,6 +64,12 @@ public class HTMLPageParserTest {
     private File file;
 
     /**
+     * Instantiates a new html page parser test.
+     */
+    public HTMLPageParserTest() {
+    }
+
+    /**
      * The Class TestParams.
      */
     static class TestParams {

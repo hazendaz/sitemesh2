@@ -17,6 +17,12 @@ class PathMapperTest {
     private PathMapper pathMapper;
 
     /**
+     * Instantiates a new path mapper test.
+     */
+    PathMapperTest() {
+    }
+
+    /**
      * The test setup. throws Exception the exception
      *
      * @throws Exception
