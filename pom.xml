@@ -145,6 +145,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -159,6 +160,45 @@
                             <sources>
                                 <source>${project.build.directory}/generated-sources/jflex</source>
                             </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-invoker-plugin</artifactId>
+                <configuration>
+                    <logDirectory>${project.build.directory}/target/invoker-logs</logDirectory>
+                    <projectsDirectory>${project.basedir}/testsuite</projectsDirectory>
+                    <pomIncludes>
+                        <pomInclude>pom.xml</pomInclude>
+                    </pomIncludes>
+                    <goals>
+                        <goal>verify</goal>
+                    </goals>
+                    <streamLogs>true</streamLogs>
+                    <showErrors>true</showErrors>
+                    <failIfNoProjects>true</failIfNoProjects>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>testsuite-tomcat11</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>verify</phase>
+                    </execution>
+                    <execution>
+                        <id>testsuite-tomcat10</id>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <phase>verify</phase>
+                        <configuration>
+                            <profiles>
+                                <profile>tomcat10</profile>
+                            </profiles>
                         </configuration>
                     </execution>
                 </executions>
