@@ -14,14 +14,14 @@ import org.junit.jupiter.api.Test;
 import testsuite.tester.WebTest;
 
 /**
- * The Class SimpleDecoratorTest.
+ * The Class SimpleDecoratorIT.
  */
-public class SimpleDecoratorTest extends WebTest {
+public class SimpleDecoratorIT extends WebTest {
 
     /**
      * Instantiates a new simple decorator test.
      */
-    public SimpleDecoratorTest() {
+    public SimpleDecoratorIT() {
     }
 
     /**

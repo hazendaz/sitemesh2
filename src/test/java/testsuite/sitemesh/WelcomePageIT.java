@@ -16,12 +16,12 @@ import testsuite.tester.WebTest;
 /**
  * Test that the default welcome pages work ok (i.e. default.jsp).
  */
-public class WelcomePageTest extends WebTest {
+public class WelcomePageIT extends WebTest {
 
     /**
      * Instantiates a new welcome page test.
      */
-    public WelcomePageTest() {
+    public WelcomePageIT() {
     }
 
     /**

@@ -23,6 +23,7 @@
     <name>sitemesh</name>
     <description>Sitemesh web-page layout system.</description>
     <url>https://github.com/hazendaz/sitemesh2</url>
+
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>
@@ -38,6 +39,7 @@
         <tag>HEAD</tag>
         <url>https://github.com/hazendaz/sitemesh2</url>
     </scm>
+
     <distributionManagement>
         <site>
             <id>gh-pages-scm</id>
@@ -52,7 +54,7 @@
         <javadoc.java.release.version>11</javadoc.java.release.version>
 
         <!-- Jacoco minimum code coverage -->
-        <jacoco.minimum.coverage>0.30</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.48</jacoco.minimum.coverage>
 
         <!-- Dependencies -->
         <junit.version>6.1.3</junit.version>
@@ -60,8 +62,15 @@
         <!-- Automatic Module Name -->
         <module.name>com.github.hazendaz.sitemesh</module.name>
 
+        <!-- Testsuite -->
+        <testsuite.port.tomcat11>9102</testsuite.port.tomcat11>
+        <testsuite.port.tomcat10>9103</testsuite.port.tomcat10>
+        <testsuite.context>sitemesh-testsuite</testsuite.context>
+
         <!-- Reproducible Builds -->
         <project.build.outputTimestamp>1781385217</project.build.outputTimestamp>
+
+        <argLine />
     </properties>
 
     <dependencies>
@@ -71,6 +80,7 @@
             <version>6.1.0</version>
             <scope>provided</scope>
         </dependency>
+
         <dependency>
             <groupId>jakarta.servlet.jsp</groupId>
             <artifactId>jakarta.servlet.jsp-api</artifactId>
@@ -85,11 +95,20 @@
         </dependency>
 
         <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>2.3.35</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Unit and acceptance tests -->
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
+
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-params</artifactId>
@@ -98,10 +117,24 @@
         </dependency>
 
         <dependency>
-            <groupId>org.freemarker</groupId>
-            <artifactId>freemarker</artifactId>
-            <version>2.3.35</version>
-            <optional>true</optional>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>1.24.1</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.hazendaz.httpunit</groupId>
+            <artifactId>httpunit</artifactId>
+            <version>2.7.0</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -115,10 +148,9 @@
                         <rules>
                             <enforceBytecodeVersion>
                                 <excludes>
-                                    <!-- Jakarta jsp is provided, allow higher jdk -->
+                                    <!-- Jakarta JSP is provided, allow higher JDK -->
                                     <exclude>jakarta.servlet.jsp:jakarta.servlet.jsp-api</exclude>
-
-                                    <!-- Allow freemarker higher jdk as it has one java16 labeled class -->
+                                    <!-- FreeMarker has one Java 16 labeled class -->
                                     <exclude>org.freemarker:freemarker</exclude>
                                 </excludes>
                             </enforceBytecodeVersion>
@@ -127,7 +159,9 @@
                 </plugin>
             </plugins>
         </pluginManagement>
+
         <plugins>
+            <!-- JFlex source generation -->
             <plugin>
                 <groupId>de.jflex</groupId>
                 <artifactId>jflex-maven-plugin</artifactId>
@@ -146,12 +180,13 @@
                 </executions>
             </plugin>
 
+            <!-- Add generated JFlex source -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
                 <executions>
                     <execution>
-                        <id>add-source</id>
+                        <id>add-generated-source</id>
                         <goals>
                             <goal>add-source</goal>
                         </goals>
@@ -165,45 +200,291 @@
                 </executions>
             </plugin>
 
+            <!-- Compile test application into its own output directory -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-invoker-plugin</artifactId>
-                <configuration>
-                    <logDirectory>${project.build.directory}/target/invoker-logs</logDirectory>
-                    <projectsDirectory>${project.basedir}/testsuite</projectsDirectory>
-                    <pomIncludes>
-                        <pomInclude>pom.xml</pomInclude>
-                    </pomIncludes>
-                    <goals>
-                        <goal>verify</goal>
-                    </goals>
-                    <streamLogs>true</streamLogs>
-                    <showErrors>true</showErrors>
-                    <failIfNoProjects>true</failIfNoProjects>
-                </configuration>
+                <artifactId>maven-compiler-plugin</artifactId>
                 <executions>
                     <execution>
-                        <id>testsuite-tomcat11</id>
+                        <id>compile-testsuite</id>
                         <goals>
-                            <goal>run</goal>
+                            <goal>testCompile</goal>
                         </goals>
-                        <phase>verify</phase>
-                    </execution>
-                    <execution>
-                        <id>testsuite-tomcat10</id>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <phase>verify</phase>
+                        <phase>test-compile</phase>
                         <configuration>
-                            <profiles>
-                                <profile>tomcat10</profile>
-                            </profiles>
+                            <compileSourceRoots>
+                                <compileSourceRoot>${project.basedir}/src/testsuite/java</compileSourceRoot>
+                            </compileSourceRoots>
+                            <outputDirectory>${project.build.directory}/testsuite-classes</outputDirectory>
+                            <testRelease>${java.test.release.version}</testRelease>
                         </configuration>
                     </execution>
                 </executions>
             </plugin>
+
+            <!-- Build SiteMesh runtime JAR for the testsuite WAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>testsuite-sitemesh-jar</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                        <phase>prepare-package</phase>
+                        <configuration>
+                            <classifier>testsuite-runtime</classifier>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Stage runtime dependencies for the test WAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-testsuite-dependencies</id>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <phase>prepare-package</phase>
+                        <configuration>
+                            <includeScope>runtime</includeScope>
+                            <outputDirectory>${project.build.directory}/testsuite-lib</outputDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>copy-freemarker</id>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
+                        <phase>prepare-package</phase>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>org.freemarker</groupId>
+                                    <artifactId>freemarker</artifactId>
+                                    <version>2.3.35</version>
+                                    <outputDirectory>${project.build.directory}/testsuite-lib</outputDirectory>
+                                </artifactItem>
+                            </artifactItems>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Build the test application WAR alongside the normal JAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <configuration>
+                    <warSourceDirectory>${project.basedir}/src/test/webapp</warSourceDirectory>
+                    <classesDirectory>${project.build.directory}/testsuite-classes</classesDirectory>
+                    <webResources>
+                        <resource>
+                            <directory>${project.build.directory}/testsuite-lib</directory>
+                            <targetPath>WEB-INF/lib</targetPath>
+                            <filtering>false</filtering>
+                        </resource>
+                        <resource>
+                            <directory>${project.build.directory}</directory>
+                            <targetPath>WEB-INF/lib</targetPath>
+                            <includes>
+                                <include>${project.build.finalName}-testsuite-runtime.jar</include>
+                            </includes>
+                            <filtering>false</filtering>
+                        </resource>
+                    </webResources>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>testsuite-war</id>
+                        <goals>
+                            <goal>war</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <classifier>testsuite</classifier>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Keep acceptance tests out of the normal Surefire run -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>${argLine} @{jacoco.agent}</argLine>
+                </configuration>
+            </plugin>
+
+            <!-- Run acceptance tests against the embedded Tomcat instances -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <argLine>${argLine} @{jacoco.agent}</argLine>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>tomcat11-integration-tests</id>
+                        <goals>
+                            <goal>integration-test</goal>
+                        </goals>
+                        <configuration>
+                            <systemPropertyVariables>
+                                <testsuite.port>${testsuite.port.tomcat11}</testsuite.port>
+                                <testsuite.context>${testsuite.context}</testsuite.context>
+                                <testsuite.baseUrl>http://localhost:${testsuite.port.tomcat11}/${testsuite.context}</testsuite.baseUrl>
+                            </systemPropertyVariables>
+                            <reportsDirectory>${project.build.directory}/failsafe-reports/tomcat11</reportsDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>tomcat10-integration-tests</id>
+                        <goals>
+                            <goal>integration-test</goal>
+                        </goals>
+                        <configuration>
+                            <systemPropertyVariables>
+                                <testsuite.port>${testsuite.port.tomcat10}</testsuite.port>
+                                <testsuite.context>${testsuite.context}</testsuite.context>
+                                <testsuite.baseUrl>http://localhost:${testsuite.port.tomcat10}/${testsuite.context}</testsuite.baseUrl>
+                            </systemPropertyVariables>
+                            <reportsDirectory>${project.build.directory}/failsafe-reports/tomcat10</reportsDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>verify-tomcat11-integration-tests</id>
+                        <goals>
+                            <goal>verify</goal>
+                        </goals>
+                        <configuration>
+                            <reportsDirectory>${project.build.directory}/failsafe-reports/tomcat11</reportsDirectory>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>verify-tomcat10-integration-tests</id>
+                        <goals>
+                            <goal>verify</goal>
+                        </goals>
+                        <configuration>
+                            <reportsDirectory>${project.build.directory}/failsafe-reports/tomcat10</reportsDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Installed Tomcat containers -->
+            <plugin>
+                <groupId>org.codehaus.cargo</groupId>
+                <artifactId>cargo-maven3-plugin</artifactId>
+                <version>1.10.30</version>
+                <configuration>
+                    <deployables>
+                        <deployable>
+                            <location>${project.build.directory}/${project.build.finalName}-testsuite.war</location>
+                            <type>war</type>
+                            <properties>
+                                <context>/${testsuite.context}</context>
+                            </properties>
+                        </deployable>
+                    </deployables>
+                </configuration>
+                <executions>
+                    <!-- Tomcat 11 -->
+                    <execution>
+                        <id>start-tomcat11</id>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                        <phase>pre-integration-test</phase>
+                        <configuration>
+                            <container>
+                                <containerId>tomcat11x</containerId>
+                                <type>installed</type>
+                            </container>
+                            <configuration>
+                                <home>${project.build.directory}/tomcat11-home</home>
+                                <properties>
+                                    <cargo.rmi.port>8205</cargo.rmi.port>
+                                    <cargo.jvmargs>${jacoco.agent}</cargo.jvmargs>
+                                    <cargo.servlet.port>${testsuite.port.tomcat11}</cargo.servlet.port>
+                                </properties>
+                            </configuration>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>stop-tomcat11</id>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                        <phase>post-integration-test</phase>
+                        <configuration>
+                            <container>
+                                <containerId>tomcat11x</containerId>
+                                <type>installed</type>
+                            </container>
+                            <configuration>
+                                <home>${project.build.directory}/tomcat11-home</home>
+                            </configuration>
+                        </configuration>
+                    </execution>
+
+                    <!-- Tomcat 10 -->
+                    <execution>
+                        <id>start-tomcat10</id>
+                        <goals>
+                            <goal>start</goal>
+                        </goals>
+                        <phase>pre-integration-test</phase>
+                        <configuration>
+                            <container>
+                                <containerId>tomcat10x</containerId>
+                                <type>installed</type>
+                            </container>
+                            <configuration>
+                                <home>${project.build.directory}/tomcat10-home</home>
+                                <properties>
+                                    <cargo.rmi.port>8206</cargo.rmi.port>
+                                    <cargo.jvmargs>${jacoco.agent}</cargo.jvmargs>
+                                    <cargo.servlet.port>${testsuite.port.tomcat10}</cargo.servlet.port>
+                                </properties>
+                            </configuration>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>stop-tomcat10</id>
+                        <goals>
+                            <goal>stop</goal>
+                        </goals>
+                        <phase>post-integration-test</phase>
+                        <configuration>
+                            <container>
+                                <containerId>tomcat10x</containerId>
+                                <type>installed</type>
+                            </container>
+                            <configuration>
+                                <home>${project.build.directory}/tomcat10-home</home>
+                            </configuration>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <configuration>
+                    <propertyName>jacoco.agent</propertyName>
+                    <append>true</append>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
-
 </project>

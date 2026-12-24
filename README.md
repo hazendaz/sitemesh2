@@ -157,3 +157,31 @@ Thank these guys:
 * Matt Quail              <mquailNOSPAM@atlasian.com>
 * Charles Miller          <cmillerNOSPAM@atlassian.com>
 * Joe Walnes              <joe@NOSPAMtruemesh.com>
+
+## SiteMesh acceptance tests
+
+The SiteMesh HTTP acceptance suite is included in the root Maven build. It runs against embedded Tomcat 11 and Tomcat 10 using the Cargo Maven plugin.
+
+Run the full build from the repository root:
+
+```text
+.\mvnw.cmd verify
+```
+
+On Unix-like systems, use `./mvnw` instead.
+
+The build requires JDK 17 or later. The SiteMesh library itself retains its Java 11 baseline; the acceptance tests use Java 17 and JUnit Jupiter 6.1.3. The tests use the Hazendaz HttpUnit fork.
+
+The build packages the test web application as an attached `testsuite` WAR. Its application classes and runtime dependencies are kept separate from the normal SiteMesh library JAR.
+
+Cargo starts and stops the embedded Tomcat instances as part of the integration-test lifecycle. The acceptance suite runs against both versions, using ports 9102 for Tomcat 11 and 9103 for Tomcat 10.
+
+Override either port if necessary:
+
+```text
+.\mvnw.cmd verify -Dtestsuite.port.tomcat11=9202 -Dtestsuite.port.tomcat10=9203
+```
+
+The test web application sets Tomcat's `suspendWrappedResponseAfterForward` context option to `false`. Tomcat 11 defaults this option to `true`,
+which finishes the underlying response after a forward before SiteMesh can decorate the buffered content. Tomcat 10 defaults it to `false`;
+the explicit setting keeps forward behavior consistent across both versions.

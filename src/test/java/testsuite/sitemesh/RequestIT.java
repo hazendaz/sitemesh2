@@ -17,14 +17,14 @@ import org.junit.jupiter.api.Test;
 import testsuite.tester.WebTest;
 
 /**
- * The Class RequestTest.
+ * The Class RequestIT.
  */
-public class RequestTest extends WebTest {
+public class RequestIT extends WebTest {
 
     /**
      * Instantiates a new request test.
      */
-    public RequestTest() {
+    public RequestIT() {
     }
 
     /**

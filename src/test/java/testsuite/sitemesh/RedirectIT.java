@@ -16,12 +16,12 @@ import testsuite.tester.WebTest;
 /**
  * Test no problems with redirections, forwards and includes.
  */
-public class RedirectTest extends WebTest {
+public class RedirectIT extends WebTest {
 
     /**
      * Instantiates a new redirect test.
      */
-    public RedirectTest() {
+    public RedirectIT() {
     }
 
     /**

@@ -14,13 +14,13 @@ import org.junit.jupiter.api.Test;
 import testsuite.tester.WebTest;
 
 /**
- * The Class FreemarkerDecoratorTest.
+ * The Class FreemarkerDecoratorIT.
  */
-public class FreemarkerDecoratorTest extends WebTest {
+public class FreemarkerDecoratorIT extends WebTest {
     /**
      * Instantiates a new freemarker decorator test.
      */
-    public FreemarkerDecoratorTest() {
+    public FreemarkerDecoratorIT() {
     }
 
     /**

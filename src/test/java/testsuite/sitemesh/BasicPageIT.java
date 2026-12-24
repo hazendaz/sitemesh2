@@ -19,7 +19,7 @@ import testsuite.tester.WebTest;
 /**
  * Test basic capabilities of web-app - no sitemesh specific stuff.
  */
-public class BasicPageTest extends WebTest {
+public class BasicPageIT extends WebTest {
 
     /**
      * Check plain page is working and contains correct title.
@@ -70,7 +70,7 @@ public class BasicPageTest extends WebTest {
     /**
      * Instantiates a new basic page test.
      */
-    public BasicPageTest() {
+    public BasicPageIT() {
     }
 
     /**

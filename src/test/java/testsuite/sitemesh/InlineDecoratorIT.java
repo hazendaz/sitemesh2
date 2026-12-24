@@ -16,14 +16,14 @@ import org.junit.jupiter.api.Test;
 import testsuite.tester.WebTest;
 
 /**
- * The Class InlineDecoratorTest.
+ * The Class InlineDecoratorIT.
  */
-public class InlineDecoratorTest extends WebTest {
+public class InlineDecoratorIT extends WebTest {
 
     /**
      * Instantiates a new inline decorator test.
      */
-    public InlineDecoratorTest() {
+    public InlineDecoratorIT() {
     }
 
     /**
@@ -33,7 +33,6 @@ public class InlineDecoratorTest extends WebTest {
      *             the exception
      */
     @Test
-
     public void testInlineContentDecoratedInDecorator() throws Exception {
         WebResponse rs = wc.getResponse(baseUrl + "/inline/page1.jsp");
         Document doc = getDocument(rs);
@@ -51,7 +50,6 @@ public class InlineDecoratorTest extends WebTest {
      *             the exception
      */
     @Test
-
     public void testJspIncludedContentedDecoratedInDecorator() throws Exception {
         WebResponse rs = wc.getResponse(baseUrl + "/inline/page2.jsp");
         Document doc = getDocument(rs);
@@ -69,7 +67,6 @@ public class InlineDecoratorTest extends WebTest {
      *             the exception
      */
     @Test
-
     public void testSitemeshIncludedContentDecoratedInDecorator() throws Exception {
         WebResponse rs = wc.getResponse(baseUrl + "/inline/page3.jsp");
         Document doc = getDocument(rs);
@@ -84,6 +81,7 @@ public class InlineDecoratorTest extends WebTest {
      * Test a page that uses an inline include, and is also decorated itself.
      *
      * @throws Exception
+     *             the exception
      */
     @Test
     public void testInlineContentedDecoratedInContent() throws Exception {
@@ -100,6 +98,7 @@ public class InlineDecoratorTest extends WebTest {
      * Internationalisation test
      *
      * @throws Exception
+     *             the exception
      */
     @Test
     public void testInlineDecoratorWithInternationalizedCharacters() throws Exception {
@@ -119,7 +118,6 @@ public class InlineDecoratorTest extends WebTest {
      *             the exception
      */
     @Test
-
     public void testIncludedContentFromOutputStreamAndWriterOnJspPage() throws Exception {
         WebResponse rs = wc.getResponse(baseUrl + "/inline/page7.jsp");
         Document doc = getDocument(rs);
@@ -131,12 +129,12 @@ public class InlineDecoratorTest extends WebTest {
     }
 
     /**
-     * Note that this fails on Weblogic 7.0 SP4 for the same reason as {@link SimpleDecoratorTest#testStaticPage()}.
+     * Note that this fails on Weblogic 7.0 SP4 for the same reason as {@link SimpleDecoratorIT#testStaticPage()}.
      *
      * @throws Exception
      *             the exception
      *
-     * @see SimpleDecoratorTest#testStaticPage() for more information
+     * @see SimpleDecoratorIT#testStaticPage() for more information
      */
     @Test
     public void testIncludedContentFromOutputStreamAndWriterOnStaticPage() throws Exception {
@@ -154,9 +152,8 @@ public class InlineDecoratorTest extends WebTest {
      *             the exception
      */
     @Test
-
-    public void testPageParametersSearchAncestryInsteadOfParent() throws Exception // SIM-119
-    {
+    public void testPageParametersSearchAncestryInsteadOfParent() throws Exception {
+        // SIM-119
         WebResponse rs = wc.getResponse(baseUrl + "/inline/page8.jsp");
         assertTrue(rs.getText().indexOf("Inline Title") > 0);
     }
