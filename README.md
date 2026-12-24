@@ -38,7 +38,7 @@ things.
 --------------------------
 
 SiteMesh requires a Jakarta Servlet container. The acceptance suite currently
-uses Tomcat 11 through the Cargo Maven plugin. Additional compatible containers
+uses Tomcat 9 through the Cargo Maven plugin. Additional compatible containers
 can be exercised through Cargo profiles.
 
 --------------------------

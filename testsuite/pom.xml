@@ -17,7 +17,7 @@
 
     <groupId>com.github.hazendaz</groupId>
     <artifactId>sitemesh-testsuite</artifactId>
-    <version>2.7.1-SNAPSHOT</version>
+    <version>2.5.7-SNAPSHOT</version>
     <packaging>war</packaging>
     <name>SiteMesh acceptance tests</name>
     <description>Standalone Maven build for the SiteMesh legacy acceptance suite.</description>
@@ -43,7 +43,7 @@
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
-            <version>6.1.0</version>
+            <version>4.0.4</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -60,7 +60,7 @@
         <dependency>
             <groupId>com.github.hazendaz.httpunit</groupId>
             <artifactId>httpunit</artifactId>
-            <version>2.7.0</version>
+            <version>1.18.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -138,47 +138,7 @@
                         <version>1.10.30</version>
                         <configuration>
                             <container>
-                                <containerId>tomcat11x</containerId>
-                                <type>embedded</type>
-                            </container>
-                            <configuration>
-                                <home>${project.build.directory}/tomcat-home</home>
-                                <properties>
-                                    <cargo.servlet.port>${testsuite.port}</cargo.servlet.port>
-                                </properties>
-                            </configuration>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <id>start-container</id>
-                                <goals>
-                                    <goal>start</goal>
-                                </goals>
-                                <phase>pre-integration-test</phase>
-                            </execution>
-                            <execution>
-                                <id>stop-container</id>
-                                <goals>
-                                    <goal>stop</goal>
-                                </goals>
-                                <phase>post-integration-test</phase>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>tomcat10</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.codehaus.cargo</groupId>
-                        <artifactId>cargo-maven3-plugin</artifactId>
-                        <version>1.10.30</version>
-                        <configuration>
-                            <container>
-                                <containerId>tomcat10x</containerId>
+                                <containerId>tomcat9x</containerId>
                                 <type>embedded</type>
                             </container>
                             <configuration>
