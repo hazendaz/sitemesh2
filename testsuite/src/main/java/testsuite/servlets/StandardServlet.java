@@ -1,0 +1,43 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2011-2026 Hazendaz
+ */
+package testsuite.servlets;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+
+/**
+ * The Class StandardServlet.
+ */
+public class StandardServlet extends HttpServlet {
+
+    /**
+     * Instantiates a new standard servlet.
+     */
+    public StandardServlet() {
+    }
+
+    /**
+     * Do get.
+     *
+     * @param request
+     *            the request
+     * @param response
+     *            the response
+     *
+     * @throws ServletException
+     *             the servlet exception
+     * @throws IOException
+     *             the io exception
+     */
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html");
+        response.getWriter().println("<html><head><title>standard stuff</title><body>body</body></html>");
+    }
+}
