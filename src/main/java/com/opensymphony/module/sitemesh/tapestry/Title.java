@@ -12,6 +12,12 @@ import org.apache.hivemind.HiveMind;
 public abstract class Title extends SiteMeshBase {
 
     /**
+     * Instantiates a new title.
+     */
+    public Title() {
+    }
+
+    /**
      * Gets the default.
      *
      * @return the default

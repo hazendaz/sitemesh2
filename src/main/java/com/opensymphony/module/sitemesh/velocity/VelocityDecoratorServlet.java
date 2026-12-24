@@ -44,6 +44,12 @@ public class VelocityDecoratorServlet extends VelocityViewServlet {
     /** The Logger. */
     private static final Logger logger = LoggerFactory.getLogger(VelocityDecoratorServlet.class);
 
+    /**
+     * Instantiates a new velocity decorator servlet.
+     */
+    public VelocityDecoratorServlet() {
+    }
+
     @Override
     public Template handleRequest(HttpServletRequest request, HttpServletResponse response, Context context) {
         HTMLPage htmlPage = (HTMLPage) request.getAttribute(RequestConstants.PAGE);

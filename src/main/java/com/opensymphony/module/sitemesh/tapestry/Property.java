@@ -26,6 +26,12 @@ import org.apache.hivemind.HiveMind;
 public abstract class Property extends SiteMeshBase {
 
     /**
+     * Instantiates a new property.
+     */
+    public Property() {
+    }
+
+    /**
      * Gets the property.
      *
      * @return the property

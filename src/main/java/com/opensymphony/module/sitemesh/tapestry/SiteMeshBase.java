@@ -14,6 +14,12 @@ import org.apache.tapestry.BaseComponent;
 public class SiteMeshBase extends BaseComponent {
 
     /**
+     * Instantiates a new site mesh base.
+     */
+    public SiteMeshBase() {
+    }
+
+    /**
      * Gets the site mesh page.
      *
      * @return the site mesh page
