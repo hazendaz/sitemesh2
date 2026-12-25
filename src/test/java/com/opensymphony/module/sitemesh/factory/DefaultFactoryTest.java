@@ -167,6 +167,7 @@ class DefaultFactoryTest {
         ServletContext context = proxy(ServletContext.class, (object, method, args) -> {
             switch (method.getName()) {
                 case "getInitParameter":
+                    return resources.get(args[0]);
                 case "getRealPath":
                     return null;
                 case "getResourceAsStream":
@@ -203,5 +204,15 @@ class DefaultFactoryTest {
      */
     private static <T> T proxy(Class<T> type, InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] { type }, handler));
+    }
+
+    @Test
+    void loadsClasspathConfigurationAndExclusions() {
+        DefaultFactory factory = new DefaultFactory(
+                config(Map.of("sitemesh.configfile", "classpath:/test-site.xml"), false));
+        assertTrue(factory.isPathExcluded("/internal/page"));
+        assertFalse(factory.isPathExcluded("/public/page"));
+        assertThrows(IllegalStateException.class,
+                () -> new DefaultFactory(config(Map.of("sitemesh.configfile", "classpath:missing.xml"), false)));
     }
 }

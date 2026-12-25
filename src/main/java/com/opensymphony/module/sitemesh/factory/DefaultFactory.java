@@ -53,6 +53,8 @@ public class DefaultFactory extends BaseFactory {
     /** The config file name. */
     String configFileName;
 
+    private static final String CLASSPATH = "classpath:";
+
     /** The Constant DEFAULT_CONFIG_FILENAME. */
     private static final String DEFAULT_CONFIG_FILENAME = "/WEB-INF/sitemesh.xml";
 
@@ -97,7 +99,8 @@ public class DefaultFactory extends BaseFactory {
             configFileName = initParamConfigFile;
         }
 
-        String configFilePath = config.getServletContext().getRealPath(configFileName);
+        String configFilePath = configFileName.startsWith(CLASSPATH) ? null
+                : config.getServletContext().getRealPath(configFileName);
 
         if (configFilePath != null) { // disable config auto reloading for .war files
             configFile = Path.of(configFilePath).toFile();
@@ -172,26 +175,16 @@ public class DefaultFactory extends BaseFactory {
 
         InputStream is = null;
 
-        if (configFile == null) {
+        if (configFileName.startsWith(CLASSPATH)) {
+            is = classpathStream(configFileName.substring(CLASSPATH.length()));
+        } else if (configFile == null) {
             is = config.getServletContext().getResourceAsStream(configFileName);
         } else if (configFile.exists() && configFile.canRead()) {
             is = configFile.toURI().toURL().openStream();
         }
 
-        // load the default sitemesh configuration
         if (is == null) {
-            is = getClass().getClassLoader()
-                    .getResourceAsStream("com/opensymphony/module/sitemesh/factory/sitemesh-default.xml");
-        }
-
-        // load the default sitemesh configuration using another classloader
-        if (is == null) {
-            is = Thread.currentThread().getContextClassLoader()
-                    .getResourceAsStream("com/opensymphony/module/sitemesh/factory/sitemesh-default.xml");
-        }
-
-        if (is == null) {
-            throw new IllegalStateException("Cannot load default configuration from jar");
+            is = classpathStream("com/opensymphony/module/sitemesh/factory/sitemesh-default.xml");
         }
 
         if (configFile != null) {
@@ -224,7 +217,9 @@ public class DefaultFactory extends BaseFactory {
 
         InputStream is = null;
 
-        if (excludesFile == null) {
+        if (excludesFileName.startsWith(CLASSPATH)) {
+            is = classpathStream(excludesFileName.substring(CLASSPATH.length()));
+        } else if (excludesFile == null) {
             is = config.getServletContext().getResourceAsStream(excludesFileName);
             if (is == null) {
                 String excludesFilePath = config.getServletContext().getRealPath(excludesFileName);// getResourceAsStream
@@ -380,5 +375,18 @@ public class DefaultFactory extends BaseFactory {
             }
         }
         return str;
+    }
+
+    private InputStream classpathStream(String resource) {
+        String path = resource.startsWith("/") ? resource.substring(1) : resource;
+        InputStream stream = getClass().getClassLoader().getResourceAsStream(path);
+        ClassLoader context = Thread.currentThread().getContextClassLoader();
+        if (stream == null && context != null) {
+            stream = context.getResourceAsStream(path);
+        }
+        if (stream == null) {
+            throw new IllegalStateException("Cannot load classpath resource " + resource);
+        }
+        return stream;
     }
 }
