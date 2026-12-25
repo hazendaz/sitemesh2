@@ -68,7 +68,16 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     @Override
     public void setContentType(String type) {
         super.setContentType(type);
+        selectParser(type);
+    }
 
+    /**
+     * Select a parser without resetting the response headers.
+     *
+     * @param type
+     *            the response content type
+     */
+    protected void selectParser(String type) {
         if (type != null) {
             HttpContentType httpContentType = new HttpContentType(type);
 
@@ -78,7 +87,6 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
                 deactivateSiteMesh();
             }
         }
-
     }
 
     /**

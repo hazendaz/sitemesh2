@@ -15,6 +15,9 @@ import com.opensymphony.module.sitemesh.PageParser;
 import com.opensymphony.module.sitemesh.PageParserSelector;
 import com.opensymphony.module.sitemesh.SitemeshBuffer;
 import com.opensymphony.module.sitemesh.parser.FastPageParser;
+import com.opensymphony.sitemesh.ContentProcessor;
+import com.opensymphony.sitemesh.webapp.ContentBufferingResponse;
+import com.opensymphony.sitemesh.webapp.SiteMeshWebAppContext;
 
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.WriteListener;
@@ -270,5 +273,26 @@ class PageResponseWrapperTest {
         streamBuffer.getOutputStream().write("<body>bytes</body>".getBytes(StandardCharsets.UTF_8));
         assertThrows(IllegalStateException.class, streamBuffer::getWriter);
         assertEquals("bytes", streamBuffer.parse().getBody());
+    }
+
+    @Test
+    void buffersExistingHtmlContentType() throws Exception {
+        HttpServletResponse html = new HttpServletResponseWrapper(response) {
+            @Override
+            public String getContentType() {
+                return "text/html;charset=UTF-8";
+            }
+        };
+        SiteMeshWebAppContext context = new SiteMeshWebAppContext(null, html, null);
+        ContentProcessor processor = (ContentProcessor) Proxy.newProxyInstance(ContentProcessor.class.getClassLoader(),
+                new Class<?>[] { ContentProcessor.class }, (object, method, args) -> "text/html".equals(args[0]));
+        ContentBufferingResponse wrapper = new ContentBufferingResponse(html, processor, context);
+        wrapper.getWriter().write("captured");
+        assertEquals("", text.toString());
+        assertEquals(html.getContentType(), context.getContentType());
+        wrapper.reset();
+        assertNull(context.getContentType());
+        wrapper.getWriter().write("direct");
+        assertEquals("direct", text.toString());
     }
 }

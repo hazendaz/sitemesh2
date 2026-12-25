@@ -60,6 +60,13 @@ public class ContentBufferingResponse extends HttpServletResponseWrapper {
                 return null;
             }
         }) {
+            {
+                String type = response.getContentType();
+                if (type != null) {
+                    selectParser(type);
+                }
+            }
+
             @Override
             public void reset() {
                 super.reset();
@@ -67,9 +74,9 @@ public class ContentBufferingResponse extends HttpServletResponseWrapper {
             }
 
             @Override
-            public void setContentType(String contentType) {
+            protected void selectParser(String contentType) {
                 webAppContext.setContentType(contentType);
-                super.setContentType(contentType);
+                super.selectParser(contentType);
             }
         });
         this.contentProcessor = contentProcessor;
