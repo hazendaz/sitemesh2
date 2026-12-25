@@ -286,20 +286,20 @@
                 <configuration>
                     <warSourceDirectory>${project.basedir}/src/test/webapp</warSourceDirectory>
                     <classesDirectory>${project.build.directory}/testsuite-classes</classesDirectory>
-                    <webResources>
-                        <resource>
+                    <webResources combine.children="append">
+                        <webResource>
                             <directory>${project.build.directory}/testsuite-lib</directory>
                             <targetPath>WEB-INF/lib</targetPath>
                             <filtering>false</filtering>
-                        </resource>
-                        <resource>
+                        </webResource>
+                        <webResource>
                             <directory>${project.build.directory}</directory>
                             <targetPath>WEB-INF/lib</targetPath>
                             <includes>
                                 <include>${project.build.finalName}-testsuite-runtime.jar</include>
                             </includes>
                             <filtering>false</filtering>
-                        </resource>
+                        </webResource>
                     </webResources>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
                 </configuration>
