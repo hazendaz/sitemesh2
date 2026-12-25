@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.sitemesh;
 
@@ -79,6 +80,7 @@ public class SimpleDecoratorIT extends WebTest {
      * Internationalisation Test - using inline declaration of the page's encoding
      *
      * @throws Exception
+     *             if the request fails
      */
     @Test
     public void testDocumentWithInternationalizedCharactersUsingInlineEncodingDeclaration() throws Exception {
@@ -98,6 +100,7 @@ public class SimpleDecoratorIT extends WebTest {
      * page
      *
      * @throws Exception
+     *             if the request fails
      */
     @Test
     public void testDocumentWithInternationalizedCharactersUsingEncodingFilter() throws Exception {

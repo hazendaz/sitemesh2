@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        Factory
@@ -102,6 +103,7 @@ public abstract class Factory implements PageParserSelector {
      *
      * @return the env entry
      */
+    @SuppressWarnings("BanJNDI") // Look up servlet environment entries under java:comp/env only.
     private static String getEnvEntry(String envEntry, String defaultValue) {
         String result = null;
         try {

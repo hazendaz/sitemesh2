@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.servlets;
 
@@ -35,6 +36,7 @@ public class DifferentWaysOfSpecifyingContentType extends HttpServlet {
      * @throws IOException
      *             the io exception
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String approach = request.getParameter("approach");

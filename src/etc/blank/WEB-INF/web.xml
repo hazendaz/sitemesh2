@@ -2,7 +2,8 @@
 <!--
 
     SPDX-License-Identifier: Apache-2.0
-    Copyright 2011-2026 Hazendaz
+    Copyright 2023-2026 Hazendaz
+    See NOTICE and LICENSE-OpenSymphony for upstream portions.
 
 -->
 <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

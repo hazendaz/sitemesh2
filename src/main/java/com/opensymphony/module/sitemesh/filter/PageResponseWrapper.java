@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /* This software is published under the terms of the OpenSymphony Software
  * License version 1.1, of which a copy has been included with this
@@ -8,14 +9,15 @@
 package com.opensymphony.module.sitemesh.filter;
 
 import com.opensymphony.module.sitemesh.Page;
-import com.opensymphony.module.sitemesh.PageParser;
 import com.opensymphony.module.sitemesh.PageParserSelector;
+import com.opensymphony.module.sitemesh.RequestConstants;
 import com.opensymphony.module.sitemesh.SitemeshBuffer;
 
 import java.io.IOException;
 import java.io.PrintWriter;
 
 import javax.servlet.ServletOutputStream;
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpServletResponseWrapper;
 
@@ -35,11 +37,7 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     /** The parser selector. */
     private final PageParserSelector parserSelector;
 
-    /** The active page parser. */
-    private PageParser activePageParser;
-
-    /** The active response encoding. */
-    private String encoding;
+    private final HttpServletRequest request;
 
     /** The buffer. */
     private Buffer buffer;
@@ -59,7 +57,23 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
      *            the parser selector
      */
     public PageResponseWrapper(final HttpServletResponse response, PageParserSelector parserSelector) {
+        this(response, null, parserSelector);
+    }
+
+    /**
+     * Wrap a response with support for request-scoped decoration bypass.
+     *
+     * @param response
+     *            the response to wrap
+     * @param request
+     *            the request or null
+     * @param parserSelector
+     *            the parser selector
+     */
+    public PageResponseWrapper(HttpServletResponse response, HttpServletRequest request,
+            PageParserSelector parserSelector) {
         super(response);
+        this.request = request;
         this.parserSelector = parserSelector;
 
         routablePrintWriter = new RoutablePrintWriter(response::getWriter);
@@ -74,7 +88,16 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     @Override
     public void setContentType(String type) {
         super.setContentType(type);
+        selectParser(type);
+    }
 
+    /**
+     * Select a parser without resetting the response headers.
+     *
+     * @param type
+     *            the response content type
+     */
+    protected void selectParser(String type) {
         if (type != null) {
             HttpContentType httpContentType = new HttpContentType(type);
 
@@ -84,7 +107,6 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
                 deactivateSiteMesh();
             }
         }
-
     }
 
     /**
@@ -96,18 +118,30 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
      *            the encoding
      */
     public void activateSiteMesh(String contentType, String encoding) {
-        if (parseablePage) {
-            return; // already activated
+        if (parseablePage || bufferingDisabled()) {
+            return;
         }
-        activePageParser = parserSelector.getPageParser(contentType);
-        this.encoding = encoding;
         // A container may set a zero or source-page length before the content type is known.
         // The buffered, decorated response will have a different length, so discard it.
         super.setHeader("Content-Length", null);
-        buffer = new Buffer(activePageParser, encoding);
-        routablePrintWriter.updateDestination(buffer::getWriter);
-        routableServletOutputStream.updateDestination(buffer::getOutputStream);
+        buffer = new Buffer(parserSelector.getPageParser(contentType), encoding);
+        routablePrintWriter.updateDestination(() -> bypassBuffer() ? getResponse().getWriter() : buffer.getWriter());
+        routableServletOutputStream
+                .updateDestination(() -> bypassBuffer() ? getResponse().getOutputStream() : buffer.getOutputStream());
         parseablePage = true;
+    }
+
+    private boolean bufferingDisabled() {
+        return request != null && request.getAttribute(RequestConstants.DISABLE_BUFFER_AND_DECORATION) != null;
+    }
+
+    // The servlet can opt out after obtaining the writer or stream but before writing.
+    private boolean bypassBuffer() {
+        if (bufferingDisabled()) {
+            deactivateSiteMesh();
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -143,20 +177,24 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
         }
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+        aborted = false;
+        deactivateSiteMesh();
+    }
+
     /**
-     * Reset the buffered page when a request is forwarded.
+     * Discard the body while retaining the selected writer or stream.
      *
      * @throws IllegalStateException
      *             if the response has already been committed
      */
     @Override
     public void resetBuffer() {
-        if (parseablePage) {
-            buffer = new Buffer(activePageParser, encoding);
-            routablePrintWriter.updateDestination(buffer::getWriter);
-            routableServletOutputStream.updateDestination(buffer::getOutputStream);
-        } else {
-            super.resetBuffer();
+        super.resetBuffer();
+        if (buffer != null) {
+            buffer.resetBuffer();
         }
     }
 
@@ -209,11 +247,17 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
 
     @Override
     public ServletOutputStream getOutputStream() {
+        if (buffer != null) {
+            buffer.getOutputStream();
+        }
         return routableServletOutputStream;
     }
 
     @Override
     public PrintWriter getWriter() {
+        if (buffer != null) {
+            buffer.getWriter();
+        }
         return routablePrintWriter;
     }
 

@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.sitemesh.webapp;
 

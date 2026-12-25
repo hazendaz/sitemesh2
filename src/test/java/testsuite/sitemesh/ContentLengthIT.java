@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.sitemesh;
 
@@ -92,7 +93,7 @@ public class ContentLengthIT extends WebTest {
         WebResponse rs = wc.getResponse(baseUrl + url);
         final String contentLengthHeader = rs.getHeaderField("Content-length");
         if (contentLengthHeader != null) {
-            final String contentLength = String.valueOf(rs.getText().getBytes().length);
+            final String contentLength = String.valueOf(rs.getInputStream().readAllBytes().length);
             assertEquals(contentLengthHeader, contentLength, "Content Length Header was '" + contentLengthHeader
                     + "' but content length was '" + contentLength + "'");
         }

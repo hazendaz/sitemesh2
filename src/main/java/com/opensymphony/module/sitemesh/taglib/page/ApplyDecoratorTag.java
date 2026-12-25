@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        ApplyDecoratorTag
@@ -162,6 +163,7 @@ public class ApplyDecoratorTag extends BodyTagSupport implements RequestConstant
      * @deprecated Use setName() instead.
      */
     @Deprecated
+    @SuppressWarnings("InlineMeSuggester") // Retain the legacy JSP setter without adding an annotation dependency.
     public void setDecorator(String decorator) {
         setName(decorator);
     }
@@ -355,7 +357,7 @@ public class ApplyDecoratorTag extends BodyTagSupport implements RequestConstant
     /**
      * The Class ApplyDecoratorException.
      */
-    class ApplyDecoratorException extends Exception {
+    static class ApplyDecoratorException extends Exception {
 
         /** The Constant serialVersionUID. */
         private static final long serialVersionUID = 1L;

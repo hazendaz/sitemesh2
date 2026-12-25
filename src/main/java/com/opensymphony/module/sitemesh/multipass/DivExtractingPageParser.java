@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.multipass;
 
@@ -48,7 +49,7 @@ public class DivExtractingPageParser extends HTMLPageParser {
          * @param page
          *            the page
          */
-        public TopLevelDivExtractingRule(PageBuilder page) {
+        private TopLevelDivExtractingRule(PageBuilder page) {
             super("div");
             this.page = page;
         }

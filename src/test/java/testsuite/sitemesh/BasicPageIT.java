@@ -1,16 +1,23 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.sitemesh;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import com.meterware.httpunit.*;
+import com.meterware.httpunit.GetMethodWebRequest;
+import com.meterware.httpunit.HttpInternalErrorException;
+import com.meterware.httpunit.HttpNotFoundException;
+import com.meterware.httpunit.WebRequest;
+import com.meterware.httpunit.WebResponse;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 
 import org.junit.jupiter.api.Test;
 
@@ -42,11 +49,7 @@ public class BasicPageIT extends WebTest {
      */
     @Test
     public void testErrorMessage() throws Exception {
-        try {
-            wc.getResponse(baseUrl + "/basic/error-500.jsp");
-            fail("Expected 500");
-        } catch (HttpInternalErrorException e) {
-        }
+        assertThrows(HttpInternalErrorException.class, () -> wc.getResponse(baseUrl + "/basic/error-500.jsp"));
     }
 
     /**
@@ -57,11 +60,7 @@ public class BasicPageIT extends WebTest {
      */
     @Test
     public void testNotFound() throws Exception {
-        try {
-            wc.getResponse(baseUrl + "/basic/dfddgdfvdf.jsp");
-            fail("Expected 404");
-        } catch (HttpNotFoundException e) {
-        }
+        assertThrows(HttpNotFoundException.class, () -> wc.getResponse(baseUrl + "/basic/dfddgdfvdf.jsp"));
     }
 
     /** The pattern rfc1123. */
@@ -86,7 +85,8 @@ public class BasicPageIT extends WebTest {
         assertEquals("SiteMesh plain page", rs.getTitle());
 
         WebRequest wr = new GetMethodWebRequest(baseUrl + "/basic/notmodified.html");
-        wr.setHeaderField("If-Modified-Since", new SimpleDateFormat(PATTERN_RFC1123).format(new Date()));
+        wr.setHeaderField("If-Modified-Since",
+                DateTimeFormatter.RFC_1123_DATE_TIME.format(ZonedDateTime.now(ZoneOffset.UTC)));
         rs = wc.getResponse(wr);
 
         if (200 == rs.getResponseCode()) {

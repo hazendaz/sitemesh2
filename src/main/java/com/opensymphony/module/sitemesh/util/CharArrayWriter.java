@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.util;
 
@@ -34,8 +35,8 @@ public class CharArrayWriter extends Writer {
      * @param initialSize
      *            an int specifying the initial buffer size.
      *
-     * @exception IllegalArgumentException
-     *                if initialSize is negative
+     * @throws IllegalArgumentException
+     *             if initialSize is negative
      */
     public CharArrayWriter(int initialSize) {
         if (initialSize < 0) {

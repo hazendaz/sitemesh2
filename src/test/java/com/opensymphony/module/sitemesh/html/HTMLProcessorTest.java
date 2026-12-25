@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.html;
 
@@ -10,6 +11,7 @@ import com.opensymphony.module.sitemesh.html.rules.TagReplaceRule;
 import com.opensymphony.module.sitemesh.html.util.StringSitemeshBuffer;
 
 import java.io.IOException;
+import java.util.Locale;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -95,7 +97,7 @@ class HTMLProcessorTest {
                 CustomTag customTag = new CustomTag(tag);
                 String href = customTag.getAttributeValue("href", false);
                 if (href != null) {
-                    href = href.toUpperCase();
+                    href = href.toUpperCase(Locale.ROOT);
                     customTag.setAttributeValue("href", true, href);
                 }
                 customTag.writeTo(currentBuffer(), tag.getPosition());
@@ -115,7 +117,7 @@ class HTMLProcessorTest {
     @Test
     void supportsChainedFilteringOfTextContent() throws IOException {
         HTMLProcessor processor = createProcessor("<hello>world</hello>");
-        processor.addTextFilter(text -> text.toUpperCase());
+        processor.addTextFilter(text -> text.toUpperCase(Locale.ROOT));
         processor.addTextFilter(text -> text.replace('O', 'o'));
 
         processor.process();
@@ -134,7 +136,7 @@ class HTMLProcessorTest {
         State capsState = new State();
         processor.addRule(new StateTransitionRule("capitalism", capsState, true));
 
-        capsState.addTextFilter(text -> text.toUpperCase());
+        capsState.addTextFilter(text -> text.toUpperCase(Locale.ROOT));
 
         processor.process();
         Assertions.assertEquals("la la<br> la la <capitalism>LAAAA<BR> LAAAA</capitalism> la la",

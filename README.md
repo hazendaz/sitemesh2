@@ -3,185 +3,151 @@
 [![Java CI](https://github.com/hazendaz/sitemesh2/actions/workflows/ci.yaml/badge.svg)](https://github.com/hazendaz/sitemesh2/actions/workflows/ci.yaml)
 [![Coverage Status](https://coveralls.io/repos/hazendaz/sitemesh2/badge.svg?branch=master&service=github)](https://coveralls.io/github/hazendaz/sitemesh2?branch=master)
 [![Maven Central](https://img.shields.io/maven-central/v/com.github.hazendaz/sitemesh.svg)](https://central.sonatype.com/artifact/com.github.hazendaz/sitemesh)
-[![License](https://img.shields.io/github/license/hazendaz/base-parent)](https://www.apache.org/licenses/LICENSE-2.0)
+[![License](https://img.shields.io/github/license/hazendaz/sitemesh2)](https://www.apache.org/licenses/LICENSE-2.0)
 
 ![hazendaz](src/site/resources/images/hazendaz-banner.jpg)
 
-## NOTICE
+SiteMesh 2 applies a shared layout to HTML pages in a Java web application. A servlet filter captures the HTML response and passes its title, head content, and body to a template called a *decorator*. You can change the navigation or footer in one place while each page continues to produce ordinary HTML.
 
-The original sitemesh 2.x line was entirely dormant and dead as replaced by version 3.  This project is heavily used in psi-probe project and it was not understood how to even upgrade to sitemesh 3.  Due to need to get to jakarta, an effort to bring this back to life was performed.  Shortly after the original sitemesh team started work again.  There was hope to bring this together but they moved to gradle.  Further, the changes done here were significant on cleanup.  So merging between is no longer possible.  Most everything is the same but there are some differences as noted on our open issues here.  Its fine I think to use either original or this fork.  Psi probe will continue using this fork as no reason to migrate back given some key performance improvements and modernization here.
+## Why maintain this fork?
 
-## Version Selection
+[PSI Probe](https://github.com/psi-probe/psi-probe) relies heavily on SiteMesh 2. When PSI Probe needed to move to Jakarta EE, upstream development on the 2.x line had stopped and there was no clear migration path to SiteMesh 3. I revived the 2.x code here to bring Jakarta support to PSI Probe.
 
-* Sitemesh 2.5.x supports javax namespace.
-* Sitemesh 2.6.x and onwards supports jakarta namespace.
+Upstream later resumed development and switched to Gradle. By then, the cleanup, modernization, and performance improvements in this Maven-based fork made merging the two codebases impractical. I maintain this fork independently, and PSI Probe continues to use it.
 
-*************************************
-** OpenSymphony SiteMesh 2.x
-*************************************
+I can run the HTTP acceptance suite here on both Tomcat 10 and 11. In my experience, the upstream suite does not run. If you're choosing between the two projects, check the [open issues](https://github.com/hazendaz/sitemesh2/issues) for known differences.
 
-SiteMesh is a web-page layout system that can be used to abstract common look
-and feel from the functionality of a web-application and to assemble large
-webpages from smaller components. Pages and components can have meta-data
-extracted from them (such as body, title and meta-tags) which can be used by
-decorators (skins) that are applied.
+# Tomcat 9
 
-SiteMesh won't tread on your toes or force you to work in a certain way (except
-for cleaner) - you install and carry on working as before. It seamlessly fits in
-with existing frameworks.
+Tomcat 9 is supported through support-javax branch.  All other documentation is valid tomcat usage.
 
-Forget the hype - just try it! You'll be impressed with how it can simplify
-things.
+## Choose a version
 
---------------------------
--- Requirements         --
---------------------------
+Match the SiteMesh release to the Servlet API your application uses.
 
-SiteMesh requires a Jakarta Servlet container. The acceptance suite currently
-uses Tomcat 9 through the Cargo Maven plugin. Additional compatible containers
-can be exercised through Cargo profiles.
+| Servlet namespace | SiteMesh release |
+| --- | --- |
+| `javax.servlet` | 2.5.x |
+| `jakarta.servlet` | 2.6.x and later in the 2.x line |
 
---------------------------
--- Installation         --
---------------------------
+The current library targets Java 11. Your servlet container may require a newer JDK. The example below uses Jakarta Servlet and requires JSP support.
 
-* Copy sitemesh-<VERSION>.jar to the WEB-INF/lib/ directory of your web-app.
+## Apply a layout to a JSP
 
-* OPTIONAL: Copy sitemesh.xml to the WEB-INF/ directory if you need to specify a custom
-  decorator mapper configuration then the default configuration.
+### 1. Add SiteMesh
 
-* Add the following to WEB-INF/web.xml:
+Add this dependency to your application's `pom.xml`.
 
-    <filter>
-        <filter-name>sitemesh</filter-name>
-        <filter-class>com.opensymphony.sitemesh.webapp.SiteMeshFilter</filter-class>
-    </filter>
-
-    <filter-mapping>
-        <filter-name>sitemesh</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
-
---------------------------
--- Getting started      --
---------------------------
-
-Ok, let's assume you have some basic JSPs already on the site.
-These should contain vanilla HTML.
-
-If you don't, here's a JSP to get you started (test.jsp).
-
-    <html>
-        <head>
-            <title>Hello world</title>
-        </head>
-        <body>
-            <p>Today is <%= new java.util.Date() %>.</p>
-        </body>
-    </html>
-
-Once you have some content (preferably more imaginative than the example above),
-a decorator should be created (decorator.jsp).
-
-    <%@ taglib uri="http://www.opensymphony.com/sitemesh/decorator" prefix="decorator" %>
-    <html>
-        <head>
-            <title>My Site - <decorator:title default="Welcome!" /></title>
-            <decorator:head />
-        </head>
-        <body>
-            <decorator:body />
-        </body>
-    </html>
-
-Now you need tell SiteMesh about that decorator and when to use it. Create the
-file WEB-INF/decorators.xml:
-
-    <decorators>
-
-        <decorator name="mydecorator" page="/decorator.jsp">
-            <pattern>/*</pattern>
-        </decorator>
-
-    </decorators>
-
-Access your original JSP (test.jsp) though your web-browser and it should look
-pretty normal. Now if you add some styling to your decorator it shall
-automatically be applied to all the other pages in your web-app.
-
-You can define as many decorators as you want in decorators.xml. Example:
-
-    <decorators defaultdir="/decorators">
-
-        <decorator name="default" page="default.jsp">
-            <pattern>/*</pattern>
-        </decorator>
-
-        <decorator name="anotherdecorator" page="decorator2.jsp">
-            <pattern>/subdir/*</pattern>
-        </decorator>
-
-        <decorator name="htmldecorator" page="html.jsp">
-            <pattern>*.html</pattern>
-            <pattern>*.htm</pattern>
-        </decorator>
-
-        <decorator name="none">
-            <!-- These files will not get decorated. -->
-            <pattern>/anotherdir/*</pattern>
-        </decorator>
-
-    </decorators>
-
---------------------------
--- Further support      --
---------------------------
-
-You get the idea. Play around. See the SiteMesh website for
-full documentation.
-
-    http://www.opensymphony.com/sitemesh/
-
---------------------------
--- Credits              --
---------------------------
-
-Thank these guys:
-* Mathias Bogaert         <NOSPAMm.bogaert@memenco.com>
-* Mike Cannon-Brookes     <mikeNOSPAM@atlassian.com>
-* Victor Salaman          <salamanNOSPAM@teknos.com>
-* Joseph Ottinger         <joeoNOSPAM@adjacency.org>
-* Hani Suleiman           <NOSPAMfate@users.sourceforge.net>
-* Scott Farquhar          <scottNOSPAM@atlassian.com>
-* James Roper             <jamesNOSPAM@jazzy.id.au>
-* Matt Quail              <mquailNOSPAM@atlasian.com>
-* Charles Miller          <cmillerNOSPAM@atlassian.com>
-* Joe Walnes              <joe@NOSPAMtruemesh.com>
-
-## SiteMesh acceptance tests
-
-The SiteMesh HTTP acceptance suite is included in the root Maven build. It runs against embedded Tomcat 11 and Tomcat 10 using the Cargo Maven plugin.
-
-Run the full build from the repository root:
-
-```text
-.\mvnw.cmd verify
+```xml
+<dependency>
+    <groupId>com.github.hazendaz</groupId>
+    <artifactId>sitemesh</artifactId>
+    <version>2.7.0</version>
+</dependency>
 ```
 
-On Unix-like systems, use `./mvnw` instead.
+If you package the application manually, copy the [SiteMesh JAR](https://central.sonatype.com/artifact/com.github.hazendaz/sitemesh) into `WEB-INF/lib/`.
 
-The build requires JDK 17 or later. The SiteMesh library itself retains its Java 11 baseline; the acceptance tests use Java 17 and JUnit Jupiter 6.1.3. The tests use the Hazendaz HttpUnit fork.
+### 2. Register the filter
 
-The build packages the test web application as an attached `testsuite` WAR. Its application classes and runtime dependencies are kept separate from the normal SiteMesh library JAR.
+Add these elements inside `<web-app>` in `WEB-INF/web.xml`. All paths below are relative to the web application root.
 
-Cargo starts and stops the embedded Tomcat instances as part of the integration-test lifecycle. The acceptance suite runs against both versions, using ports 9102 for Tomcat 11 and 9103 for Tomcat 10.
-
-Override either port if necessary:
-
-```text
-.\mvnw.cmd verify -Dtestsuite.port.tomcat11=9202 -Dtestsuite.port.tomcat10=9203
+```xml
+<filter>
+    <filter-name>sitemesh</filter-name>
+    <filter-class>com.opensymphony.sitemesh.webapp.SiteMeshFilter</filter-class>
+</filter>
+<filter-mapping>
+    <filter-name>sitemesh</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
 ```
 
-The test web application sets Tomcat's `suspendWrappedResponseAfterForward` context option to `false`. Tomcat 11 defaults this option to `true`,
-which finishes the underlying response after a forward before SiteMesh can decorate the buffered content. Tomcat 10 defaults it to `false`;
-the explicit setting keeps forward behavior consistent across both versions.
+### 3. Create a content page
+
+Save this as `hello.jsp`, or use an existing page that returns `text/html`.
+
+```jsp
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome</title>
+    <meta name="description" content="Our home page">
+</head>
+<body>
+    <p>Hello from the home page.</p>
+</body>
+</html>
+```
+
+### 4. Create the shared layout
+
+Save this as `decorators/main.jsp`. The SiteMesh JAR includes the decorator tag library.
+
+```jsp
+<%@ taglib uri="http://www.opensymphony.com/sitemesh/decorator" prefix="decorator" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Site - <decorator:title default="Home" /></title>
+    <decorator:head />
+</head>
+<body>
+    <header>My Site</header>
+    <main><decorator:body /></main>
+</body>
+</html>
+```
+
+### 5. Map URLs to the layout
+
+Create `WEB-INF/decorators.xml`. This mapping applies the layout across the application and skips direct requests for the decorator templates.
+
+```xml
+<decorators>
+    <excludes>
+        <pattern>/decorators/*</pattern>
+    </excludes>
+    <decorator name="main" page="/decorators/main.jsp">
+        <pattern>/*</pattern>
+    </decorator>
+</decorators>
+```
+
+Deploy the application and open `/hello.jsp` under its context path. The browser tab should read **My Site - Welcome**. The page should show **My Site** above the greeting, with the original description preserved in the HTML head.
+
+To limit the layout to one section, change the decorator's pattern to something like `/reports/*`. For multiple layouts and exclusions, see the [acceptance application's mappings](src/test/webapp/WEB-INF/decorators.xml).
+
+SiteMesh reads `WEB-INF/decorators.xml` through its [default configuration](src/main/resources/com/opensymphony/module/sitemesh/factory/sitemesh-default.xml). You only need a separate `WEB-INF/sitemesh.xml` to customize settings such as page parsers or the order of decorator mappers.
+
+### Troubleshooting forwards on Tomcat 11
+
+If a servlet forwards to a JSP and the result appears without its layout, Tomcat 11 may have finished the response before SiteMesh could decorate it. The [test application's context](src/test/webapp/META-INF/context.xml) sets `suspendWrappedResponseAfterForward="false"` on `<Context>` to keep the response available after a forward. This matches Tomcat 10's default.
+
+## Build and test
+
+Use JDK 17 or later for the build. From the repository root, run the Maven wrapper.
+
+| Platform | Full build and tests |
+| --- | --- |
+| Windows | `.\mvnw.cmd verify` |
+| Linux or macOS | `./mvnw verify` |
+
+Maven packages the [test web application](src/test/webapp) as a separate `testsuite` WAR. Cargo starts and stops both embedded Tomcat versions. Maven Failsafe runs the [HTTP acceptance tests](src/test/java/testsuite/sitemesh) against each one using the Hazendaz fork of HttpUnit.
+
+| Container | Default HTTP port | Test reports |
+| --- | --- | --- |
+| Tomcat 11 | 9102 | `target/failsafe-reports/tomcat11/` |
+| Tomcat 10 | 9103 | `target/failsafe-reports/tomcat10/` |
+
+If either port is in use, override it on the command line.
+
+```powershell
+.\mvnw.cmd verify "-Dtestsuite.port.tomcat11=9202" "-Dtestsuite.port.tomcat10=9203"
+```
+
+## Credits and license
+
+Thanks to the original OpenSymphony SiteMesh contributors, including Mathias Bogaert, Mike Cannon-Brookes, Victor Salaman, Joseph Ottinger, Hani Suleiman, Scott Farquhar, James Roper, Matt Quail, Charles Miller, and Joe Walnes.
+
+SiteMesh is licensed under the [Apache License 2.0](LICENSE).

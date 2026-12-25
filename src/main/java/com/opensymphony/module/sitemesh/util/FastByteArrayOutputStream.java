@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        FastByteArrayOutputStream
@@ -19,13 +20,12 @@ import java.io.OutputStream;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.Iterator;
-import java.util.LinkedList;
 
 /**
- * A speedy implementation of ByteArrayOutputStream. It's not synchronized, and it does not copy buffers when it's
- * expanded. There's also no copying of the internal buffer if it's contents is extracted with the writeTo(stream)
- * method.
+ * A speedy implementation of ByteArrayOutputStream. It does not copy buffers when it's expanded. There's also no
+ * copying of the internal buffer if it's contents is extracted with the writeTo(stream) method.
  */
 public class FastByteArrayOutputStream extends ByteArrayOutputStream {
 
@@ -36,7 +36,7 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
     private byte[] buffer;
 
     /** The buffers. */
-    private LinkedList<byte[]> buffers;
+    private ArrayDeque<byte[]> buffers;
 
     /** The index. */
     private int index;
@@ -66,7 +66,7 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
     }
 
     @Override
-    public void writeTo(OutputStream out) throws IOException {
+    public synchronized void writeTo(OutputStream out) throws IOException {
         // check if we have a list of buffers
         if (buffers != null) {
             Iterator<byte[]> iterator = buffers.iterator();
@@ -81,12 +81,12 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
     }
 
     @Override
-    public int size() {
+    public synchronized int size() {
         return size + index;
     }
 
     @Override
-    public byte[] toByteArray() {
+    public synchronized byte[] toByteArray() {
         byte[] data = new byte[size()];
 
         // check if we have a list of buffers
@@ -107,11 +107,11 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
     }
 
     @Override
-    public void write(int datum) {
+    public synchronized void write(int datum) {
         if (index == blockSize) {
             // Create new buffer and store current in linked list
             if (buffers == null) {
-                buffers = new LinkedList<byte[]>();
+                buffers = new ArrayDeque<byte[]>();
             }
 
             buffers.addLast(buffer);
@@ -126,7 +126,7 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
     }
 
     @Override
-    public void write(byte[] data, int offset, int length) {
+    public synchronized void write(byte[] data, int offset, int length) {
         if (data == null) {
             throw new NullPointerException();
         }
@@ -147,17 +147,18 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
 
     @Override
     public synchronized void reset() {
-        buffer = new byte[blockSize];
+        index = 0;
+        size = 0;
         buffers = null;
     }
 
     @Override
-    public String toString(String enc) throws UnsupportedEncodingException {
+    public synchronized String toString(String enc) throws UnsupportedEncodingException {
         return new String(toByteArray(), Charset.forName(enc));
     }
 
     @Override
-    public String toString() {
+    public synchronized String toString() {
         return new String(toByteArray(), StandardCharsets.UTF_8);
     }
 

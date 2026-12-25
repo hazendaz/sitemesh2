@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.chaining;
 
@@ -108,6 +109,9 @@ class ChainingBufferTest {
             writer.write("def");
             Assertions.assertEquals("abcdef", writer.toString());
             Assertions.assertEquals("abc2345def", getContent(writer.getSitemeshBuffer()));
+            writer.reset();
+            writer.write("replacement");
+            Assertions.assertEquals("replacement", getContent(writer.getSitemeshBuffer()));
         }
     }
 

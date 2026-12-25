@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.html;
 
@@ -23,7 +24,7 @@ class StateTest {
          * @param acceptableTagName
          *            the acceptable tag name
          */
-        public DummyRule(String acceptableTagName) {
+        private DummyRule(String acceptableTagName) {
             super(acceptableTagName);
         }
 

@@ -2,7 +2,8 @@
 <!--
 
     SPDX-License-Identifier: Apache-2.0
-    Copyright 2011-2026 Hazendaz
+    Copyright 2023-2026 Hazendaz
+    See NOTICE and LICENSE-OpenSymphony for upstream portions.
 
 -->
 <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
@@ -13,7 +14,11 @@
     <filter>
         <filter-name>sitemesh</filter-name>
         <filter-class>com.opensymphony.sitemesh.webapp.SiteMeshFilter</filter-class>
-        <!-- <filter-class>com.opensymphony.module.sitemesh.multipass.MultipassFilter</filter-class> -->
+    </filter>
+
+    <filter>
+        <filter-name>multipass</filter-name>
+        <filter-class>com.opensymphony.module.sitemesh.multipass.MultipassFilter</filter-class>
     </filter>
 
     <!-- A filter to turn the request & response content types to UTF-8 -->
@@ -35,6 +40,11 @@
     <filter-mapping>
         <filter-name>encoding</filter-name>
         <url-pattern>/freemarker/freemarker.jsp</url-pattern>
+    </filter-mapping>
+
+    <filter-mapping>
+        <filter-name>multipass</filter-name>
+        <url-pattern>/multipass/content.html</url-pattern>
     </filter-mapping>
 
     <filter-mapping>

@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        ConfigDecoratorMapper
@@ -100,7 +101,7 @@ public class ConfigDecoratorMapper extends AbstractDecoratorMapper {
             logger.error("", e);
         }
 
-        if (result == null || result.getRole() != null && !request.isUserInRole(result.getRole())) {
+        if (result == null || (result.getRole() != null && !request.isUserInRole(result.getRole()))) {
             // if the result is null or the user is not in the role
             return super.getNamedDecorator(request, name);
         }

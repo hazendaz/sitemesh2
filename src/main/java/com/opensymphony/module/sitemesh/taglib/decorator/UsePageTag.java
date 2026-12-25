@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        UsePageTag
@@ -32,19 +33,10 @@ public class UsePageTag extends AbstractTag {
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
 
-    /** The id. */
-    private String id = null;
-
     /**
      * Instantiates a new use page tag.
      */
     public UsePageTag() {
-    }
-
-    /** Set name of variable the Page will be set as. */
-    @Override
-    public void setId(String id) {
-        this.id = id;
     }
 
     @Override

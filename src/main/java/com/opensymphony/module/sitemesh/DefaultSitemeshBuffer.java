@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh;
 
@@ -55,6 +56,7 @@ public class DefaultSitemeshBuffer implements SitemeshBuffer {
      * @param bufferFragments
      *            the buffer fragments
      */
+    @SuppressWarnings("NonApiType") // Keep the public TreeMap constructor for binary compatibility.
     public DefaultSitemeshBuffer(char[] buffer, int length, TreeMap<Integer, SitemeshBufferFragment> bufferFragments) {
         this.buffer = buffer;
         this.length = length;

@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.html;
 
@@ -138,7 +139,7 @@ public class CustomTag implements Tag {
 
     @Override
     public int hashCode() {
-        int result = attributes != null ? attributes.hashCode() : 0;
+        int result = Arrays.hashCode(attributes);
         result = 29 * result + (name != null ? name.hashCode() : 0);
         return 29 * result + type;
     }

@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        EnvEntryDecoratorMapper
@@ -72,6 +73,7 @@ public class EnvEntryDecoratorMapper extends ConfigDecoratorMapper {
      *
      * @return the string resource
      */
+    @SuppressWarnings("BanJNDI") // Look up servlet environment entries under java:comp/env only.
     public static String getStringResource(String name) {
         String value = null;
         Context ctx = null;

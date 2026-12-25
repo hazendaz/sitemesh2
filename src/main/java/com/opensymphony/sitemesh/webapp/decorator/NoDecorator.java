@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.sitemesh.webapp.decorator;
 
@@ -9,6 +10,7 @@ import com.opensymphony.sitemesh.webapp.SiteMeshWebAppContext;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -53,7 +55,8 @@ public class NoDecorator extends BaseWebAppDecorator {
 
         PrintWriter writer;
         if (webAppContext.isUsingStream()) {
-            writer = new PrintWriter(response.getOutputStream());
+            writer = new PrintWriter(response.getOutputStream(), false,
+                    Charset.forName(response.getCharacterEncoding()));
         } else {
             writer = response.getWriter();
         }

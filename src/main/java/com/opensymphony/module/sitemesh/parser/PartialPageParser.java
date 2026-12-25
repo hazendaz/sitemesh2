@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.parser;
 
@@ -182,7 +183,7 @@ public class PartialPageParser implements PageParser {
             // | 32 converts from ASCII uppercase to ASCII lowercase
             char potential = data[position + i];
             char needed = token.charAt(i);
-            if (Character.isLetter(potential) && (potential | 32) != needed || potential != needed) {
+            if ((potential >= 'A' && potential <= 'Z') ? (potential | 32) != needed : potential != needed) {
                 return false;
             }
         }

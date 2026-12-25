@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.sitemesh;
 
@@ -10,7 +11,6 @@ import com.meterware.httpunit.WebResponse;
 
 import java.util.regex.Pattern;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import testsuite.tester.WebTest;
@@ -32,8 +32,6 @@ public class MultipassIT extends WebTest {
      * @throws Exception
      *             the exception
      */
-    // Was never set to run and does not work.
-    @Disabled
     @Test
     public void testExtractsSelectedDivsFromContentOnSecondPass() throws Exception {
         String expected = get(baseUrl + "/multipass/expected-result.html");
@@ -57,7 +55,7 @@ public class MultipassIT extends WebTest {
         assertEquals(200, rs.getResponseCode());
 
         String text = trimBlankLines(rs.getText());
-        return text.replaceFirst("(?s)^\\s*<!--.*?-->\\s*", "");
+        return text.replaceFirst("(?s)^\\s*<!--.*?-->\\s*", "").strip();
     }
 
     /**

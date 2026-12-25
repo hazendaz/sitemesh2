@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh;
 
@@ -56,6 +57,7 @@ public class SitemeshBufferFragment {
      * @param deletions
      *            Deleted parts of the fragment, as a map of positions to the length to be deleted.
      */
+    @SuppressWarnings("NonApiType") // Keep the public TreeMap constructor for binary compatibility.
     public SitemeshBufferFragment(SitemeshBuffer buffer, int start, int length, TreeMap<Integer, Integer> deletions) {
         this.buffer = buffer;
         this.start = start;

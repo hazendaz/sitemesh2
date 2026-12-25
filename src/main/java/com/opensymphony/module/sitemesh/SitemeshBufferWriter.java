@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh;
 
@@ -38,6 +39,12 @@ public class SitemeshBufferWriter extends CharArrayWriter implements SitemeshWri
     public boolean writeSitemeshBufferFragment(SitemeshBufferFragment bufferFragment) throws IOException {
         fragments.put(count, bufferFragment);
         return false;
+    }
+
+    @Override
+    public void reset() {
+        super.reset();
+        fragments.clear();
     }
 
     @Override

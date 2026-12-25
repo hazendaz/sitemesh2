@@ -1,12 +1,14 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.servlets;
 
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -36,13 +38,25 @@ public class OutputServlet extends HttpServlet {
      * @throws IOException
      *             the io exception
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String mode = request.getParameter("out");
+        String reset = request.getParameter("reset");
+        if (reset != null) {
+            response.setContentType("text/html");
+            response.setHeader("X-Before-Reset", "present");
+            response.getWriter().write("discarded");
+            if ("full".equals(reset)) {
+                response.reset();
+            } else {
+                response.resetBuffer();
+            }
+        }
         PrintWriter pw = null;
 
         if (mode.equals("stream")) {
-            OutputStreamWriter osw = new OutputStreamWriter(response.getOutputStream());
+            OutputStreamWriter osw = new OutputStreamWriter(response.getOutputStream(), Charset.forName(response.getCharacterEncoding()));
             pw = new PrintWriter(osw);
         }
 

@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package testsuite.unittests;
 
@@ -10,6 +11,8 @@ import com.opensymphony.module.sitemesh.parser.HTMLPageParser;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -49,7 +52,7 @@ public class ParserGrinder {
         InputStream fis = Files.newInputStream(file.toPath());
         byte[] contents = new byte[(int) file.length()];
         fis.read(contents);
-        String page = new String(contents);
+        String page = new String(contents, StandardCharsets.UTF_8);
         final char[] chars = page.toCharArray();
         // warm up parser
 
@@ -71,6 +74,7 @@ public class ParserGrinder {
                 /**
                  * Run.
                  */
+                @Override
                 public void run() {
                     for (int j = 0; j < passes; j++) {
                         PageParser parser = new HTMLPageParser();
@@ -78,7 +82,7 @@ public class ParserGrinder {
                         try {
                             lists[index].add(parser.parse(chars));
                         } catch (IOException e) {
-                            e.printStackTrace();
+                            throw new UncheckedIOException(e);
                         }
                     }
                 }

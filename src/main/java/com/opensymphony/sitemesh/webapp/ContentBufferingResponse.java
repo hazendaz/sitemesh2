@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.sitemesh.webapp;
 
@@ -47,7 +48,7 @@ public class ContentBufferingResponse extends HttpServletResponseWrapper {
      */
     public ContentBufferingResponse(HttpServletResponse response, final ContentProcessor contentProcessor,
             final SiteMeshWebAppContext webAppContext) {
-        super(new PageResponseWrapper(response, new PageParserSelector() {
+        super(new PageResponseWrapper(response, webAppContext.getRequest(), new PageParserSelector() {
             @Override
             public boolean shouldParsePage(String contentType) {
                 return contentProcessor.handles(contentType);
@@ -59,10 +60,23 @@ public class ContentBufferingResponse extends HttpServletResponseWrapper {
                 return null;
             }
         }) {
+            {
+                String type = response.getContentType();
+                if (type != null) {
+                    selectParser(type);
+                }
+            }
+
             @Override
-            public void setContentType(String contentType) {
+            public void reset() {
+                super.reset();
+                webAppContext.setContentType(null);
+            }
+
+            @Override
+            protected void selectParser(String contentType) {
                 webAppContext.setContentType(contentType);
-                super.setContentType(contentType);
+                super.selectParser(contentType);
             }
         });
         this.contentProcessor = contentProcessor;

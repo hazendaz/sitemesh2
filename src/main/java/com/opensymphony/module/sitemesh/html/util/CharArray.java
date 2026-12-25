@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.html.util;
 
@@ -219,7 +220,7 @@ public class CharArray {
      */
     public String getLowerSubstr() {
         for (int i = subStrStart; i < subStrStart + subStrLen; i++) {
-            buffer[i] |= 32;
+            buffer[i] = (char) (buffer[i] | 32);
         }
         return new String(buffer, subStrStart, subStrLen);
     }

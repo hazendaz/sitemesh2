@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 /*
  * Title:        OSDecoratorMapper
@@ -18,6 +19,7 @@ import com.opensymphony.module.sitemesh.Decorator;
 import com.opensymphony.module.sitemesh.DecoratorMapper;
 import com.opensymphony.module.sitemesh.Page;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 
@@ -88,7 +90,7 @@ public class OSDecoratorMapper extends AbstractDecoratorMapper {
             String os = (String) entry.getKey();
 
             // see if the name matches the user's operating system name
-            if (osHeader.toLowerCase().indexOf(os.toLowerCase()) != -1) {
+            if (osHeader.toLowerCase(Locale.ROOT).indexOf(os.toLowerCase(Locale.ROOT)) != -1) {
                 String decoratorName = parent.getDecorator(request, page).getName();
                 if (decoratorName != null) {
                     decoratorName += '-' + properties.getProperty(os);

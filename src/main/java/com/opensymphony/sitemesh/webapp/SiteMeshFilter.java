@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.sitemesh.webapp;
 
@@ -200,10 +201,10 @@ public class SiteMeshFilter implements Filter {
      * @return true, if successful
      */
     private boolean filterAlreadyAppliedForRequest(HttpServletRequest request) {
-        if (request.getAttribute(ALREADY_APPLIED_KEY) == Boolean.TRUE) {
+        if (Boolean.TRUE.equals(request.getAttribute(ALREADY_APPLIED_KEY))) {
             return true;
         }
-        request.setAttribute(ALREADY_APPLIED_KEY, Boolean.TRUE);
+        request.setAttribute(ALREADY_APPLIED_KEY, true);
         return false;
     }
 

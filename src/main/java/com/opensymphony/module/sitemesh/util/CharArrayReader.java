@@ -1,6 +1,7 @@
 /*
  * SPDX-License-Identifier: Apache-2.0
- * Copyright 2011-2026 Hazendaz
+ * Copyright 2023-2026 Hazendaz
+ * See NOTICE and LICENSE-OpenSymphony for upstream portions.
  */
 package com.opensymphony.module.sitemesh.util;
 
@@ -127,14 +128,12 @@ public class CharArrayReader extends Reader {
      */
     @Override
     public long skip(long n) throws IOException {
-        if (pos + n > count) {
-            n = count - pos;
-        }
-        if (n < 0) {
+        if (n <= 0 || pos >= count) {
             return 0;
         }
-        pos += n;
-        return n;
+        int skipped = (int) Math.min(n, count - pos);
+        pos += skipped;
+        return skipped;
     }
 
     /**
