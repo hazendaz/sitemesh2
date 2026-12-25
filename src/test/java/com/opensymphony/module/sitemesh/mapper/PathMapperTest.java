@@ -16,6 +16,25 @@ import org.junit.jupiter.api.Test;
 class PathMapperTest {
 
     @Test
+    void handlesWildcardBoundariesAndRepeatedStars() {
+        PathMapper mapper = new PathMapper();
+        mapper.put("match", "ab*cd*ef");
+        mapper.put("default", "*");
+        for (String path : new String[] { "abcdef", "abXcdYef", "ABcdEF", "ab123cd456ef" }) {
+            assertEquals("match", mapper.get(path), path);
+        }
+        for (String path : new String[] { "", "a", "ab", "abef", "abdcxxef", "xxcdxef", "abxxcdxxeg" }) {
+            assertEquals("default", mapper.get(path), path);
+        }
+        PathMapper adjacent = new PathMapper();
+        adjacent.put("match", "*a**b*");
+        adjacent.put("default", "*");
+        assertEquals("match", adjacent.get("aab"));
+        assertEquals("match", adjacent.get("xxaYYbzz"));
+        assertEquals("default", adjacent.get("bba"));
+    }
+
+    @Test
     void matchesAndRejectsPatternsWithMultipleStars() {
         PathMapper mapper = new PathMapper();
         mapper.put("fallback", "*");

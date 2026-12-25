@@ -16,6 +16,33 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class FastPageParserTest {
+
+    @Test
+    void preservesSpecialMarkupInsideNamedContent() throws IOException {
+        String fragment = "text<!-- comment --><![CDATA[<x>]]><script>if (a < b) run();</script><b>bold</b>";
+        FastPage page = parse("<html><head><title>One</title><title>Two</title></head><body>" + "<content tag='aside'>"
+                + fragment + "</content>tail</body></html>");
+        assertEquals("One", page.getTitle());
+        assertEquals(fragment, page.getProperty("page.aside"));
+        assertEquals("tail", page.getBody());
+    }
+
+    @Test
+    void handlesEmbeddedMarkupAndIncompleteTags() throws IOException {
+        FastPage page = parse("<html><head><!-- header --><![CDATA[head]]><script>run()</script></head>"
+                + "<body><xml><title>xml</title></xml><xmp><b>literal</b></xmp>"
+                + "<!-- body --><![CDATA[body]]><script>go()</script><br/></body></html>");
+        assertTrue(page.getHead().contains("<!-- header -->"));
+        assertTrue(page.getHead().contains("<![CDATA[head]]>"));
+        assertTrue(page.getBody().contains("<xml><title>xml</title></xml>"));
+        assertTrue(page.getBody().contains("<xmp><b>literal</b></xmp>"));
+        assertTrue(page.getBody().contains("<!-- body -->"));
+        assertTrue(page.getBody().contains("<![CDATA[body]]>"));
+        assertTrue(page.getBody().contains("<script>go()</script>"));
+        assertEquals("text", parse("text").getBody());
+        assertEquals("before", parse("before<unfinished").getBody());
+    }
+
     private FastPage parse(String html) throws IOException {
         return (FastPage) new FastPageParser().parse(html.toCharArray());
     }

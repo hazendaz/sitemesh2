@@ -17,6 +17,25 @@ class PartialPageParserTest {
     private final PartialPageParser parser = new PartialPageParser();
 
     @Test
+    void handlesAttributeFormsAndIncompleteHeadMarkup() throws Exception {
+        HTMLPage page = (HTMLPage) parser.parse(("<html><head><meta content=hello name=author />"
+                + "<meta name='incomplete'><content tag=side>value</content> </head>"
+                + "<body hidden class=wide title='a b' data-id=\"x y\">body</body></html>").toCharArray());
+        assertEquals("hello", page.getProperty("meta.author"));
+        assertEquals("value", page.getProperty("page.side"));
+        assertEquals("wide", page.getProperty("body.class"));
+        assertEquals("a b", page.getProperty("body.title"));
+        assertEquals("x y", page.getProperty("body.data-id"));
+        assertEquals("body", page.getBody());
+        for (String attributes : new String[] { "flag", "a=", "a='unfinished", "a=\"unfinished", "a=one b=two" }) {
+            HTMLPage incomplete = (HTMLPage) parser.parse(("<html><body " + attributes).toCharArray());
+            assertEquals("", incomplete.getBody());
+        }
+        HTMLPage missing = (HTMLPage) parser.parse("<html><head>text".toCharArray());
+        assertEquals("", missing.getBody());
+    }
+
+    @Test
     void extractsHeadBodyAndProperties() throws Exception {
         String html = "<!DOCTYPE html><html><head><title>Example</title>"
                 + "<meta name=\"author\" content='Ada'><meta name=unused>"

@@ -1,0 +1,25 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2011-2026 Hazendaz
+ */
+package com.opensymphony.module.sitemesh.filter;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+
+import org.junit.jupiter.api.Test;
+
+class TextEncoderTest {
+    @Test
+    void decodesAndTrimsBuffersUsingTheRequestedCharset() throws Exception {
+        TextEncoder encoder = new TextEncoder();
+        assertEquals("café", new String(encoder.encode("café".getBytes(StandardCharsets.UTF_8), "UTF-8")));
+        assertEquals("plain", new String(encoder.encode("plain".getBytes(Charset.defaultCharset()), null)));
+        assertEquals("�", new String(encoder.encode(new byte[] { (byte) 0xff }, "UTF-8")));
+        assertThrows(IOException.class, () -> encoder.encode(new byte[0], "X-unsupported-charset"));
+    }
+}

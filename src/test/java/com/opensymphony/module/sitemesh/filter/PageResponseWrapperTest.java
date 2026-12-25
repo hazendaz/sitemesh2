@@ -1,0 +1,155 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0
+ * Copyright 2011-2026 Hazendaz
+ */
+package com.opensymphony.module.sitemesh.filter;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.opensymphony.module.sitemesh.PageParser;
+import com.opensymphony.module.sitemesh.PageParserSelector;
+import com.opensymphony.module.sitemesh.SitemeshBuffer;
+import com.opensymphony.module.sitemesh.parser.FastPageParser;
+
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.WriteListener;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.lang.reflect.Proxy;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
+class PageResponseWrapperTest {
+    private final Map<String, Object> headers = new HashMap<>();
+    private final StringWriter text = new StringWriter();
+    private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    private final ServletOutputStream stream = new ServletOutputStream() {
+        @Override
+        public void write(int value) {
+            bytes.write(value);
+        }
+
+        @Override
+        public boolean isReady() {
+            return true;
+        }
+
+        @Override
+        public void setWriteListener(WriteListener listener) {
+        }
+    };
+    private final HttpServletResponse response = (HttpServletResponse) Proxy.newProxyInstance(
+            HttpServletResponse.class.getClassLoader(), new Class<?>[] { HttpServletResponse.class },
+            (object, method, args) -> {
+                switch (method.getName()) {
+                    case "setHeader":
+                    case "addHeader":
+                        headers.put((String) args[0], args[1]);
+                        return null;
+                    case "setContentLength":
+                    case "setContentLengthLong":
+                        headers.put("Content-Length", args[0]);
+                        return null;
+                    case "getWriter":
+                        return new PrintWriter(text);
+                    case "getOutputStream":
+                        return stream;
+                    default:
+                        return null;
+                }
+            });
+    private final PageParserSelector selector = new PageParserSelector() {
+        @Override
+        public boolean shouldParsePage(String contentType) {
+            return "text/html".equals(contentType);
+        }
+
+        @Override
+        public PageParser getPageParser(String contentType) {
+            return null;
+        }
+    };
+
+    @Test
+    void buffersHtmlAndResetsOnForward() throws Exception {
+        PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
+        wrapper.setContentLengthLong(0);
+        wrapper.setHeader("Content-Type", "text/html;charset=UTF-8");
+        assertNull(headers.get("Content-Length"));
+        wrapper.getWriter().write("discarded");
+        wrapper.resetBuffer();
+        wrapper.getWriter().write("forwarded");
+        wrapper.setContentLength(10);
+        wrapper.setContentLengthLong(20);
+        wrapper.setHeader("content-length", "30");
+        wrapper.addHeader("content-length", "40");
+        wrapper.addHeader("X-Test", "yes");
+        wrapper.flushBuffer();
+        SitemeshBuffer content = wrapper.getContents();
+        assertEquals("forwarded", new String(content.getCharArray(), 0, content.getBufferLength()));
+        assertEquals("yes", headers.get("X-Test"));
+        assertNull(headers.get("content-length"));
+        assertFalse(wrapper.isUsingStream());
+        wrapper.setStatus(HttpServletResponse.SC_NOT_MODIFIED);
+        assertNull(wrapper.getContents());
+    }
+
+    @Test
+    void buffersBinaryOutputAndPassesThroughOtherTypes() throws Exception {
+        PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
+        wrapper.setContentType("application/json");
+        wrapper.getWriter().write("plain");
+        assertEquals("plain", text.toString());
+        assertNull(wrapper.getContents());
+        wrapper.setContentType("text/html;charset=UTF-8");
+        wrapper.getOutputStream().write("café".getBytes(StandardCharsets.UTF_8));
+        assertTrue(wrapper.isUsingStream());
+        SitemeshBuffer content = wrapper.getContents();
+        assertEquals("café", new String(content.getCharArray(), 0, content.getBufferLength()));
+        wrapper.sendRedirect("/next");
+        assertNull(wrapper.getContents());
+    }
+
+    @Test
+    void handlesErrorsAndResponseTypeChanges() throws Exception {
+        PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
+        assertNull(wrapper.getPage());
+        wrapper.setContentType(null);
+        wrapper.setContentLength(12);
+        wrapper.setHeader("Content-Length", "13");
+        wrapper.addHeader("Content-Type", "text/html");
+        wrapper.getWriter().write("html");
+        wrapper.setContentType("application/json");
+        assertNull(wrapper.getContents());
+        wrapper.resetBuffer();
+        wrapper.sendError(500);
+        assertNull(wrapper.getContents());
+        PageResponseWrapper second = new PageResponseWrapper(response, selector);
+        second.setContentType("text/html");
+        second.sendError(400, "bad request");
+        assertNull(second.getContents());
+    }
+
+    @Test
+    void bufferEnforcesWriterAndStreamExclusivity() throws Exception {
+        Buffer writerBuffer = new Buffer(new FastPageParser(), "UTF-8");
+        assertEquals(0, writerBuffer.getContents().getBufferLength());
+        writerBuffer.getWriter().write("<body>text</body>");
+        assertThrows(IllegalStateException.class, writerBuffer::getOutputStream);
+        assertEquals("text", writerBuffer.parse().getBody());
+        Buffer streamBuffer = new Buffer(new FastPageParser(), "UTF-8");
+        streamBuffer.getOutputStream().write("<body>bytes</body>".getBytes(StandardCharsets.UTF_8));
+        assertThrows(IllegalStateException.class, streamBuffer::getWriter);
+        assertEquals("bytes", streamBuffer.parse().getBody());
+    }
+}
