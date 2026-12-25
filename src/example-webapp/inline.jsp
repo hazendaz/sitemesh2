@@ -2,6 +2,7 @@
 
     SPDX-License-Identifier: Apache-2.0
     Copyright 2023-2026 Hazendaz
+    See NOTICE and LICENSE-OpenSymphony for upstream portions.
 
 --%>
 <%@ taglib uri="http://www.opensymphony.com/sitemesh/page" prefix="page" %>
