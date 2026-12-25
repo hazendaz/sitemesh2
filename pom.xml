@@ -73,6 +73,7 @@
         <!-- Reproducible Builds -->
         <project.build.outputTimestamp>1781385217</project.build.outputTimestamp>
 
+        <!-- Surefire argLine empty to start -->
         <argLine />
     </properties>
 
