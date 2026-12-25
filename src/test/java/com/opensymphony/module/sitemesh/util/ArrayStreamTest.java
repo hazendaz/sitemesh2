@@ -142,6 +142,10 @@ class ArrayStreamTest {
             assertEquals("caf\u00e9!", stream.toString());
             assertEquals(stream.toString(), stream.toString("UTF-8"));
             assertArrayEquals("caf\u00e9!".getBytes(StandardCharsets.UTF_8), copy.toByteArray());
+            stream.reset();
+            assertEquals(0, stream.size());
+            stream.write('X');
+            assertEquals("X", stream.toString());
         }
     }
 

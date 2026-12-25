@@ -18,6 +18,7 @@ import com.opensymphony.module.sitemesh.parser.FastPageParser;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.WriteListener;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponseWrapper;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintWriter;
@@ -93,6 +94,84 @@ class PageResponseWrapperTest {
      * Instantiates a new page response wrapper test.
      */
     PageResponseWrapperTest() {
+    }
+
+    /**
+     * Checks that a full reset restores routing to the underlying response.
+     *
+     * @throws Exception
+     *             if response processing fails
+     */
+    @Test
+    void resetDropsCapturedPageAndAllowsNewContentType() throws Exception {
+        PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
+        wrapper.setContentType("text/html");
+        wrapper.getWriter().write("discarded");
+        wrapper.reset();
+        assertNull(wrapper.getContents());
+        wrapper.setContentType("text/html;charset=UTF-8");
+        wrapper.getOutputStream().write("new".getBytes(StandardCharsets.UTF_8));
+        SitemeshBuffer content = wrapper.getContents();
+        assertEquals("new", new String(content.getCharArray(), 0, content.getBufferLength()));
+        wrapper.reset();
+        wrapper.getWriter().write("plain");
+        assertEquals("plain", text.toString());
+    }
+
+    /**
+     * Checks that a failed container reset leaves the captured page intact.
+     *
+     * @throws Exception
+     *             if response processing fails
+     */
+    @Test
+    void rejectedResetsLeaveCapturedContentIntact() throws Exception {
+        HttpServletResponse committed = new HttpServletResponseWrapper(response) {
+            @Override
+            public void reset() {
+                throw new IllegalStateException();
+            }
+
+            @Override
+            public void resetBuffer() {
+                throw new IllegalStateException();
+            }
+        };
+        PageResponseWrapper wrapper = new PageResponseWrapper(committed, selector);
+        wrapper.setContentType("text/html");
+        wrapper.getWriter().write("saved");
+        assertThrows(IllegalStateException.class, wrapper::resetBuffer);
+        assertThrows(IllegalStateException.class, wrapper::reset);
+        SitemeshBuffer content = wrapper.getContents();
+        assertEquals("saved", new String(content.getCharArray(), 0, content.getBufferLength()));
+    }
+
+    /**
+     * Checks that existing handles remain usable and the other output mode stays unavailable.
+     *
+     * @throws Exception
+     *             if response processing fails
+     */
+    @Test
+    void resetBufferKeepsStreamAndWriterSelections() throws Exception {
+        PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
+        wrapper.setContentType("text/html;charset=UTF-8");
+        ServletOutputStream output = wrapper.getOutputStream();
+        output.write('a');
+        wrapper.resetBuffer();
+        assertThrows(IllegalStateException.class, wrapper::getWriter);
+        output.write('b');
+        SitemeshBuffer content = wrapper.getContents();
+        assertEquals("b", new String(content.getCharArray(), 0, content.getBufferLength()));
+        wrapper.reset();
+        wrapper.setContentType("text/html");
+        PrintWriter writer = wrapper.getWriter();
+        writer.write("old");
+        wrapper.resetBuffer();
+        assertThrows(IllegalStateException.class, wrapper::getOutputStream);
+        writer.write("new");
+        content = wrapper.getContents();
+        assertEquals("new", new String(content.getCharArray(), 0, content.getBufferLength()));
     }
 
     /**

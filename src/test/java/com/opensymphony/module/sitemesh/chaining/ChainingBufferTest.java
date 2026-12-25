@@ -108,6 +108,9 @@ class ChainingBufferTest {
             writer.write("def");
             Assertions.assertEquals("abcdef", writer.toString());
             Assertions.assertEquals("abc2345def", getContent(writer.getSitemeshBuffer()));
+            writer.reset();
+            writer.write("replacement");
+            Assertions.assertEquals("replacement", getContent(writer.getSitemeshBuffer()));
         }
     }
 

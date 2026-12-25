@@ -147,7 +147,8 @@ public class FastByteArrayOutputStream extends ByteArrayOutputStream {
 
     @Override
     public synchronized void reset() {
-        buffer = new byte[blockSize];
+        index = 0;
+        size = 0;
         buffers = null;
     }
 

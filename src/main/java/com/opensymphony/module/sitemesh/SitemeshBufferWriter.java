@@ -41,6 +41,12 @@ public class SitemeshBufferWriter extends CharArrayWriter implements SitemeshWri
     }
 
     @Override
+    public void reset() {
+        super.reset();
+        fragments.clear();
+    }
+
+    @Override
     public SitemeshBuffer getSitemeshBuffer() {
         return new DefaultSitemeshBuffer(buf, count, fragments);
     }

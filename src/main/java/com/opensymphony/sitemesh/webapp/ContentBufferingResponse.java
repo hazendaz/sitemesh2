@@ -60,6 +60,12 @@ public class ContentBufferingResponse extends HttpServletResponseWrapper {
             }
         }) {
             @Override
+            public void reset() {
+                super.reset();
+                webAppContext.setContentType(null);
+            }
+
+            @Override
             public void setContentType(String contentType) {
                 webAppContext.setContentType(contentType);
                 super.setContentType(contentType);

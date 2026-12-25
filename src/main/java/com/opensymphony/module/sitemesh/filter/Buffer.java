@@ -60,6 +60,15 @@ public class Buffer {
         this.encoding = encoding;
     }
 
+    /** Clear captured output without changing the selected output mode. */
+    void resetBuffer() {
+        if (bufferedWriter != null) {
+            bufferedWriter.reset();
+        } else if (bufferedStream != null) {
+            bufferedStream.reset();
+        }
+    }
+
     /**
      * Gets the contents.
      *

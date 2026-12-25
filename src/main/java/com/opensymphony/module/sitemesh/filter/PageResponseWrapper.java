@@ -8,7 +8,6 @@
 package com.opensymphony.module.sitemesh.filter;
 
 import com.opensymphony.module.sitemesh.Page;
-import com.opensymphony.module.sitemesh.PageParser;
 import com.opensymphony.module.sitemesh.PageParserSelector;
 import com.opensymphony.module.sitemesh.SitemeshBuffer;
 
@@ -34,12 +33,6 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
 
     /** The parser selector. */
     private final PageParserSelector parserSelector;
-
-    /** The active page parser. */
-    private PageParser activePageParser;
-
-    /** The active response encoding. */
-    private String encoding;
 
     /** The buffer. */
     private Buffer buffer;
@@ -99,12 +92,10 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
         if (parseablePage) {
             return; // already activated
         }
-        activePageParser = parserSelector.getPageParser(contentType);
-        this.encoding = encoding;
         // A container may set a zero or source-page length before the content type is known.
         // The buffered, decorated response will have a different length, so discard it.
         super.setHeader("Content-Length", null);
-        buffer = new Buffer(activePageParser, encoding);
+        buffer = new Buffer(parserSelector.getPageParser(contentType), encoding);
         routablePrintWriter.updateDestination(buffer::getWriter);
         routableServletOutputStream.updateDestination(buffer::getOutputStream);
         parseablePage = true;
@@ -143,20 +134,24 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
         }
     }
 
+    @Override
+    public void reset() {
+        super.reset();
+        aborted = false;
+        deactivateSiteMesh();
+    }
+
     /**
-     * Reset the buffered page when a request is forwarded.
+     * Discard the body while retaining the selected writer or stream.
      *
      * @throws IllegalStateException
      *             if the response has already been committed
      */
     @Override
     public void resetBuffer() {
-        if (parseablePage) {
-            buffer = new Buffer(activePageParser, encoding);
-            routablePrintWriter.updateDestination(buffer::getWriter);
-            routableServletOutputStream.updateDestination(buffer::getOutputStream);
-        } else {
-            super.resetBuffer();
+        super.resetBuffer();
+        if (buffer != null) {
+            buffer.resetBuffer();
         }
     }
 
@@ -209,11 +204,17 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
 
     @Override
     public ServletOutputStream getOutputStream() {
+        if (buffer != null) {
+            buffer.getOutputStream();
+        }
         return routableServletOutputStream;
     }
 
     @Override
     public PrintWriter getWriter() {
+        if (buffer != null) {
+            buffer.getWriter();
+        }
         return routablePrintWriter;
     }
 

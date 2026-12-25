@@ -39,6 +39,17 @@ public class OutputServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String mode = request.getParameter("out");
+        String reset = request.getParameter("reset");
+        if (reset != null) {
+            response.setContentType("text/html");
+            response.setHeader("X-Before-Reset", "present");
+            response.getWriter().write("discarded");
+            if ("full".equals(reset)) {
+                response.reset();
+            } else {
+                response.resetBuffer();
+            }
+        }
         PrintWriter pw = null;
 
         if (mode.equals("stream")) {
