@@ -286,19 +286,20 @@
                 <configuration>
                     <warSourceDirectory>${project.basedir}/src/test/webapp</warSourceDirectory>
                     <classesDirectory>${project.build.directory}/testsuite-classes</classesDirectory>
+                    <webappDirectory>${project.build.directory}/${project.build.finalName}-testsuite</webappDirectory>
                     <webResources combine.children="append">
                         <webResource>
-                            <directory>${project.build.directory}/testsuite-lib</directory>
                             <targetPath>WEB-INF/lib</targetPath>
                             <filtering>false</filtering>
+                            <directory>${project.build.directory}/testsuite-lib</directory>
                         </webResource>
                         <webResource>
-                            <directory>${project.build.directory}</directory>
                             <targetPath>WEB-INF/lib</targetPath>
+                            <filtering>false</filtering>
+                            <directory>${project.build.directory}</directory>
                             <includes>
                                 <include>${project.build.finalName}-testsuite-runtime.jar</include>
                             </includes>
-                            <filtering>false</filtering>
                         </webResource>
                     </webResources>
                     <failOnMissingWebXml>false</failOnMissingWebXml>
@@ -307,12 +308,9 @@
                     <execution>
                         <id>testsuite-war</id>
                         <goals>
-                            <goal>war</goal>
+                            <goal>exploded</goal>
                         </goals>
                         <phase>package</phase>
-                        <configuration>
-                            <classifier>testsuite</classifier>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
@@ -391,8 +389,10 @@
                 <configuration>
                     <deployables>
                         <deployable>
-                            <location>${project.build.directory}/${project.build.finalName}-testsuite.war</location>
+                            <groupId>${project.groupId}</groupId>
+                            <artifactId>${project.artifactId}</artifactId>
                             <type>war</type>
+                            <location>${project.build.directory}/${project.build.finalName}-testsuite</location>
                             <properties>
                                 <context>/${testsuite.context}</context>
                             </properties>
