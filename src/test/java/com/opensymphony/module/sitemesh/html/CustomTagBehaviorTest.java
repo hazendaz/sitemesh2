@@ -19,7 +19,19 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class CustomTagBehaviorTest.
+ */
 class CustomTagBehaviorTest {
+    /**
+     * Instantiates a new custom tag behavior test.
+     */
+    CustomTagBehaviorTest() {
+    }
+
+    /**
+     * Grows attributes and compares tag structure.
+     */
     @Test
     void growsAttributesAndComparesTagStructure() {
         CustomTag first = new CustomTag("a", Tag.OPEN);
@@ -42,6 +54,9 @@ class CustomTagBehaviorTest {
         assertEquals("value1", first.getAttributeValue(0));
     }
 
+    /**
+     * Copies and edits attributes without changing the original.
+     */
     @Test
     void copiesAndEditsAttributesWithoutChangingTheOriginal() {
         CustomTag original = new CustomTag("input", Tag.EMPTY);
@@ -70,6 +85,9 @@ class CustomTagBehaviorTest {
         assertThrows(IllegalArgumentException.class, () -> copy.setType(99));
     }
 
+    /**
+     * Copies token and generic tags and grows empty attribute storage.
+     */
     @Test
     void copiesTokenAndGenericTagsAndGrowsEmptyAttributeStorage() {
         AtomicReference<CustomTag> captured = new AtomicReference<>();

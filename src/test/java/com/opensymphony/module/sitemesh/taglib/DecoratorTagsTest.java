@@ -21,7 +21,22 @@ import java.io.Writer;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class DecoratorTagsTest.
+ */
 class DecoratorTagsTest {
+    /**
+     * Instantiates a new decorator tags test.
+     */
+    DecoratorTagsTest() {
+    }
+
+    /**
+     * Writes properties defaults and complete attributes.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void writesPropertiesDefaultsAndCompleteAttributes() throws Exception {
         Page page = new FastPageParser().parse("<html><body>text</body></html>".toCharArray());
@@ -52,6 +67,12 @@ class DecoratorTagsTest {
         assertEquals("wide class=\"wide\"fallbackfallback", output.toString());
     }
 
+    /**
+     * Writes div contents and reports write failures.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void writesDivContentsAndReportsWriteFailures() throws Exception {
         Page page = new FastPageParser().parse("body".toCharArray());

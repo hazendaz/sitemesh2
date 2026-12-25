@@ -11,7 +11,22 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+/**
+ * The Class HttpContentTypeTest.
+ */
 class HttpContentTypeTest {
+    /**
+     * Instantiates a new http content type test.
+     */
+    HttpContentTypeTest() {
+    }
+
+    /**
+     * Stops unquoted tokens at separators.
+     *
+     * @param separator
+     *            the separator
+     */
     @ParameterizedTest
     @ValueSource(chars = { ' ', ';', '(', ')', '[', ']', '<', '>', ':', ',', '=', '?', '@', '"', '\\' })
     void stopsUnquotedTokensAtSeparators(char separator) {
@@ -21,6 +36,9 @@ class HttpContentTypeTest {
         assertEquals("UTF-8", header.getEncoding());
     }
 
+    /**
+     * Respects quotes and uses last charset.
+     */
     @Test
     void respectsQuotesAndUsesLastCharset() {
         HttpContentType header = new HttpContentType("\"text/html\"; charset=ascii; charset=\"utf;8\"; x=y");
@@ -29,6 +47,9 @@ class HttpContentTypeTest {
         assertEquals("UTF-8", new HttpContentType("text/plain; charset=\"UTF-8").getEncoding());
     }
 
+    /**
+     * Treats missing values as absent.
+     */
     @Test
     void treatsMissingValuesAsAbsent() {
         assertNull(new HttpContentType("   ").getType());

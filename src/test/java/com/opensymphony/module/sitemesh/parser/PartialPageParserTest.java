@@ -13,9 +13,25 @@ import com.opensymphony.module.sitemesh.HTMLPage;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class PartialPageParserTest.
+ */
 class PartialPageParserTest {
+    /** The parser. */
     private final PartialPageParser parser = new PartialPageParser();
 
+    /**
+     * Instantiates a new partial page parser test.
+     */
+    PartialPageParserTest() {
+    }
+
+    /**
+     * Handles attribute forms and incomplete head markup.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void handlesAttributeFormsAndIncompleteHeadMarkup() throws Exception {
         HTMLPage page = (HTMLPage) parser.parse(("<html><head><meta content=hello name=author />"
@@ -35,6 +51,12 @@ class PartialPageParserTest {
         assertEquals("", missing.getBody());
     }
 
+    /**
+     * Extracts head body and properties.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void extractsHeadBodyAndProperties() throws Exception {
         String html = "<!DOCTYPE html><html><head><title>Example</title>"
@@ -56,6 +78,12 @@ class PartialPageParserTest {
         assertThrows(UnsupportedOperationException.class, () -> page.setFrameSet(true));
     }
 
+    /**
+     * Handles fragments missing head and unclosed body.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void handlesFragmentsMissingHeadAndUnclosedBody() throws Exception {
         HTMLPage fragment = (HTMLPage) parser.parse("plain text".toCharArray());
@@ -72,6 +100,12 @@ class PartialPageParserTest {
         assertEquals("", noBody.getBody());
     }
 
+    /**
+     * Properties support numeric and boolean conversions.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void propertiesSupportNumericAndBooleanConversions() throws Exception {
         HTMLPage page = (HTMLPage) parser.parse("<html><body>x</body></html>".toCharArray());

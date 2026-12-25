@@ -19,7 +19,19 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class Content2HTMLPageTest.
+ */
 class Content2HTMLPageTest {
+    /**
+     * Instantiates a new content2 html page test.
+     */
+    Content2HTMLPageTest() {
+    }
+
+    /**
+     * Exposes content and converts properties.
+     */
     @Test
     void exposesContentAndConvertsProperties() {
         TestContent content = new TestContent();
@@ -52,6 +64,9 @@ class Content2HTMLPageTest {
         assertFalse(page.isFrameSet());
     }
 
+    /**
+     * Wraps write failures for convenience methods.
+     */
     @Test
     void wrapsWriteFailuresForConvenienceMethods() {
         TestContent content = new TestContent();
@@ -62,10 +77,32 @@ class Content2HTMLPageTest {
         assertThrows(IllegalStateException.class, page::getHead);
     }
 
+    /**
+     * The Class TestContent.
+     */
     private static class TestContent implements Content {
+        /** The properties. */
         private final Map<String, String> properties = new HashMap<>();
+        /** The fail. */
         private boolean fail;
 
+        /**
+         * Instantiates a new test content.
+         */
+        private TestContent() {
+        }
+
+        /**
+         * Write.
+         *
+         * @param writer
+         *            the writer
+         * @param value
+         *            the value
+         *
+         * @throws IOException
+         *             the io exception
+         */
         private void write(Writer writer, String value) throws IOException {
             if (fail) {
                 throw new IOException("write failed");

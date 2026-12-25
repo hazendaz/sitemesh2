@@ -27,11 +27,17 @@ import java.util.Properties;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * The Class ResourceDecoratorMapperTest.
+ */
 class ResourceDecoratorMapperTest {
+    /** The directory. */
     @TempDir
     Path directory;
 
+    /** The fallback. */
     private final Decorator fallback = new DefaultDecorator("base", "/decorator.jsp", null);
+    /** The parent. */
     private final AbstractDecoratorMapper parent = new AbstractDecoratorMapper() {
         @Override
         public Decorator getDecorator(HttpServletRequest request, Page page) {
@@ -43,9 +49,13 @@ class ResourceDecoratorMapperTest {
             return null;
         }
     };
+    /** The headers. */
     private final Map<String, String> headers = new HashMap<>();
+    /** The servlet path. */
     private String servletPath = "/public/page";
+    /** The role. */
     private String role;
+    /** The request. */
     private final HttpServletRequest request = proxy(HttpServletRequest.class, (object, method, args) -> {
         switch (method.getName()) {
             case "getHeader":
@@ -63,6 +73,18 @@ class ResourceDecoratorMapperTest {
         }
     });
 
+    /**
+     * Instantiates a new resource decorator mapper test.
+     */
+    ResourceDecoratorMapperTest() {
+    }
+
+    /**
+     * Selects existing agent and language variants.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void selectsExistingAgentAndLanguageVariants() throws Exception {
         Files.createFile(directory.resolve("decorator-ie.jsp"));
@@ -94,6 +116,12 @@ class ResourceDecoratorMapperTest {
                 () -> language.getDecorator(request, null));
     }
 
+    /**
+     * Resolves files and caches unavailable resources.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void resolvesFilesAndCachesUnavailableResources() throws Exception {
         Files.createFile(directory.resolve("present.jsp"));
@@ -105,6 +133,12 @@ class ResourceDecoratorMapperTest {
         assertNull(mapper.getNamedDecorator(request, "present.jsp"));
     }
 
+    /**
+     * Config mapper respects roles and falls back for unknown paths.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void configMapperRespectsRolesAndFallsBackForUnknownPaths() throws Exception {
         Files.writeString(directory.resolve("decorators.xml"),
@@ -128,6 +162,11 @@ class ResourceDecoratorMapperTest {
         assertSame(fallback, mapper.getDecorator(request, null));
     }
 
+    /**
+     * Config.
+     *
+     * @return the config
+     */
     private Config config() {
         ServletContext context = proxy(ServletContext.class, (object, method, args) -> {
             String path = args == null ? "" : String.valueOf(args[0]).replaceFirst("^/+", "");
@@ -154,6 +193,18 @@ class ResourceDecoratorMapperTest {
         return new Config(filter);
     }
 
+    /**
+     * Proxy.
+     *
+     * @param <T>
+     *            the t
+     * @param type
+     *            the type
+     * @param handler
+     *            the handler
+     *
+     * @return the t
+     */
     private static <T> T proxy(Class<T> type, InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] { type }, handler));
     }

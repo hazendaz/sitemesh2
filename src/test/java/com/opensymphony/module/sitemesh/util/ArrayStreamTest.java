@@ -20,7 +20,22 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+/**
+ * The Class ArrayStreamTest.
+ */
 class ArrayStreamTest {
+    /**
+     * Instantiates a new array stream test.
+     */
+    ArrayStreamTest() {
+    }
+
+    /**
+     * Reads within slice and resets to mark.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void readsWithinSliceAndResetsToMark() throws IOException {
         try (CharArrayReader reader = new CharArrayReader("abcd".toCharArray(), 1, 10)) {
@@ -44,12 +59,28 @@ class ArrayStreamTest {
         }
     }
 
+    /**
+     * Rejects invalid slices.
+     *
+     * @param offset
+     *            the offset
+     * @param length
+     *            the length
+     */
     @ParameterizedTest
     @CsvSource({ "-1,1", "4,0", "1,-1", "1,2147483647" })
     void rejectsInvalidSlices(int offset, int length) {
         assertThrows(IllegalArgumentException.class, () -> new CharArrayReader(new char[3], offset, length));
     }
 
+    /**
+     * Rejects invalid transfers.
+     *
+     * @param offset
+     *            the offset
+     * @param length
+     *            the length
+     */
     @ParameterizedTest
     @CsvSource({ "-1,1", "4,0", "1,-1", "2,2", "1,2147483647" })
     void rejectsInvalidTransfers(int offset, int length) {
@@ -62,6 +93,12 @@ class ArrayStreamTest {
         }
     }
 
+    /**
+     * Grows and reuses character buffer.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void growsAndReusesCharacterBuffer() throws IOException {
         assertThrows(IllegalArgumentException.class, () -> new CharArrayWriter(-1));
@@ -82,6 +119,15 @@ class ArrayStreamTest {
         }
     }
 
+    /**
+     * Copies bytes across block boundaries.
+     *
+     * @param blockSize
+     *            the block size
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @ParameterizedTest
     @ValueSource(ints = { 1, 3, 6, 16 })
     void copiesBytesAcrossBlockBoundaries(int blockSize) throws IOException {
@@ -99,6 +145,9 @@ class ArrayStreamTest {
         }
     }
 
+    /**
+     * Rejects invalid byte ranges before writing.
+     */
     @Test
     void rejectsInvalidByteRangesBeforeWriting() {
         FastByteArrayOutputStream stream = new FastByteArrayOutputStream();

@@ -15,7 +15,19 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class TokenizerBufferTest.
+ */
 class TokenizerBufferTest {
+    /**
+     * Instantiates a new tokenizer buffer test.
+     */
+    TokenizerBufferTest() {
+    }
+
+    /**
+     * Tokenizes large unicode inputs across reader buffers.
+     */
     @Test
     void tokenizesLargeUnicodeInputsAcrossReaderBuffers() {
         String body = "x".repeat(2047) + "😀" + "é".repeat(5000);

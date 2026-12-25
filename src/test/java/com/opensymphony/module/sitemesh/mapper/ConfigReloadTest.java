@@ -16,10 +16,26 @@ import java.nio.file.attribute.FileTime;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * The Class ConfigReloadTest.
+ */
 class ConfigReloadTest {
+    /** The directory. */
     @TempDir
     Path directory;
 
+    /**
+     * Instantiates a new config reload test.
+     */
+    ConfigReloadTest() {
+    }
+
+    /**
+     * Reloads changed configuration and keeps unchanged mappings.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void reloadsChangedConfigurationAndKeepsUnchangedMappings() throws Exception {
         Path file = directory.resolve("decorators.xml");

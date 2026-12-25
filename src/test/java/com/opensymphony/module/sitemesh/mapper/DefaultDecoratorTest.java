@@ -13,7 +13,19 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class DefaultDecoratorTest.
+ */
 class DefaultDecoratorTest {
+    /**
+     * Instantiates a new default decorator test.
+     */
+    DefaultDecoratorTest() {
+    }
+
+    /**
+     * Exposes metadata and optional parameters.
+     */
     @Test
     void exposesMetadataAndOptionalParameters() {
         DefaultDecorator plain = new DefaultDecorator("plain", "/plain.jsp", null);

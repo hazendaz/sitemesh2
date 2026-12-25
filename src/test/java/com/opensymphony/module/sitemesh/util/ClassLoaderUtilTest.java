@@ -13,7 +13,22 @@ import java.io.InputStream;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class ClassLoaderUtilTest.
+ */
 class ClassLoaderUtilTest {
+    /**
+     * Instantiates a new class loader util test.
+     */
+    ClassLoaderUtilTest() {
+    }
+
+    /**
+     * Falls back to the calling loader.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void fallsBackToTheCallingLoader() throws Exception {
         Thread thread = Thread.currentThread();

@@ -16,7 +16,19 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class TokenizerRecoveryTest.
+ */
 class TokenizerRecoveryTest {
+    /**
+     * Instantiates a new tokenizer recovery test.
+     */
+    TokenizerRecoveryTest() {
+    }
+
+    /**
+     * Recovers from missing and invalid attribute values.
+     */
     @Test
     void recoversFromMissingAndInvalidAttributeValues() {
         List<String> tags = new ArrayList<>();
@@ -46,6 +58,9 @@ class TokenizerRecoveryTest {
         assertTrue(warnings.contains("Illegal attribute value"));
     }
 
+    /**
+     * Skips unselected tags and captures many attributes.
+     */
     @Test
     void skipsUnselectedTagsAndCapturesManyAttributes() {
         List<String> text = new ArrayList<>();
@@ -79,6 +94,9 @@ class TokenizerRecoveryTest {
         assertEquals("<skip a='x'>text</skip>", String.join("", text));
     }
 
+    /**
+     * Reports malformed attributes and preserves unfinished tags.
+     */
     @Test
     void reportsMalformedAttributesAndPreservesUnfinishedTags() {
         List<String> warnings = new ArrayList<>();

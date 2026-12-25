@@ -16,7 +16,19 @@ import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class FactoryExceptionTest.
+ */
 class FactoryExceptionTest {
+    /**
+     * Instantiates a new factory exception test.
+     */
+    FactoryExceptionTest() {
+    }
+
+    /**
+     * Prints nested cause to both output types.
+     */
     @Test
     void printsNestedCauseToBothOutputTypes() {
         Exception cause = new Exception("original");

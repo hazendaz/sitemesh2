@@ -13,7 +13,19 @@ import java.io.StringWriter;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class CharArrayTest.
+ */
 class CharArrayTest {
+    /**
+     * Instantiates a new char array test.
+     */
+    CharArrayTest() {
+    }
+
+    /**
+     * Grows pads and truncates without retaining old characters.
+     */
     @Test
     void growsPadsAndTruncatesWithoutRetainingOldCharacters() {
         CharArray chars = new CharArray(1);
@@ -33,6 +45,9 @@ class CharArrayTest {
         assertEquals("", chars.toString());
     }
 
+    /**
+     * Compares substrings and offsets.
+     */
     @Test
     void comparesSubstringsAndOffsets() {
         CharArray chars = new CharArray(20).append("xHTMLend");

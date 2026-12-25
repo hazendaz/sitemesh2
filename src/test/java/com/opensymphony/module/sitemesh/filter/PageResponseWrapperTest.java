@@ -29,10 +29,17 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class PageResponseWrapperTest.
+ */
 class PageResponseWrapperTest {
+    /** The headers. */
     private final Map<String, Object> headers = new HashMap<>();
+    /** The text. */
     private final StringWriter text = new StringWriter();
+    /** The bytes. */
     private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+    /** The stream. */
     private final ServletOutputStream stream = new ServletOutputStream() {
         @Override
         public void write(int value) {
@@ -48,6 +55,7 @@ class PageResponseWrapperTest {
         public void setWriteListener(WriteListener listener) {
         }
     };
+    /** The response. */
     private final HttpServletResponse response = (HttpServletResponse) Proxy.newProxyInstance(
             HttpServletResponse.class.getClassLoader(), new Class<?>[] { HttpServletResponse.class },
             (object, method, args) -> {
@@ -68,6 +76,7 @@ class PageResponseWrapperTest {
                         return null;
                 }
             });
+    /** The selector. */
     private final PageParserSelector selector = new PageParserSelector() {
         @Override
         public boolean shouldParsePage(String contentType) {
@@ -80,6 +89,18 @@ class PageResponseWrapperTest {
         }
     };
 
+    /**
+     * Instantiates a new page response wrapper test.
+     */
+    PageResponseWrapperTest() {
+    }
+
+    /**
+     * Buffers html and resets on forward.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void buffersHtmlAndResetsOnForward() throws Exception {
         PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
@@ -104,6 +125,12 @@ class PageResponseWrapperTest {
         assertNull(wrapper.getContents());
     }
 
+    /**
+     * Buffers binary output and passes through other types.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void buffersBinaryOutputAndPassesThroughOtherTypes() throws Exception {
         PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
@@ -120,6 +147,12 @@ class PageResponseWrapperTest {
         assertNull(wrapper.getContents());
     }
 
+    /**
+     * Handles errors and response type changes.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void handlesErrorsAndResponseTypeChanges() throws Exception {
         PageResponseWrapper wrapper = new PageResponseWrapper(response, selector);
@@ -140,6 +173,12 @@ class PageResponseWrapperTest {
         assertNull(second.getContents());
     }
 
+    /**
+     * Buffer enforces writer and stream exclusivity.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void bufferEnforcesWriterAndStreamExclusivity() throws Exception {
         Buffer writerBuffer = new Buffer(new FastPageParser(), "UTF-8");

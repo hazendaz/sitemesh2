@@ -31,10 +31,26 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/**
+ * The Class DefaultFactoryTest.
+ */
 class DefaultFactoryTest {
+    /** The directory. */
     @TempDir
     Path directory;
 
+    /**
+     * Instantiates a new default factory test.
+     */
+    DefaultFactoryTest() {
+    }
+
+    /**
+     * Reloads changed file configuration.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void reloadsChangedFileConfiguration() throws Exception {
         Path file = directory.resolve("sitemesh.xml");
@@ -69,6 +85,9 @@ class DefaultFactoryTest {
         }
     }
 
+    /**
+     * Loads parser mappings exclusions and decorator configuration.
+     */
     @Test
     void loadsParserMappingsExclusionsAndDecoratorConfiguration() {
         Map<String, String> resources = new HashMap<>();
@@ -93,6 +112,9 @@ class DefaultFactoryTest {
         assertTrue(factory.shouldParsePage("text/custom"));
     }
 
+    /**
+     * Loads default configuration and reports invalid classes.
+     */
     @Test
     void loadsDefaultConfigurationAndReportsInvalidClasses() {
         Map<String, String> defaultResources = new HashMap<>();
@@ -110,6 +132,9 @@ class DefaultFactoryTest {
         assertThrows(FactoryException.class, () -> new DefaultFactory(config(resources, false)));
     }
 
+    /**
+     * Reports missing exclusions and invalid mappers.
+     */
     @Test
     void reportsMissingExclusionsAndInvalidMappers() {
         Map<String, String> resources = new HashMap<>();
@@ -127,6 +152,16 @@ class DefaultFactoryTest {
         assertFalse(factory.shouldParsePage("text/old"));
     }
 
+    /**
+     * Config.
+     *
+     * @param resources
+     *            the resources
+     * @param servlet
+     *            the servlet
+     *
+     * @return the config
+     */
     private static Config config(Map<String, String> resources, boolean servlet) {
         ServletContext context = proxy(ServletContext.class, (object, method, args) -> {
             switch (method.getName()) {
@@ -153,6 +188,18 @@ class DefaultFactoryTest {
                 : new Config(proxy(FilterConfig.class, handler));
     }
 
+    /**
+     * Proxy.
+     *
+     * @param <T>
+     *            the t
+     * @param type
+     *            the type
+     * @param handler
+     *            the handler
+     *
+     * @return the t
+     */
     private static <T> T proxy(Class<T> type, InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] { type }, handler));
     }

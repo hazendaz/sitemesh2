@@ -23,7 +23,22 @@ import java.util.Locale;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class DebugResponseWrapperTest.
+ */
 class DebugResponseWrapperTest {
+    /**
+     * Instantiates a new debug response wrapper test.
+     */
+    DebugResponseWrapperTest() {
+    }
+
+    /**
+     * Delegates response operations.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void delegatesResponseOperations() throws Exception {
         List<String> calls = new ArrayList<>();

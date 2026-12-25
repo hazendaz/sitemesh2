@@ -15,7 +15,22 @@ import java.io.StringWriter;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class BufferFragmentTest.
+ */
 class BufferFragmentTest {
+    /**
+     * Instantiates a new buffer fragment test.
+     */
+    BufferFragmentTest() {
+    }
+
+    /**
+     * Deletes ranges and copies fragments.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void deletesRangesAndCopiesFragments() throws Exception {
         SitemeshBuffer buffer = new DefaultSitemeshBuffer("0123456789".toCharArray());
@@ -35,6 +50,12 @@ class BufferFragmentTest {
         assertThrows(IllegalStateException.class, () -> builder.markStartDelete(3));
     }
 
+    /**
+     * Inserts nested fragments at boundaries.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void insertsNestedFragmentsAtBoundaries() throws Exception {
         SitemeshBufferFragment nested = StringSitemeshBuffer.createBufferFragment("X");

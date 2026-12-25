@@ -15,8 +15,23 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+/**
+ * The Class FastPageParserTest.
+ */
 class FastPageParserTest {
 
+    /**
+     * Instantiates a new fast page parser test.
+     */
+    FastPageParserTest() {
+    }
+
+    /**
+     * Preserves special markup inside named content.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void preservesSpecialMarkupInsideNamedContent() throws IOException {
         String fragment = "text<!-- comment --><![CDATA[<x>]]><script>if (a < b) run();</script><b>bold</b>";
@@ -27,6 +42,12 @@ class FastPageParserTest {
         assertEquals("tail", page.getBody());
     }
 
+    /**
+     * Handles embedded markup and incomplete tags.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void handlesEmbeddedMarkupAndIncompleteTags() throws IOException {
         FastPage page = parse("<html><head><!-- header --><![CDATA[head]]><script>run()</script></head>"
@@ -43,10 +64,27 @@ class FastPageParserTest {
         assertEquals("before", parse("before<unfinished").getBody());
     }
 
+    /**
+     * Parse.
+     *
+     * @param html
+     *            the html
+     *
+     * @return the fast page
+     *
+     * @throws IOException
+     *             the io exception
+     */
     private FastPage parse(String html) throws IOException {
         return (FastPage) new FastPageParser().parse(html.toCharArray());
     }
 
+    /**
+     * Separates document properties and keeps first title.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void separatesDocumentPropertiesAndKeepsFirstTitle() throws IOException {
         FastPage page = parse("<!DOCTYPE html><HTML lang='en'><head><title> First </title><title>Second</title>"
@@ -69,6 +107,15 @@ class FastPageParserTest {
         assertTrue(head.toString().contains("<meta name=author content='A B'>"));
     }
 
+    /**
+     * Extracts named content without leaking it into body.
+     *
+     * @param fragment
+     *            the fragment
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @ParameterizedTest
     @ValueSource(strings = { "plain", "<b>bold</b><br/>", "<!-- a-b -->", "<![CDATA[x] < y]]>",
             "<script>if (x < y) print('script');</script>", "<SCRIPT>var SCRIPT = 1;</SCRIPT>" })
@@ -82,6 +129,15 @@ class FastPageParserTest {
         assertEquals("beforeafter", body.toString());
     }
 
+    /**
+     * Preserves embedded markup in body.
+     *
+     * @param fragment
+     *            the fragment
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @ParameterizedTest
     @ValueSource(strings = { "<xml><title>nested</title></xml>", "<xmp><title>nested</title></xmp>",
             "<!-- <title>ignored</title> -->", "<![CDATA[<title>ignored</title>]]>",
@@ -92,12 +148,30 @@ class FastPageParserTest {
         assertEquals("", page.getTitle());
     }
 
+    /**
+     * Recognizes frames.
+     *
+     * @param markup
+     *            the markup
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @ParameterizedTest
     @ValueSource(strings = { "<frameset><frame src='a'></frameset>", "<frame src='b'/>" })
     void recognizesFrames(String markup) throws IOException {
         assertTrue(parse("<html>" + markup + "</html>").isFrameSet());
     }
 
+    /**
+     * Tolerates incomplete and unusual attributes.
+     *
+     * @param attributes
+     *            the attributes
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @ParameterizedTest
     @ValueSource(strings = { "disabled", "empty=''", "id=", "id=  ", "id= unquoted", "'broken", "\"broken",
             "id='broken", "id=\"broken", "'id'='value'", "\"id\"=\"value\"", "id  ", "id  =  \"value\"  " })

@@ -17,7 +17,22 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class RequestDispatcherWrapperTest.
+ */
 class RequestDispatcherWrapperTest {
+    /**
+     * Instantiates a new request dispatcher wrapper test.
+     */
+    RequestDispatcherWrapperTest() {
+    }
+
+    /**
+     * Includes forwards once and suppresses conditional headers.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void includesForwardsOnceAndSuppressesConditionalHeaders() throws Exception {
         AtomicInteger includes = new AtomicInteger();

@@ -20,7 +20,19 @@ import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class ResponseRoutingTest.
+ */
 class ResponseRoutingTest {
+    /**
+     * Instantiates a new response routing test.
+     */
+    ResponseRoutingTest() {
+    }
+
+    /**
+     * Redirects text and propagates destination errors.
+     */
     @Test
     void redirectsTextAndPropagatesDestinationErrors() {
         StringWriter first = new StringWriter();
@@ -64,6 +76,12 @@ class ResponseRoutingTest {
         }
     }
 
+    /**
+     * Redirects binary and formatted servlet output.
+     *
+     * @throws IOException
+     *             the io exception
+     */
     @Test
     void redirectsBinaryAndFormattedServletOutput() throws IOException {
         RecordingStream first = new RecordingStream();
@@ -98,10 +116,22 @@ class ResponseRoutingTest {
                 second.bytes.toString(StandardCharsets.US_ASCII));
     }
 
+    /**
+     * The Class RecordingStream.
+     */
     private static class RecordingStream extends ServletOutputStream {
+        /** The bytes. */
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        /** The flushed. */
         private boolean flushed;
+        /** The closed. */
         private boolean closed;
+
+        /**
+         * Instantiates a new recording stream.
+         */
+        private RecordingStream() {
+        }
 
         @Override
         public void write(int value) {

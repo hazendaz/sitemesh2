@@ -12,7 +12,22 @@ import java.io.Writer;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class OutputConverterTest.
+ */
 class OutputConverterTest {
+    /**
+     * Instantiates a new output converter test.
+     */
+    OutputConverterTest() {
+    }
+
+    /**
+     * Applies resin encoding workaround only when enabled.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void appliesResinEncodingWorkaroundOnlyWhenEnabled() throws Exception {
         String key = OutputConverter.WORK_AROUND_RESIN_I18N_BUG;

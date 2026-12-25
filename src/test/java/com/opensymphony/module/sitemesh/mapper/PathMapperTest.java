@@ -15,6 +15,9 @@ import org.junit.jupiter.api.Test;
  */
 class PathMapperTest {
 
+    /**
+     * Handles wildcard boundaries and repeated stars.
+     */
     @Test
     void handlesWildcardBoundariesAndRepeatedStars() {
         PathMapper mapper = new PathMapper();
@@ -34,6 +37,9 @@ class PathMapperTest {
         assertEquals("default", adjacent.get("bba"));
     }
 
+    /**
+     * Matches and rejects patterns with multiple stars.
+     */
     @Test
     void matchesAndRejectsPatternsWithMultipleStars() {
         PathMapper mapper = new PathMapper();

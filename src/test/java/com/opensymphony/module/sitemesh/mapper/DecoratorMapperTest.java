@@ -27,8 +27,13 @@ import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class DecoratorMapperTest.
+ */
 class DecoratorMapperTest {
+    /** The fallback. */
     private final Decorator fallback = new DefaultDecorator("default", "/default.jsp", null);
+    /** The parent. */
     private final AbstractDecoratorMapper parent = new AbstractDecoratorMapper() {
         @Override
         public Decorator getDecorator(HttpServletRequest request, Page page) {
@@ -42,6 +47,18 @@ class DecoratorMapperTest {
         }
     };
 
+    /**
+     * Instantiates a new decorator mapper test.
+     */
+    DecoratorMapperTest() {
+    }
+
+    /**
+     * Parameter selection requires confirmation when configured.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void parameterSelectionRequiresConfirmationWhenConfigured() throws Exception {
         ParameterDecoratorMapper mapper = new ParameterDecoratorMapper();
@@ -66,6 +83,12 @@ class DecoratorMapperTest {
         assertEquals("light", mapper.getDecorator(request.proxy, null).getName());
     }
 
+    /**
+     * Cookie and session selection fall back when no decorator matches.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void cookieAndSessionSelectionFallBackWhenNoDecoratorMatches() throws Exception {
         CookieDecoratorMapper cookie = new CookieDecoratorMapper();
@@ -89,6 +112,12 @@ class DecoratorMapperTest {
         assertSame(fallback, session.getDecorator(request.proxy, null));
     }
 
+    /**
+     * Robot detection caches both results and honors configuration.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void robotDetectionCachesBothResultsAndHonorsConfiguration() throws Exception {
         RobotDecoratorMapper mapper = new RobotDecoratorMapper();
@@ -117,6 +146,12 @@ class DecoratorMapperTest {
         assertSame(fallback, mapper.getDecorator(request.proxy, null));
     }
 
+    /**
+     * Robot detection handles browser headers and unresolved hosts.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void robotDetectionHandlesBrowserHeadersAndUnresolvedHosts() throws Exception {
         RobotDecoratorMapper mapper = new RobotDecoratorMapper();
@@ -140,6 +175,12 @@ class DecoratorMapperTest {
         }
     }
 
+    /**
+     * Operating system and frameset select named decorators.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void operatingSystemAndFramesetSelectNamedDecorators() throws Exception {
         OSDecoratorMapper os = new OSDecoratorMapper();
@@ -167,16 +208,37 @@ class DecoratorMapperTest {
         assertEquals("frames", frames.getDecorator(request.proxy, page).getName());
     }
 
+    /**
+     * Proxy.
+     *
+     * @param <T>
+     *            the t
+     * @param type
+     *            the type
+     * @param handler
+     *            the handler
+     *
+     * @return the t
+     */
     private static <T> T proxy(Class<T> type, InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] { type }, handler));
     }
 
+    /**
+     * The Class Request.
+     */
     private static class Request {
+        /** The parameters. */
         private final Map<String, String> parameters = new HashMap<>();
+        /** The headers. */
         private final Map<String, String> headers = new HashMap<>();
+        /** The attributes. */
         private final Map<String, Object> attributes = new HashMap<>();
+        /** The cookies. */
         private Cookie[] cookies;
+        /** The host. */
         private String host = "127.0.0.1";
+        /** The session. */
         private final HttpSession session = proxy(HttpSession.class, (object, method, args) -> {
             switch (method.getName()) {
                 case "getAttribute":
@@ -188,6 +250,7 @@ class DecoratorMapperTest {
                     throw new UnsupportedOperationException(method.getName());
             }
         });
+        /** The proxy. */
         private final HttpServletRequest proxy = proxy(HttpServletRequest.class, (object, method, args) -> {
             switch (method.getName()) {
                 case "getParameter":
@@ -206,5 +269,11 @@ class DecoratorMapperTest {
                     throw new UnsupportedOperationException(method.getName());
             }
         });
+
+        /**
+         * Instantiates a new request.
+         */
+        private Request() {
+        }
     }
 }

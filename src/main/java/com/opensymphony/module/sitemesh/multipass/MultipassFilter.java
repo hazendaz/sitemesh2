@@ -83,6 +83,16 @@ public class MultipassFilter extends SiteMeshFilter {
         pageResponse.getPage();
     }
 
+    /**
+     * Second pass response.
+     *
+     * @param response
+     *            the response
+     * @param page
+     *            the page
+     *
+     * @return the page response wrapper
+     */
     private PageResponseWrapper secondPassResponse(HttpServletResponse response, Page page) {
         PageResponseWrapper pageResponse = new PageResponseWrapper(response, new PageParserSelector() {
             @Override

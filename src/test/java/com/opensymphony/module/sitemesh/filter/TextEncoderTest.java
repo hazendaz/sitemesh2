@@ -13,7 +13,22 @@ import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class TextEncoderTest.
+ */
 class TextEncoderTest {
+    /**
+     * Instantiates a new text encoder test.
+     */
+    TextEncoderTest() {
+    }
+
+    /**
+     * Decodes and trims buffers using the requested charset.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void decodesAndTrimsBuffersUsingTheRequestedCharset() throws Exception {
         TextEncoder encoder = new TextEncoder();
