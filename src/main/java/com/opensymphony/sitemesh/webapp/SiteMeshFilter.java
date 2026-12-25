@@ -203,7 +203,7 @@ public class SiteMeshFilter implements Filter {
         if (Boolean.TRUE.equals(request.getAttribute(ALREADY_APPLIED_KEY))) {
             return true;
         }
-        request.setAttribute(ALREADY_APPLIED_KEY, Boolean.TRUE);
+        request.setAttribute(ALREADY_APPLIED_KEY, true);
         return false;
     }
 

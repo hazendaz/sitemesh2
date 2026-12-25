@@ -165,7 +165,7 @@ class DecoratorMapperTest {
             request.attributes.clear();
             request.headers.put("User-Agent", browser);
             assertSame(fallback, mapper.getDecorator(request.proxy, null));
-            assertEquals(Boolean.FALSE, request.attributes.get(RequestConstants.ROBOT));
+            assertEquals(false, request.attributes.get(RequestConstants.ROBOT));
         }
         request.headers.put("User-Agent", "x");
         for (String host : new String[] { "", "127.0.0.1", "ordinary.example", null }) {

@@ -134,7 +134,7 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
 
             // set a key in the session, so the next time we don't have to manually
             // detect the robot again
-            session.setAttribute(RequestConstants.ROBOT, Boolean.TRUE);
+            session.setAttribute(RequestConstants.ROBOT, true);
             return true;
         } else {
             String userAgent = request.getHeader("User-Agent");
@@ -149,7 +149,7 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
                         // and KMeleon
                         || userAgent.indexOf("4.7") != -1 || userAgent.indexOf("Lynx") != -1) { // NS 4.78 and Lynx
                     // indicate this session is not a robot
-                    session.setAttribute(RequestConstants.ROBOT, Boolean.FALSE);
+                    session.setAttribute(RequestConstants.ROBOT, false);
                     return false;
                 }
 
@@ -157,7 +157,7 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
                     if (userAgent.indexOf(botAgent) != -1) {
                         // set a key in the session, so the next time we don't have to manually
                         // detect the robot again
-                        session.setAttribute(RequestConstants.ROBOT, Boolean.TRUE);
+                        session.setAttribute(RequestConstants.ROBOT, true);
                         return true;
                     }
                 }
@@ -174,7 +174,7 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
                     if (remoteHost.indexOf(botHost) != -1) {
                         // set a key in the session, so the next time we don't have to manually
                         // detect the robot again
-                        session.setAttribute(RequestConstants.ROBOT, Boolean.TRUE);
+                        session.setAttribute(RequestConstants.ROBOT, true);
                         return true;
                     }
                 }
@@ -184,7 +184,7 @@ public class RobotDecoratorMapper extends AbstractDecoratorMapper {
             // so it must be an unknown robot or not a robot
 
             // indicate this session is not a robot
-            session.setAttribute(RequestConstants.ROBOT, Boolean.FALSE);
+            session.setAttribute(RequestConstants.ROBOT, false);
             return false;
         }
     }
