@@ -131,6 +131,12 @@ class PartialPageParserTest {
         assertTrue(java.util.Arrays.asList(page.getPropertyKeys()).contains("number"));
     }
 
+    /**
+     * Matches mixed case tags.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void matchesMixedCaseTags() throws Exception {
         String html = "<HTML><Head><TITLE>Example</TITLE></HEAD><BODY>Hello</Body></HTML>";

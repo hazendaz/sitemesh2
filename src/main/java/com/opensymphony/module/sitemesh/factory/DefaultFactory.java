@@ -53,6 +53,7 @@ public class DefaultFactory extends BaseFactory {
     /** The config file name. */
     String configFileName;
 
+    /** The classpath. */
     private static final String CLASSPATH = "classpath:";
 
     /** The Constant DEFAULT_CONFIG_FILENAME. */
@@ -377,6 +378,14 @@ public class DefaultFactory extends BaseFactory {
         return str;
     }
 
+    /**
+     * Classpath stream.
+     *
+     * @param resource
+     *            the resource
+     *
+     * @return the input stream
+     */
     private InputStream classpathStream(String resource) {
         String path = resource.startsWith("/") ? resource.substring(1) : resource;
         InputStream stream = getClass().getClassLoader().getResourceAsStream(path);
