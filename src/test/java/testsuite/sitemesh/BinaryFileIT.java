@@ -18,14 +18,14 @@ import org.junit.jupiter.api.Test;
 import testsuite.tester.WebTest;
 
 /**
- * Test binary files on sitemesh
+ * Test binary files on sitemesh.
  */
-public class BinaryFileTest extends WebTest {
+public class BinaryFileIT extends WebTest {
 
     /**
      * Instantiates a new binary file test.
      */
-    public BinaryFileTest() {
+    public BinaryFileIT() {
     }
 
     /**
@@ -35,10 +35,9 @@ public class BinaryFileTest extends WebTest {
      *             the exception
      */
     @Test
-
     public void testImageIsDownloadedIntact() throws Exception {
         InputStream fis = new BufferedInputStream(
-                Files.newInputStream(Path.of("src/main/webapp/binary/harry_potter.gif")));
+                Files.newInputStream(Path.of("src/test/webapp/binary/harry_potter.gif")));
         WebResponse rs = wc.getResponse(baseUrl + "/binary/harry_potter.gif");
         InputStream wis = rs.getInputStream();
 

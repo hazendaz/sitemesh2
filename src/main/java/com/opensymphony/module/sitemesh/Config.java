@@ -18,7 +18,7 @@ import javax.servlet.ServletConfig;
 import javax.servlet.ServletContext;
 
 /**
- * Common interface to ServletConfig and FilterConfig (since javax.servlet.Config was removed from 2.3 spec).
+ * Common interface to ServletConfig and FilterConfig (since jakarta.servlet.Config was removed from 2.3 spec).
  */
 public class Config {
 

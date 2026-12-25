@@ -15,14 +15,14 @@ import org.xml.sax.SAXException;
 import testsuite.tester.WebTest;
 
 /**
- * The Class ExcludesPatternTest.
+ * The Class ExcludesPatternIT.
  */
-public class ExcludesPatternTest extends WebTest {
+public class ExcludesPatternIT extends WebTest {
 
     /**
      * Instantiates a new excludes pattern test.
      */
-    public ExcludesPatternTest() {
+    public ExcludesPatternIT() {
     }
 
     /**

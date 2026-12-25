@@ -17,14 +17,14 @@ import org.xml.sax.SAXException;
 import testsuite.tester.WebTest;
 
 /**
- * The Class ContentLengthTest.
+ * The Class ContentLengthIT.
  */
-public class ContentLengthTest extends WebTest {
+public class ContentLengthIT extends WebTest {
 
     /**
      * Instantiates a new content length test.
      */
-    public ContentLengthTest() {
+    public ContentLengthIT() {
     }
 
     /**
