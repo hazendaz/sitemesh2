@@ -219,7 +219,7 @@ public class CharArray {
      */
     public String getLowerSubstr() {
         for (int i = subStrStart; i < subStrStart + subStrLen; i++) {
-            buffer[i] |= 32;
+            buffer[i] = (char) (buffer[i] | 32);
         }
         return new String(buffer, subStrStart, subStrLen);
     }

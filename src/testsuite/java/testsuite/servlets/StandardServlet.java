@@ -35,6 +35,7 @@ public class StandardServlet extends HttpServlet {
      * @throws IOException
      *             the io exception
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html");

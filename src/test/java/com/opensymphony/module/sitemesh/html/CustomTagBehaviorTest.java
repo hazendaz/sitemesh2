@@ -134,6 +134,8 @@ class CustomTagBehaviorTest {
         assertNotEquals(copy, new CustomTag("other", Tag.EMPTY));
         assertEquals(0, copy.getPosition());
         assertEquals(0, copy.getLength());
-        copy.hashCode();
+        CustomTag same = new CustomTag(empty);
+        assertEquals(copy, same);
+        assertEquals(copy.hashCode(), same.hashCode());
     }
 }

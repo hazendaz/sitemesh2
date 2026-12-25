@@ -89,12 +89,13 @@ class FastPageParserTest {
     void separatesDocumentPropertiesAndKeepsFirstTitle() throws IOException {
         FastPage page = parse("<!DOCTYPE html><HTML lang='en'><head><title> First </title><title>Second</title>"
                 + "<meta name=author content='A B'><meta http-equiv=\"refresh\" content=30>"
-                + "<meta charset=utf-8><meta name=missing></head><body class = \"main\" hidden>"
+                + "<meta charset=utf-8><meta name=missing></head><body class = \"main\" id = 'intro' hidden>"
                 + "<parameter name='theme' value='blue'><parameter name=missing><parameter value=unused>"
                 + "Hello</body></HTML>");
         assertEquals("First", page.getTitle());
         assertEquals("en", page.getProperty("lang"));
         assertEquals("main", page.getProperty("body.class"));
+        assertEquals("intro", page.getProperty("body.id"));
         assertEquals("A B", page.getProperty("meta.author"));
         assertEquals("30", page.getProperty("meta.http-equiv.refresh"));
         assertNull(page.getProperty("meta.missing"));

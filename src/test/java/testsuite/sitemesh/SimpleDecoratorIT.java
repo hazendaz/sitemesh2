@@ -79,6 +79,7 @@ public class SimpleDecoratorIT extends WebTest {
      * Internationalisation Test - using inline declaration of the page's encoding
      *
      * @throws Exception
+     *             if the request fails
      */
     @Test
     public void testDocumentWithInternationalizedCharactersUsingInlineEncodingDeclaration() throws Exception {
@@ -98,6 +99,7 @@ public class SimpleDecoratorIT extends WebTest {
      * page
      *
      * @throws Exception
+     *             if the request fails
      */
     @Test
     public void testDocumentWithInternationalizedCharactersUsingEncodingFilter() throws Exception {

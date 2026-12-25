@@ -73,6 +73,7 @@ public class EnvEntryDecoratorMapper extends ConfigDecoratorMapper {
      *
      * @return the string resource
      */
+    @SuppressWarnings("BanJNDI") // Look up servlet environment entries under java:comp/env only.
     public static String getStringResource(String name) {
         String value = null;
         Context ctx = null;

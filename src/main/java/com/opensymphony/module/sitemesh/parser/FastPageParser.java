@@ -268,8 +268,8 @@ public final class FastPageParser implements PageParser {
 
                 if (state == TAG_STATE_XML || state == TAG_STATE_XMP) {
                     writeTag(state, laststate, hide, _head, _buffer, _body);
-                    if (state == TAG_STATE_XML && tagHash == SLASH_XML_HASH
-                            || state == TAG_STATE_XMP && tagHash == SLASH_XMP_HASH) {
+                    if ((state == TAG_STATE_XML && tagHash == SLASH_XML_HASH)
+                            || (state == TAG_STATE_XMP && tagHash == SLASH_XMP_HASH)) {
                         state = laststate;
                     }
                 } else {
@@ -617,10 +617,12 @@ public final class FastPageParser implements PageParser {
                         _buffer.append((char) c);
                         if (c == '<') {
                             _comment = 0;
-                        } else if (c == '/' && _comment == 0 || (c == 's' || c == 'S') && _comment == 1
-                                || (c == 'c' || c == 'C') && _comment == 2 || (c == 'r' || c == 'R') && _comment == 3
-                                || (c == 'i' || c == 'I') && _comment == 4 || (c == 'p' || c == 'P') && _comment == 5
-                                || (c == 't' || c == 'T') && _comment == 6) {
+                        } else if ((c == '/' && _comment == 0) || ((c == 's' || c == 'S') && _comment == 1)
+                                || ((c == 'c' || c == 'C') && _comment == 2)
+                                || ((c == 'r' || c == 'R') && _comment == 3)
+                                || ((c == 'i' || c == 'I') && _comment == 4)
+                                || ((c == 'p' || c == 'P') && _comment == 5)
+                                || ((c == 't' || c == 'T') && _comment == 6)) {
                             _comment++;
                         } else if (c == '>' && _comment >= 7) {
                             _comment = 0;
@@ -692,7 +694,7 @@ public final class FastPageParser implements PageParser {
      */
     private static boolean shouldWriteToHead(int state, int laststate) {
         return state == TAG_STATE_HEAD
-                || laststate == TAG_STATE_HEAD && (state == TAG_STATE_XML || state == TAG_STATE_XMP);
+                || (laststate == TAG_STATE_HEAD && (state == TAG_STATE_XML || state == TAG_STATE_XMP));
     }
 
     /**
@@ -822,7 +824,7 @@ public final class FastPageParser implements PageParser {
                 while (idx < len && Character.isWhitespace(buffer.charAt(idx))) {
                     idx++;
                 }
-                if (idx == len || buffer.charAt(idx) != '"' && buffer.charAt(idx) != '"') {
+                if (idx == len || (buffer.charAt(idx) != '"' && buffer.charAt(idx) != '\'')) {
                     continue;
                 }
             }
@@ -876,7 +878,7 @@ public final class FastPageParser implements PageParser {
          * The index where the name string ends. This is used as the starting offet if we need to continue processing to
          * find the tag's properties.
          */
-        public int nameEndIdx = 0;
+        private int nameEndIdx = 0;
 
         /**
          * The properties.
@@ -884,7 +886,7 @@ public final class FastPageParser implements PageParser {
          * This holds a map of the various properties for a particular tag. This map is only populated when required -
          * normally it will remain empty.
          */
-        public Map<String, String> properties = Map.of();
+        private Map<String, String> properties = Map.of();
 
         /**
          * Instantiates a new tag.
@@ -901,7 +903,7 @@ public final class FastPageParser implements PageParser {
          * @param value
          *            the value
          */
-        public void addProperty(String name, String value) {
+        private void addProperty(String name, String value) {
             if (properties.isEmpty()) {
                 properties = new HashMap<>(8);
             }

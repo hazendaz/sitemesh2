@@ -82,7 +82,7 @@ public class SiteMeshWebAppContext implements SiteMeshContext {
      * @return true, if is using stream
      */
     public boolean isUsingStream() {
-        return request.getAttribute(IS_USING_STRING_KEY) == Boolean.TRUE;
+        return Boolean.TRUE.equals(request.getAttribute(IS_USING_STRING_KEY));
     }
 
     /**

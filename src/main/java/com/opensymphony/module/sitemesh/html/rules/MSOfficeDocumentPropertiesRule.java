@@ -32,7 +32,7 @@ public class MSOfficeDocumentPropertiesRule extends BlockExtractingRule {
 
     @Override
     public boolean shouldProcess(String name) {
-        return inDocumentProperties && name.startsWith("o:") || name.equals("o:documentproperties");
+        return (inDocumentProperties && name.startsWith("o:")) || name.equals("o:documentproperties");
     }
 
     @Override

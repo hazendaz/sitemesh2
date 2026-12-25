@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 
 /**
  * The Class OutputServlet.
@@ -36,6 +37,7 @@ public class OutputServlet extends HttpServlet {
      * @throws IOException
      *             the io exception
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String mode = request.getParameter("out");
@@ -53,7 +55,7 @@ public class OutputServlet extends HttpServlet {
         PrintWriter pw = null;
 
         if (mode.equals("stream")) {
-            OutputStreamWriter osw = new OutputStreamWriter(response.getOutputStream());
+            OutputStreamWriter osw = new OutputStreamWriter(response.getOutputStream(), Charset.forName(response.getCharacterEncoding()));
             pw = new PrintWriter(osw);
         }
 

@@ -56,6 +56,7 @@ public class SitemeshBufferFragment {
      * @param deletions
      *            Deleted parts of the fragment, as a map of positions to the length to be deleted.
      */
+    @SuppressWarnings("NonApiType") // Keep the public TreeMap constructor for binary compatibility.
     public SitemeshBufferFragment(SitemeshBuffer buffer, int start, int length, TreeMap<Integer, Integer> deletions) {
         this.buffer = buffer;
         this.start = start;

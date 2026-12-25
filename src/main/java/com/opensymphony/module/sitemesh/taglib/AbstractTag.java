@@ -32,9 +32,6 @@ public abstract class AbstractTag extends BodyTagSupport implements RequestConst
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
 
-    /** The page context. */
-    protected PageContext pageContext;
-
     /** The parent. */
     protected Tag parent;
 
@@ -66,11 +63,6 @@ public abstract class AbstractTag extends BodyTagSupport implements RequestConst
     @Override
     public void setParent(Tag parent) {
         this.parent = parent;
-    }
-
-    @Override
-    public void setPageContext(PageContext pageContext) {
-        this.pageContext = pageContext;
     }
 
     /**

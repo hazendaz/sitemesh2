@@ -127,14 +127,12 @@ public class CharArrayReader extends Reader {
      */
     @Override
     public long skip(long n) throws IOException {
-        if (pos + n > count) {
-            n = count - pos;
-        }
-        if (n < 0) {
+        if (n <= 0 || pos >= count) {
             return 0;
         }
-        pos += n;
-        return n;
+        int skipped = (int) Math.min(n, count - pos);
+        pos += skipped;
+        return skipped;
     }
 
     /**

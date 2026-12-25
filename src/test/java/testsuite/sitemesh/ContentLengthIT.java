@@ -92,7 +92,7 @@ public class ContentLengthIT extends WebTest {
         WebResponse rs = wc.getResponse(baseUrl + url);
         final String contentLengthHeader = rs.getHeaderField("Content-length");
         if (contentLengthHeader != null) {
-            final String contentLength = String.valueOf(rs.getText().getBytes().length);
+            final String contentLength = String.valueOf(rs.getInputStream().readAllBytes().length);
             assertEquals(contentLengthHeader, contentLength, "Content Length Header was '" + contentLengthHeader
                     + "' but content length was '" + contentLength + "'");
         }

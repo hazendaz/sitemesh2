@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 
 /**
  * If no decorator is to be applied to a page, this will ensure the original content gets written out.
@@ -53,7 +54,8 @@ public class NoDecorator extends BaseWebAppDecorator {
 
         PrintWriter writer;
         if (webAppContext.isUsingStream()) {
-            writer = new PrintWriter(response.getOutputStream());
+            writer = new PrintWriter(response.getOutputStream(), false,
+                    Charset.forName(response.getCharacterEncoding()));
         } else {
             writer = response.getWriter();
         }

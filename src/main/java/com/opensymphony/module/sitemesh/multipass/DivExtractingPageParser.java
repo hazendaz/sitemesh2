@@ -48,7 +48,7 @@ public class DivExtractingPageParser extends HTMLPageParser {
          * @param page
          *            the page
          */
-        public TopLevelDivExtractingRule(PageBuilder page) {
+        private TopLevelDivExtractingRule(PageBuilder page) {
             super("div");
             this.page = page;
         }

@@ -138,7 +138,7 @@ public class CustomTag implements Tag {
 
     @Override
     public int hashCode() {
-        int result = attributes != null ? attributes.hashCode() : 0;
+        int result = Arrays.hashCode(attributes);
         result = 29 * result + (name != null ? name.hashCode() : 0);
         return 29 * result + type;
     }

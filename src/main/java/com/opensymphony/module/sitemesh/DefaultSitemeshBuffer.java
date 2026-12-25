@@ -55,6 +55,7 @@ public class DefaultSitemeshBuffer implements SitemeshBuffer {
      * @param bufferFragments
      *            the buffer fragments
      */
+    @SuppressWarnings("NonApiType") // Keep the public TreeMap constructor for binary compatibility.
     public DefaultSitemeshBuffer(char[] buffer, int length, TreeMap<Integer, SitemeshBufferFragment> bufferFragments) {
         this.buffer = buffer;
         this.length = length;

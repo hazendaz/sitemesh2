@@ -10,6 +10,7 @@ import com.opensymphony.module.sitemesh.html.tokenizer.TagTokenizer;
 import com.opensymphony.module.sitemesh.html.tokenizer.TokenHandler;
 
 import java.io.IOException;
+import java.util.Locale;
 
 /**
  * The Class HTMLProcessor.
@@ -118,12 +119,12 @@ public class HTMLProcessor {
 
             @Override
             public boolean shouldProcessTag(String name) {
-                return currentState.shouldProcessTag(name.toLowerCase());
+                return currentState.shouldProcessTag(name.toLowerCase(Locale.ROOT));
             }
 
             @Override
             public void tag(Tag tag) {
-                TagRule tagRule = currentState.getRule(tag.getName().toLowerCase());
+                TagRule tagRule = currentState.getRule(tag.getName().toLowerCase(Locale.ROOT));
                 tagRule.setContext(context);
                 tagRule.process(tag);
             }

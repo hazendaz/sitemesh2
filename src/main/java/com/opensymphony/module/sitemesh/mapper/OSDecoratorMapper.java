@@ -20,6 +20,7 @@ import com.opensymphony.module.sitemesh.Page;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 
@@ -88,7 +89,7 @@ public class OSDecoratorMapper extends AbstractDecoratorMapper {
             String os = (String) entry.getKey();
 
             // see if the name matches the user's operating system name
-            if (osHeader.toLowerCase().indexOf(os.toLowerCase()) != -1) {
+            if (osHeader.toLowerCase(Locale.ROOT).indexOf(os.toLowerCase(Locale.ROOT)) != -1) {
                 String decoratorName = parent.getDecorator(request, page).getName();
                 if (decoratorName != null) {
                     decoratorName += '-' + properties.getProperty(os);

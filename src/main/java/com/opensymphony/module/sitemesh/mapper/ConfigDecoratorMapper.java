@@ -100,7 +100,7 @@ public class ConfigDecoratorMapper extends AbstractDecoratorMapper {
             logger.error("", e);
         }
 
-        if (result == null || result.getRole() != null && !request.isUserInRole(result.getRole())) {
+        if (result == null || (result.getRole() != null && !request.isUserInRole(result.getRole()))) {
             // if the result is null or the user is not in the role
             return super.getNamedDecorator(request, name);
         }

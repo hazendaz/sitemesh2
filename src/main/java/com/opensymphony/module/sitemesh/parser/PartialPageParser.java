@@ -182,7 +182,7 @@ public class PartialPageParser implements PageParser {
             // | 32 converts from ASCII uppercase to ASCII lowercase
             char potential = data[position + i];
             char needed = token.charAt(i);
-            if (Character.isLetter(potential) && (potential | 32) != needed || potential != needed) {
+            if ((Character.isLetter(potential) && (potential | 32) != needed) || potential != needed) {
                 return false;
             }
         }

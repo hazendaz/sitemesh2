@@ -224,7 +224,7 @@ public class RoutablePrintWriter extends PrintWriter implements SitemeshWriter {
         /**
          * Instantiates a new null writer.
          */
-        protected NullWriter() {
+        private NullWriter() {
         }
 
         @Override

@@ -200,7 +200,7 @@ public class SiteMeshFilter implements Filter {
      * @return true, if successful
      */
     private boolean filterAlreadyAppliedForRequest(HttpServletRequest request) {
-        if (request.getAttribute(ALREADY_APPLIED_KEY) == Boolean.TRUE) {
+        if (Boolean.TRUE.equals(request.getAttribute(ALREADY_APPLIED_KEY))) {
             return true;
         }
         request.setAttribute(ALREADY_APPLIED_KEY, Boolean.TRUE);

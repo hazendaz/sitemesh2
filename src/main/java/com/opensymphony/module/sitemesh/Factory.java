@@ -102,6 +102,7 @@ public abstract class Factory implements PageParserSelector {
      *
      * @return the env entry
      */
+    @SuppressWarnings("BanJNDI") // Look up servlet environment entries under java:comp/env only.
     private static String getEnvEntry(String envEntry, String defaultValue) {
         String result = null;
         try {

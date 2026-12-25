@@ -49,10 +49,7 @@ public class BinaryFileIT extends WebTest {
             if (f == w && w == -1) {
                 // end of stream, everything went well.
                 return;
-            } else if (f == w) {
-                // matching up so far
-                continue;
-            } else {
+            } else if (f != w) {
                 // not matching.
                 fail("Binary file did not match at byte " + count + ".  Web returned '" + w + "'.  File returned '" + f
                         + "'");

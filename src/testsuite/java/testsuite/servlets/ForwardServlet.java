@@ -34,6 +34,7 @@ public class ForwardServlet extends HttpServlet {
      * @throws IOException
      *             the io exception
      */
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String targetUrl = request.getParameter("target");

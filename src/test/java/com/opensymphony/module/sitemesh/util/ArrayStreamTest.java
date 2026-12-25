@@ -55,7 +55,7 @@ class ArrayStreamTest {
             assertEquals(0, reader.read(target, 0, 0));
             assertEquals(-1, reader.read(target, 0, 1));
             reader.reset();
-            assertEquals(2, reader.skip(100));
+            assertEquals(2, reader.skip(Long.MAX_VALUE));
         }
     }
 
@@ -130,6 +130,7 @@ class ArrayStreamTest {
      */
     @ParameterizedTest
     @ValueSource(ints = { 1, 3, 6, 16 })
+    @SuppressWarnings("DefaultCharset") // FastByteArrayOutputStream.toString() explicitly uses UTF-8.
     void copiesBytesAcrossBlockBoundaries(int blockSize) throws IOException {
         try (FastByteArrayOutputStream stream = new FastByteArrayOutputStream(blockSize)) {
             byte[] data = "_caf\u00e9".getBytes(StandardCharsets.UTF_8);

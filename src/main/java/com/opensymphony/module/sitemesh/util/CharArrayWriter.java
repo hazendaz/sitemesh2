@@ -34,8 +34,8 @@ public class CharArrayWriter extends Writer {
      * @param initialSize
      *            an int specifying the initial buffer size.
      *
-     * @exception IllegalArgumentException
-     *                if initialSize is negative
+     * @throws IllegalArgumentException
+     *             if initialSize is negative
      */
     public CharArrayWriter(int initialSize) {
         if (initialSize < 0) {

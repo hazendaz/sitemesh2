@@ -23,7 +23,7 @@ class StateTest {
          * @param acceptableTagName
          *            the acceptable tag name
          */
-        public DummyRule(String acceptableTagName) {
+        private DummyRule(String acceptableTagName) {
             super(acceptableTagName);
         }
 
