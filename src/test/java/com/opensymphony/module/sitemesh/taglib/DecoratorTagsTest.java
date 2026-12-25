@@ -13,12 +13,12 @@ import com.opensymphony.module.sitemesh.parser.FastPageParser;
 import com.opensymphony.module.sitemesh.taglib.decorator.DivTag;
 import com.opensymphony.module.sitemesh.taglib.decorator.PropertyTag;
 
-import jakarta.servlet.jsp.JspException;
-import jakarta.servlet.jsp.tagext.Tag;
-
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
+
+import javax.servlet.jsp.JspException;
+import javax.servlet.jsp.tagext.Tag;
 
 import org.junit.jupiter.api.Test;
 
