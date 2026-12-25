@@ -26,7 +26,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - name: Deploy to Sonatype
-        run: ./mvnw deploy --batch-mode --no-transfer-progress --settings ./.mvn/settings.xml --show-version -Dlicense.skip=true -DskipTests -Dcargo.maven.skip=true -Djacoco.skip=true
+        run: ./mvnw deploy --batch-mode --no-transfer-progress --settings ./.mvn/settings.xml --show-version -Dlicense.skip=true -DskipITs=true -DskipTests -Dcargo.maven.skip=true -Djacoco.skip=true
         env:
           CI_DEPLOY_USERNAME: ${{ secrets.CI_DEPLOY_USERNAME }}
           CI_DEPLOY_PASSWORD: ${{ secrets.CI_DEPLOY_PASSWORD }}
