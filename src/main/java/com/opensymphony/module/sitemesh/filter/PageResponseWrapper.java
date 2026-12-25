@@ -10,9 +10,11 @@ package com.opensymphony.module.sitemesh.filter;
 
 import com.opensymphony.module.sitemesh.Page;
 import com.opensymphony.module.sitemesh.PageParserSelector;
+import com.opensymphony.module.sitemesh.RequestConstants;
 import com.opensymphony.module.sitemesh.SitemeshBuffer;
 
 import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletResponseWrapper;
 
@@ -35,6 +37,8 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     /** The parser selector. */
     private final PageParserSelector parserSelector;
 
+    private final HttpServletRequest request;
+
     /** The buffer. */
     private Buffer buffer;
 
@@ -53,7 +57,23 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
      *            the parser selector
      */
     public PageResponseWrapper(final HttpServletResponse response, PageParserSelector parserSelector) {
+        this(response, null, parserSelector);
+    }
+
+    /**
+     * Wrap a response with support for request-scoped decoration bypass.
+     *
+     * @param response
+     *            the response to wrap
+     * @param request
+     *            the request or null
+     * @param parserSelector
+     *            the parser selector
+     */
+    public PageResponseWrapper(HttpServletResponse response, HttpServletRequest request,
+            PageParserSelector parserSelector) {
         super(response);
+        this.request = request;
         this.parserSelector = parserSelector;
 
         routablePrintWriter = new RoutablePrintWriter(response::getWriter);
@@ -98,16 +118,30 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
      *            the encoding
      */
     public void activateSiteMesh(String contentType, String encoding) {
-        if (parseablePage) {
-            return; // already activated
+        if (parseablePage || bufferingDisabled()) {
+            return;
         }
         // A container may set a zero or source-page length before the content type is known.
         // The buffered, decorated response will have a different length, so discard it.
         super.setHeader("Content-Length", null);
         buffer = new Buffer(parserSelector.getPageParser(contentType), encoding);
-        routablePrintWriter.updateDestination(buffer::getWriter);
-        routableServletOutputStream.updateDestination(buffer::getOutputStream);
+        routablePrintWriter.updateDestination(() -> bypassBuffer() ? getResponse().getWriter() : buffer.getWriter());
+        routableServletOutputStream
+                .updateDestination(() -> bypassBuffer() ? getResponse().getOutputStream() : buffer.getOutputStream());
         parseablePage = true;
+    }
+
+    private boolean bufferingDisabled() {
+        return request != null && request.getAttribute(RequestConstants.DISABLE_BUFFER_AND_DECORATION) != null;
+    }
+
+    // The servlet can opt out after obtaining the writer or stream but before writing.
+    private boolean bypassBuffer() {
+        if (bufferingDisabled()) {
+            deactivateSiteMesh();
+            return true;
+        }
+        return false;
     }
 
     /**

@@ -48,7 +48,7 @@ public class ContentBufferingResponse extends HttpServletResponseWrapper {
      */
     public ContentBufferingResponse(HttpServletResponse response, final ContentProcessor contentProcessor,
             final SiteMeshWebAppContext webAppContext) {
-        super(new PageResponseWrapper(response, new PageParserSelector() {
+        super(new PageResponseWrapper(response, webAppContext.getRequest(), new PageParserSelector() {
             @Override
             public boolean shouldParsePage(String contentType) {
                 return contentProcessor.handles(contentType);

@@ -13,6 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.opensymphony.module.sitemesh.PageParser;
 import com.opensymphony.module.sitemesh.PageParserSelector;
+import com.opensymphony.module.sitemesh.RequestConstants;
 import com.opensymphony.module.sitemesh.SitemeshBuffer;
 import com.opensymphony.module.sitemesh.parser.FastPageParser;
 import com.opensymphony.sitemesh.ContentProcessor;
@@ -21,6 +22,7 @@ import com.opensymphony.sitemesh.webapp.SiteMeshWebAppContext;
 
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.WriteListener;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpServletResponseWrapper;
 
@@ -273,6 +275,30 @@ class PageResponseWrapperTest {
         streamBuffer.getOutputStream().write("<body>bytes</body>".getBytes(StandardCharsets.UTF_8));
         assertThrows(IllegalStateException.class, streamBuffer::getWriter);
         assertEquals("bytes", streamBuffer.parse().getBody());
+    }
+
+    @Test
+    void bypassesBufferBeforeFirstWrite() throws Exception {
+        Map<String, Object> attributes = new HashMap<>();
+        HttpServletRequest request = (HttpServletRequest) Proxy.newProxyInstance(
+                HttpServletRequest.class.getClassLoader(), new Class<?>[] { HttpServletRequest.class },
+                (object, method, args) -> attributes.get(args[0]));
+        PageResponseWrapper wrapper = new PageResponseWrapper(response, request, selector);
+        wrapper.setContentType("text/html");
+        PrintWriter writer = wrapper.getWriter();
+        attributes.put(RequestConstants.DISABLE_BUFFER_AND_DECORATION, Boolean.TRUE);
+        writer.write("direct");
+        assertEquals("direct", text.toString());
+        assertNull(wrapper.getContents());
+
+        attributes.clear();
+        wrapper.reset();
+        wrapper.setContentType("text/html");
+        ServletOutputStream output = wrapper.getOutputStream();
+        attributes.put(RequestConstants.DISABLE_BUFFER_AND_DECORATION, Boolean.TRUE);
+        output.write('a');
+        assertEquals("a", bytes.toString(StandardCharsets.UTF_8));
+        assertNull(wrapper.getContents());
     }
 
     @Test

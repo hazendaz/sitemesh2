@@ -25,6 +25,9 @@ package com.opensymphony.module.sitemesh;
  */
 public interface RequestConstants {
 
+    /** Set a non-null request attribute before the first write to bypass buffering and decoration. */
+    String DISABLE_BUFFER_AND_DECORATION = "sitemesh.killkillkill";
+
     /**
      * Stores {@link com.opensymphony.module.sitemesh.Page} instance for parsed page to be passed across to
      * {@link com.opensymphony.module.sitemesh.Decorator}.
