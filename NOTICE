@@ -1,0 +1,18 @@
+hazendaz/sitemesh2
+Copyright 2023-2026 Hazendaz.
+
+This project is derived from the original SiteMesh 2 project developed by the OpenSymphony Group.
+
+Original SiteMesh code
+
+Portions of this software originate from the original SiteMesh 2 codebase, Copyright (c) 2001 The OpenSymphony Group.
+
+The original portions are subject to the OpenSymphony Software License, Version 1.1, reproduced in LICENSE-OpenSymphony.
+
+This product includes software developed by the OpenSymphony Group (http://www.opensymphony.com/).
+
+Subsequent contributions
+
+Subsequent original contributions and independently authored portions of this project are made available under the Apache License, Version 2.0, reproduced in LICENSE.
+
+Where files contain both original SiteMesh code and subsequent modifications, the applicable licensing terms must be considered for each respective contribution.
