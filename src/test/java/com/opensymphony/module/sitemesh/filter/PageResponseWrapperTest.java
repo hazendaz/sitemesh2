@@ -277,6 +277,12 @@ class PageResponseWrapperTest {
         assertEquals("bytes", streamBuffer.parse().getBody());
     }
 
+    /**
+     * Bypasses buffer before first write.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void bypassesBufferBeforeFirstWrite() throws Exception {
         Map<String, Object> attributes = new HashMap<>();
@@ -301,6 +307,12 @@ class PageResponseWrapperTest {
         assertNull(wrapper.getContents());
     }
 
+    /**
+     * Buffers existing html content type.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void buffersExistingHtmlContentType() throws Exception {
         HttpServletResponse html = new HttpServletResponseWrapper(response) {

@@ -206,6 +206,9 @@ class DefaultFactoryTest {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] { type }, handler));
     }
 
+    /**
+     * Loads classpath configuration and exclusions.
+     */
     @Test
     void loadsClasspathConfigurationAndExclusions() {
         DefaultFactory factory = new DefaultFactory(

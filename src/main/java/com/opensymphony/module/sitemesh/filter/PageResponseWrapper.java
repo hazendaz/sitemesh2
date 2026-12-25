@@ -37,6 +37,7 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
     /** The parser selector. */
     private final PageParserSelector parserSelector;
 
+    /** The request. */
     private final HttpServletRequest request;
 
     /** The buffer. */
@@ -131,11 +132,21 @@ public class PageResponseWrapper extends HttpServletResponseWrapper {
         parseablePage = true;
     }
 
+    /**
+     * Buffering disabled.
+     *
+     * @return true, if successful
+     */
     private boolean bufferingDisabled() {
         return request != null && request.getAttribute(RequestConstants.DISABLE_BUFFER_AND_DECORATION) != null;
     }
 
     // The servlet can opt out after obtaining the writer or stream but before writing.
+    /**
+     * Bypass buffer.
+     *
+     * @return true, if successful
+     */
     private boolean bypassBuffer() {
         if (bufferingDisabled()) {
             deactivateSiteMesh();
