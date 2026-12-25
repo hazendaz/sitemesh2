@@ -4,6 +4,8 @@
  */
 package com.opensymphony.module.sitemesh.mapper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +14,26 @@ import org.junit.jupiter.api.Test;
  * The Class PathMapperTest.
  */
 class PathMapperTest {
+
+    @Test
+    void matchesAndRejectsPatternsWithMultipleStars() {
+        PathMapper mapper = new PathMapper();
+        mapper.put("fallback", "*");
+        mapper.put("middle", "/start/*one*two*/end");
+        mapper.put("adjacent", "/other/**part**/end");
+        mapper.put("question", "/file?.txt");
+        assertEquals("middle", mapper.get("/start/xoneYtwoZ/end"));
+        assertEquals("middle", mapper.get("/START/onetwo/end"));
+        assertEquals("fallback", mapper.get("/start/one/end"));
+        assertEquals("fallback", mapper.get("/start/twoone/end"));
+        assertEquals("fallback", mapper.get("/start/onetwo/other"));
+        assertEquals("adjacent", mapper.get("/other/part/end"));
+        assertEquals("adjacent", mapper.get("/other/xxpartyy/end"));
+        assertEquals("fallback", mapper.get("/other/no/end"));
+        assertEquals("question", mapper.get("/file1.txt"));
+        assertEquals("fallback", mapper.get("/file12.txt"));
+        assertEquals("fallback", mapper.get("/file1.txz"));
+    }
 
     /** The path mapper. */
     private PathMapper pathMapper;
