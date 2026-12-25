@@ -2,7 +2,7 @@
 <!--
 
     SPDX-License-Identifier: Apache-2.0
-    Copyright 2011-2026 Hazendaz
+    Copyright 2023-2026 Hazendaz
 
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -23,6 +23,8 @@
     <name>sitemesh</name>
     <description>Sitemesh web-page layout system.</description>
     <url>https://github.com/hazendaz/sitemesh2</url>
+
+    <inceptionYear>2023</inceptionYear>
 
     <licenses>
         <license>

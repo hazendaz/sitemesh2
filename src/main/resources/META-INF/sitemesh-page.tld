@@ -2,7 +2,7 @@
 <!--
 
     SPDX-License-Identifier: Apache-2.0
-    Copyright 2011-2026 Hazendaz
+    Copyright 2023-2026 Hazendaz
 
 -->
 <taglib xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
