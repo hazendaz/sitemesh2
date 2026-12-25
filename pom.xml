@@ -120,13 +120,6 @@
         </dependency>
 
         <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-engine</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
             <groupId>org.jsoup</groupId>
             <artifactId>jsoup</artifactId>
             <version>1.24.1</version>
@@ -151,8 +144,6 @@
                         <rules>
                             <enforceBytecodeVersion>
                                 <excludes>
-                                    <!-- Jakarta JSP is provided, allow higher JDK -->
-                                    <exclude>jakarta.servlet.jsp:jakarta.servlet.jsp-api</exclude>
                                     <!-- FreeMarker has one Java 16 labeled class -->
                                     <exclude>org.freemarker:freemarker</exclude>
                                 </excludes>
@@ -219,25 +210,6 @@
                                 <compileSourceRoot>${project.basedir}/src/testsuite/java</compileSourceRoot>
                             </compileSourceRoots>
                             <outputDirectory>${project.build.directory}/testsuite-classes</outputDirectory>
-                            <testRelease>${java.test.release.version}</testRelease>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- Build SiteMesh runtime JAR for the testsuite WAR -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>testsuite-sitemesh-jar</id>
-                        <goals>
-                            <goal>jar</goal>
-                        </goals>
-                        <phase>prepare-package</phase>
-                        <configuration>
-                            <classifier>testsuite-runtime</classifier>
                         </configuration>
                     </execution>
                 </executions>
@@ -298,7 +270,7 @@
                             <filtering>false</filtering>
                             <directory>${project.build.directory}</directory>
                             <includes>
-                                <include>${project.build.finalName}-testsuite-runtime.jar</include>
+                                <include>${project.build.finalName}.jar</include>
                             </includes>
                         </webResource>
                     </webResources>
@@ -310,7 +282,7 @@
                         <goals>
                             <goal>exploded</goal>
                         </goals>
-                        <phase>package</phase>
+                        <phase>pre-integration-test</phase>
                     </execution>
                 </executions>
             </plugin>
