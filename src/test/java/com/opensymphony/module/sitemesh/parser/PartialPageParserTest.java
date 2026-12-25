@@ -130,4 +130,12 @@ class PartialPageParserTest {
         assertTrue(page.getProperties().containsKey("number"));
         assertTrue(java.util.Arrays.asList(page.getPropertyKeys()).contains("number"));
     }
+
+    @Test
+    void matchesMixedCaseTags() throws Exception {
+        String html = "<HTML><Head><TITLE>Example</TITLE></HEAD><BODY>Hello</Body></HTML>";
+        HTMLPage page = (HTMLPage) parser.parse(html.toCharArray());
+        assertEquals("Example", page.getTitle());
+        assertEquals("Hello", page.getBody());
+    }
 }
